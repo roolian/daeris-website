@@ -1,0 +1,21 @@
+seoTitle: 'Contact · Daeris, agence web à Brive'
+seoDescription: 'Un projet, une question ? Premier échange sans engagement, à Brive ou en visio.'
+eyebrow: Contact
+title: 'Un projet, une question ? Parlons-en.'
+lead: Premier échange sans engagement, à Brive ou en visio.
+location: Brive-la-Gaillarde, Corrèze
+form:
+  choices:
+    - name: besoin
+      label: Votre besoin
+      options:
+        - label: Visibilité sur Google
+        - label: Outil sur mesure
+        - label: Suivi et maintenance
+        - label: Renfort d’équipe
+        - label: Autre
+  fields:
+    - name: projet
+      label: Votre projet en quelques mots
+      kind: textarea
+  button: Envoyer ma demande

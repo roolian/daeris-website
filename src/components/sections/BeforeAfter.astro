@@ -1,0 +1,43 @@
+---
+// Exemples avant / après, avec illustration optionnelle.
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'beforeAfter'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+---
+
+<section class="sec ba" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap ba__inner">
+    <div class="ba__head">
+      <SectionHeading id={`${id}-title`} section={section} />
+      {section.image && <img class="ba__art" src={section.image} alt={section.alt ?? ''} loading="lazy" width="800" height="600" />}
+    </div>
+    <ul class="ba__grid">
+      {section.items.map((it) => (
+        <li class="ba__item">
+          <div class="ba__before"><span class="dae-ov">{section.beforeLabel}</span><span>{it.before}</span></div>
+          <div class="ba__after"><span class="dae-ov">{it.afterLabel}</span><span>{it.after}</span></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ba { border-top: 1px solid var(--line); }
+  .ba__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .ba__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-8); }
+  .ba__art { max-width: 420px; width: 100%; height: auto; }
+  .ba__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .ba__item { display: flex; flex-direction: column; border: 1px solid var(--line); }
+  .ba__before, .ba__after { display: flex; flex-direction: column; gap: 6px; padding: var(--space-4) var(--space-6); }
+  .ba__before { color: var(--ink-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink-muted) 50%, transparent); }
+  .ba__before .dae-ov { text-decoration: none; }
+  .ba__after { background: var(--surface); border-top: 1px solid var(--line); }
+  .ba__after .dae-ov { color: var(--aurora); font-size: 11px; }
+  .ba__before .dae-ov { font-size: 11px; }
+</style>

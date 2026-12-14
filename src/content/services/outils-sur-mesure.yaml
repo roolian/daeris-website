@@ -1,0 +1,152 @@
+title: Outils sur mesure
+seoTitle: 'Développement d’outil métier sur mesure à Brive · Daeris'
+seoDescription: 'Vous nous expliquez ce qui vous fait perdre du temps : nous construisons l’outil qui le fait pour vous, et nous le faisons évoluer avec votre activité.'
+hero:
+  eyebrow: Développement d’outil métier sur mesure
+  title: Vous pouvez gagner du temps sur vos tâches répétitives.
+  lead: 'Chaque semaine, des heures partent dans des tâches qu’un outil pourrait faire seul. Vous nous expliquez ce qui vous fait perdre du temps : nous construisons l’outil qui le fait pour vous, et nous le faisons évoluer avec votre activité. Vous consacrez enfin ce temps à votre métier.'
+  image: /uploads/boulangerie-robot.jpg
+  primary:
+    label: Parler de mon besoin
+    href: '#contact'
+  secondary:
+    label: Voir des exemples
+    href: '#realisations'
+sections:
+  - type: beforeAfter
+    eyebrow: Votre quotidien
+    title: Vos tâches de tous les jours, en plus simple
+    alt: Un ouvrier portant ses pierres à la main, et en dessous un avion cargo
+    items:
+      - before: Refaire chaque devis à la main
+        afterLabel: Après · Simulateur de devis
+        after: Un devis calculé en ligne, en deux minutes
+      - before: Gérer les réservations par téléphone
+        afterLabel: Après · Réservation en ligne
+        after: Un planning qui se remplit tout seul
+      - before: Ressaisir les mêmes informations trois fois
+        afterLabel: Après · Gestion interne
+        after: Une saisie unique, partagée partout
+      - before: Oublier une relance client
+        afterLabel: Après · Automatisations
+        after: Des rappels envoyés automatiquement
+      - before: Chercher un document dans ses mails
+        afterLabel: Après · Espace client
+        after: Un espace où tout est rangé
+      - before: Tenir un planning sur papier
+        afterLabel: Après · Planning partagé
+        after: Un planning partagé, à jour sur votre téléphone
+  - type: calculator
+    eyebrow: Calculateur de temps perdu
+    title: Combien vous coûtent vos tâches répétitives ?
+    intro: 'Saisie, devis, relances, planning : quelques heures par semaine finissent par peser lourd sur une année. Indiquez le temps passé, et voyez ce que cette tâche coûte vraiment à votre entreprise.'
+    hoursLabel: Temps passé par semaine
+    peopleLabel: Personnes concernées
+    personUnit: personne
+    peopleUnit: personnes
+    rateLabel: Coût horaire
+    rateHint: Salaire chargé, ou la valeur de votre propre temps.
+    resultLabel: Cette tâche vous coûte environ
+    perYear: par an
+    daysText: 'soit {jours} jours de travail, sur 47 semaines travaillées'
+    disclaimer: Estimation indicative.
+    explanations:
+      - title: Comment est fait ce calcul ?
+        text: 'Nous multiplions le temps passé chaque semaine par le nombre de personnes concernées, par 47 semaines travaillées, puis par le coût horaire. Le résultat ne compte que le temps : il n’inclut ni les erreurs de saisie, ni les oublis, ni les clients perdus faute de réponse rapide.'
+      - title: Et ensuite ?
+        text: 'Automatiser une tâche répétitive ne la fait pas disparaître : elle prend quelques minutes au lieu de quelques heures. Un outil sur mesure se rentabilise souvent en quelques mois, et continue de vous faire gagner du temps les années suivantes.'
+    button:
+      label: Automatiser mes tâches répétitives
+      href: '#contact'
+  - type: cases
+    eyebrow: Cas d’usage
+    title: Des outils qui font déjà gagner du temps
+    beforeLabel: Avant
+    afterLabel: Après
+    items:
+      - title: Simulateur d’honoraires
+        meta: CFG Audit · cabinet d’expertise comptable
+        before: Chaque prospect devait appeler ou écrire pour connaître le prix, et le cabinet faisait le calcul à la main.
+        after: Le prospect obtient une estimation en ligne, en quelques clics, et le cabinet reçoit une demande déjà qualifiée.
+      - title: Gestion des comédiens
+        meta: Stunt Workshop International · coordination de cascades
+        before: Profils, compétences et disponibilités des comédiens éparpillés entre tableurs et e-mails.
+        after: Un intranet qui centralise tout, et les inscriptions aux formations directement en ligne.
+  - type: steps
+    eyebrow: Méthode
+    title: L’essentiel d’abord, puis votre outil grandit avec vous
+    facts:
+      - label: Budget fixe
+        value: 5 000 € HT
+        unit: le premier lot
+        text: Précédé d’un audit à 500 € HT, déduit si le projet démarre. Puis des lots d’une semaine à 2 500 € HT, quand vous le décidez.
+      - label: Délai fixe
+        value: 3 semaines
+        unit: pour une première version
+        text: De l’audit à l’essentiel de votre outil, utilisable dès la fin du premier lot.
+        note: Sous réserve de votre disponibilité pour l’audit et les validations.
+    steps:
+      - title: Audit et compréhension des besoins
+        text: Nous étudions votre façon de travailler et vos outils actuels, et repérons ce qui vous fait vraiment perdre du temps.
+      - title: Cadrage
+        text: Nous choisissons la bonne approche (outil existant, connexion ou développement), puis validons avec vous la liste de ce qui entrera dans le premier lot.
+      - title: Première version
+        text: 'Nous développons cet essentiel, le MVP : votre budget va droit à ce qui compte. Une nouvelle idée en cours de route ? Elle rejoint le lot suivant, pour que celui-ci reste dans les temps et dans le budget.'
+      - title: Mise en service
+        text: Avant la fin du premier lot, nous installons l’outil et vous montrons comment l’utiliser. Puis nous suivons ses premiers jours.
+      - title: Évolutions par lots
+        text: Une fois l’outil adopté, nous l’enrichissons par lots de fonctionnalités, au rythme de vos besoins et de votre budget.
+  - type: cards
+    eyebrow: Notre approche
+    title: 'Acheter, relier ou construire : nous choisissons avec vous'
+    intro: Nous partons de votre façon de travailler, pas d’une technologie. Souvent, la bonne réponse combine plusieurs de ces approches.
+    items:
+      - eyebrow: Acheter
+        title: Mettre en place un outil existant
+        text: 'Quand un logiciel du marché fait déjà le travail : prise de rendez-vous, facturation, gestion des clients. Nous le choisissons avec vous, le paramétrons, l’intégrons à votre site et formons votre équipe.'
+      - eyebrow: Relier
+        title: Connecter vos outils entre eux
+        text: Quand vos logiciels ne se parlent pas et que vous recopiez les mêmes informations de l’un à l’autre. Nous les connectons, pour qu’une donnée saisie une fois arrive partout où il faut.
+      - eyebrow: Construire
+        title: Développer ce qui manque
+        text: Quand aucun outil ne colle à votre métier, ou pour réunir tout ce qui compte sur un seul tableau de bord. Nous développons la pièce sur mesure, et seulement celle-là.
+  - type: faq
+    eyebrow: Questions
+    title: Vos questions
+    items:
+      - question: Combien coûte un outil sur mesure ?
+        answer: 'Tout commence par un audit de votre façon de travailler, à 500 € HT, déduit du premier lot si le projet démarre. S’il montre qu’un outil existant suffit, vous le saurez avant d’aller plus loin. Ensuite, nous travaillons par lots, à prix fixe. Le premier lot dure deux semaines, pour 5 000 € HT : au cadrage, nous définissons ensemble ce qui tient dans ces dix jours, l’essentiel de votre outil. Ensuite, vous ajoutez des lots d’une semaine, à 2 500 € HT, selon vos besoins et votre budget. Vous savez toujours ce que vous payez, et ce que vous obtenez.'
+      - question: En combien de temps l’outil est-il rentabilisé ?
+        answer: 'Cela dépend du temps que vous gagnez. Reprenez le calculateur plus haut : si une tâche vous coûte 5 000 € par an, un premier lot à 5 000 € qui la simplifie est rentabilisé en un an, puis continue de vous faire gagner du temps les années suivantes.'
+      - question: Combien de temps avant d’avoir une première version ?
+        answer: 'Environ trois semaines : l’audit et le cadrage, puis deux semaines de développement pour le premier lot. Vous utilisez l’essentiel de votre outil dès la fin de ce lot, puis il s’enrichit au fil des suivants.'
+      - question: Mon équipe saura-t-elle l’utiliser ?
+        answer: Oui. L’outil est construit autour de vos habitudes, pas l’inverse. À la mise en service, nous vous montrons comment l’utiliser, et nous restons disponibles les premiers jours pour ajuster ce qui doit l’être.
+      - question: Que se passe-t-il si vous n’êtes plus disponible ?
+        answer: 'Votre outil vous appartient : une fois les lots réglés, le code source et sa documentation vous reviennent. Un autre développeur peut reprendre le travail sans repartir de zéro.'
+      - question: Qui s’occupe de l’outil une fois en service ?
+        answer: 'Nous. Les corrections sont incluses pendant les trois premiers mois. Ensuite, un contrat de maintenance garde votre outil à jour et protégé. Vous pouvez l’héberger de votre côté, ou nous confier l’hébergement, avec surveillance et sauvegardes. Le prix est fixé dès le cadrage : vous le connaissez avant de vous engager.'
+      - question: Faut-il changer mes logiciels actuels ?
+        answer: Pas forcément. Au cadrage, nous étudions votre façon de travailler dans son ensemble, avec les outils que vous utilisez déjà. Pour chacun, nous vous proposons de le garder tel quel, de le relier à un autre outil, ou de le remplacer s’il vous freine.
+      - question: Mes données sont-elles en sécurité ?
+        answer: 'Oui. Si vous disposez déjà d’un hébergement, l’outil s’y installe. Sinon, nous vous en fournissons un, en Europe et conforme au RGPD. Dans tous les cas, nos développements intègrent la sécurité dès la conception : accès protégés et bonnes pratiques reconnues.'
+  - type: contact
+    eyebrow: Votre projet
+    title: Quelles tâches voulez-vous simplifier ?
+    intro: Décrivez-nous ce qui vous prend du temps. Nous en parlons lors d’un premier échange gratuit de 30 minutes, pour vérifier ensemble que le besoin est réel.
+    points:
+      - Premier échange gratuit, 30 minutes
+      - Audit à 500 € HT, déduit si le projet démarre
+      - 'Premier lot : 2 semaines, 5 000 € HT'
+    form:
+      fields:
+        - name: taches
+          label: Les tâches qui vous prennent du temps
+          kind: textarea
+          placeholder: 'Ex. : nous refaisons chaque devis à la main à partir d’un tableur…'
+        - name: outils
+          label: Les outils que vous utilisez déjà (facultatif)
+          placeholder: Tableur, logiciel de facturation, agenda…
+      attach: calculator
+      attachLabel: Estimation du calculateur, jointe à la demande
+      button: Demander un premier échange

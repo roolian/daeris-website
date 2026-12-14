@@ -1,0 +1,189 @@
+title: Visibilité sur Google
+seoTitle: 'Création de site internet et référencement local à Brive · Daeris'
+seoDescription: 'Un site rapide, une fiche Google qui donne envie, un référencement suivi dans la durée. Vos clients vous trouvent et vous appellent.'
+hero:
+  eyebrow: Site internet · Fiche Google · Référencement
+  title: Soyez visible quand vos clients vous cherchent sur Google.
+  lead: 'Un site rapide, une fiche Google qui donne envie, un référencement suivi dans la durée. Vos clients vous trouvent et vous appellent, même quand vous êtes sur un chantier ou en cuisine.'
+  image: /uploads/commerces-nuit.jpg
+  primary:
+    label: Parler de votre projet
+    href: '#contact'
+  secondary:
+    label: Voir les offres
+    href: '#offres'
+sections:
+  - type: cells
+    eyebrow: Pour qui
+    title: Ce qui fait venir vos clients, selon votre métier
+    items:
+      - title: Artisans
+        icon: artisan
+        text: 'Apparaître quand on cherche « plombier » ou « électricien » près de chez soi, montrer vos chantiers en photos, recevoir des demandes de devis.'
+      - title: Restaurateurs
+        icon: restaurant
+        text: Des horaires toujours justes sur Google, une carte à jour, des avis qui donnent envie et la réservation en un clic.
+      - title: Commerces
+        icon: commerce
+        text: 'Être sur Google Maps quand on cherche une boutique comme la vôtre, avec vos horaires, vos produits et le chemin pour venir.'
+      - title: Professions libérales
+        icon: liberal
+        text: 'Inspirer confiance avant le premier rendez-vous : vos spécialités, votre cabinet, et la prise de rendez-vous facile.'
+      - title: Tourisme et hébergement
+        icon: tourisme
+        text: 'Être trouvé par les visiteurs qui préparent leur séjour : photos, disponibilités, avis, et des réservations en direct plutôt que par les plateformes.'
+      - title: Indépendants et PME de services
+        icon: services
+        text: Expliquer clairement ce que vous faites, répondre aux questions de vos prospects et recevoir des contacts qualifiés.
+  - type: cards
+    eyebrow: Visibilité
+    title: Trois leviers pour être visible
+    items:
+      - title: Votre site
+        text: 'Création ou refonte : un site rapide, pensé pour le mobile et structuré pour Google comme pour les assistants IA. Vous le mettez à jour vous-même.'
+        tags: [Création, Refonte, Mobile]
+      - title: Votre fiche Google Business
+        text: 'C’est souvent elle que vos clients voient en premier. Nous la créons ou l’optimisons : photos, horaires, services. Et vos avis Google s’affichent aussi sur votre site.'
+        tags: [Fiche Google, Google Maps, Avis clients]
+      - title: Votre référencement
+        text: Les mots-clés de votre métier et de votre zone, des textes qui répondent aux questions de vos clients, et un site structuré pour que Google le comprenne bien.
+        tags: [SEO local, Contenus, Structure]
+    highlightsLabel: Sur chaque site
+    highlights: [Optimisé sur mobile, Modifiable par vous, Sécurisé et durable]
+  - type: configurator
+    eyebrow: Votre site
+    title: Composez votre site, module par module
+    intro: Une base de lancement complète, des modules à la carte. Vous ne payez que ce qui sert votre activité.
+    baseTitle: Base de lancement
+    baseHint: Toujours incluse, quels que soient vos choix.
+    base:
+      - title: Page d’accueil
+        text: Votre activité présentée en un coup d’œil
+      - title: Design sur mesure
+        text: Une maquette créée pour vous, à commenter
+      - title: À propos
+        text: Votre histoire, votre équipe
+      - title: Horaires et plan d’accès
+        text: Pour venir vous voir sans chercher
+      - title: Formulaire de contact
+        text: Les demandes arrivent directement dans votre boîte mail
+      - title: Appel en un clic
+        text: Depuis un téléphone, on vous appelle directement
+      - title: Rédaction des textes
+        text: Écrits avec vous, pensés pour Google
+      - title: Référencement local
+        text: Les mots-clés de votre métier et de votre ville
+      - title: Fiche Google
+        text: Créée ou optimisée, reliée à votre site
+      - title: Avis clients
+        text: Vos avis Google affichés sur votre site
+      - title: Adapté au mobile
+        text: Rapide et lisible sur tous les écrans
+      - title: Modification autonome
+        text: Textes et photos à jour, sans compétence technique
+      - title: Mentions légales et cookies
+        text: Votre site est conforme à la loi
+    modulesTitle: Modules
+    modulesHint: 'Facultatifs : chacun enrichit votre site et multiplie les recherches où vous apparaissez.'
+    modules:
+      - title: Services
+        text: Une page par prestation, pour être trouvé sur chacune
+      - title: Zones d’intervention
+        text: Pour ressortir dans chaque ville où vous intervenez
+      - title: Références
+        text: Vos réalisations en photos
+      - title: Catalogue ou carte
+        text: Vos produits ou votre carte, sans vente en ligne
+      - title: Offres d’emploi
+        text: Vos postes à pourvoir, visibles aussi sur Google
+      - title: Questions fréquentes
+        text: Les réponses aux questions que vos clients se posent
+      - title: Conseils
+        text: Des articles qui attirent de nouveaux visiteurs
+      - title: Plusieurs langues
+        text: Votre site traduit pour une clientèle étrangère
+      - title: Fonctionnalité spécifique
+        text: Réservation, simulateur de devis, inscriptions… à étudier ensemble
+        special: true
+    summaryTitle: Votre configuration
+    includedLabel: éléments inclus
+    noneLabel: Aucun module choisi
+    countLabel: modules choisis
+    resetLabel: Tout effacer
+    specialNote: Décrivez votre besoin dans la demande de devis.
+    specialLink:
+      label: Voir nos outils sur mesure
+      href: /outils-sur-mesure
+    button:
+      label: Demander un devis pour cette configuration
+      href: '#contact'
+    footnote: Le prix dépend des modules choisis. Vous recevez un devis détaillé après un premier échange.
+    after: 'Et ensuite ? Un abonnement de suivi garde votre site à jour et votre visibilité en progrès, mois après mois.'
+    afterLink:
+      label: Voir le suivi
+      href: /suivi-maintenance
+  - type: steps
+    eyebrow: Méthode
+    title: Comment se déroule votre projet
+    steps:
+      - title: Premier échange
+        text: Nous parlons de votre activité, de vos clients, de vos concurrents et de vos objectifs.
+      - title: Contenus
+        text: Nous rédigeons vos textes avec vous, choisissons les photos et préparons votre fiche Google.
+      - title: Aperçu en ligne
+        text: Vous découvrez votre futur site dans votre navigateur, à partir de la maquette créée pour vous, et vous le commentez directement.
+      - title: Construction
+        text: Nous développons le site, pensé d’abord pour le mobile et la vitesse.
+      - title: Mise en ligne
+        text: 'Nom de domaine, Search Console, informations pour Google : tout est vérifié avant le lancement.'
+      - title: Et après
+        text: 'Si vous le souhaitez, l’abonnement de suivi garde votre site à jour, et vous recevez chaque mois un rapport sur vos visites et vos positions sur Google.'
+  - type: cases
+    eyebrow: Réalisations
+    title: Ils ont choisi un site qui travaille pour eux
+    items:
+      - title: CFG Audit
+        meta: Expertise comptable · Paris et Strasbourg
+        text: Un site clair qui présente chaque métier du cabinet, et un simulateur d’honoraires qui transforme les visiteurs en demandes qualifiées.
+        tags: [Refonte, Simulateur d’honoraires]
+      - title: Stunt Workshop International
+        meta: Coordination de cascades · Cinéma et télévision
+        text: Un site qui met en valeur l’expertise de l’équipe, avec l’inscription aux formations directement en ligne.
+        tags: [Site vitrine, Inscriptions en ligne]
+  - type: faq
+    eyebrow: Questions
+    title: Vos questions
+    items:
+      - question: Combien de temps pour apparaître sur Google ?
+        answer: Votre fiche Google peut ressortir en quelques jours. Pour le site, comptez généralement quelques semaines à quelques mois selon la concurrence de votre métier dans votre zone. Nous vous expliquons honnêtement à quoi vous attendre.
+      - question: Pouvez-vous garantir la première place ?
+        answer: Non, et méfiez-vous de ceux qui le promettent. Personne ne contrôle Google. Nous mettons en place tout ce qui vous donne les meilleures chances, et nous mesurons les résultats.
+      - question: Combien coûte un site ?
+        answer: Cela dépend des modules choisis. Composez votre site plus haut, et nous vous envoyons un devis détaillé après un premier échange.
+      - question: Combien de temps faut-il pour créer mon site ?
+        answer: Comptez 4 à 8 semaines. Le délai dépend surtout de la disponibilité de vos textes et photos.
+      - question: Faut-il payer un abonnement ?
+        answer: 'Non, le site est à vous une fois livré. L’abonnement de suivi est facultatif : il garde votre site à jour et suit votre visibilité mois après mois.'
+      - question: Je souhaite refaire un site existant
+        answer: 'Nous créons votre nouveau site sur une base saine, en reprenant les contenus de l’ancien qui fonctionnent. Avant la mise en ligne, un plan de redirection relie chaque ancienne adresse à la nouvelle : vous ne perdez ni vos visiteurs ni ce que Google connaît déjà de vous. Vous gardez bien sûr votre nom de domaine.'
+      - question: Travaillez-vous à distance ?
+        answer: Oui, avec des entreprises de toute la France, en visio quand c’est plus simple.
+  - type: contact
+    title: Parlons de votre projet
+    intro: Un premier échange gratuit pour comprendre votre activité et vos objectifs.
+    form:
+      choices:
+        - name: besoin
+          label: Votre besoin
+          options:
+            - label: Créer un site
+            - label: Refaire mon site
+            - label: Maintenance
+            - label: Autre
+      fields:
+        - name: projet
+          label: Votre projet en quelques mots
+          kind: textarea
+      attach: configurator
+      attachLabel: Votre configuration · jointe à la demande
+      button: Parler de votre projet

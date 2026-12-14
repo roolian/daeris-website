@@ -53,6 +53,16 @@ const site = singleton(
       legalLabel: text,
       legalHref: text,
     }),
+    breadcrumbHome: z.string().default('Accueil'),
+    form: z.object({
+      nameLabel: z.string(),
+      companyLabel: z.string(),
+      emailLabel: z.string(),
+      phoneLabel: z.string(),
+      privacy: text,
+      privacyLinkLabel: text,
+      pending: text,
+    }),
   }),
 );
 
@@ -122,6 +132,202 @@ const offers = singleton(
   }),
 );
 
+// Pages de service (/visibilite-google, /suivi-maintenance…) : un haut de page puis une liste
+// de sections typées. Côté CMS : champ « block » de .pages.yml, discriminé par `type`.
+const heading = { eyebrow: text, title: z.string(), intro: text };
+const item = z.object({ title: z.string(), text: text });
+
+const formSchema = z.object({
+  choices: z
+    .array(
+      z.object({
+        name: z.string(),
+        label: z.string(),
+        options: z.array(z.object({ label: z.string(), note: text })).default([]),
+      }),
+    )
+    .default([]),
+  fields: z
+    .array(
+      z.object({
+        name: z.string(),
+        label: z.string(),
+        kind: z.enum(['text', 'textarea', 'url']).default('text'),
+        placeholder: text,
+      }),
+    )
+    .default([]),
+  attach: z.enum(['none', 'configurator', 'calculator']).default('none'),
+  attachLabel: text,
+  button: z.string().default('Envoyer ma demande'),
+});
+
+const sectionSchema = z.discriminatedUnion('type', [
+  z.object({
+    type: z.literal('cells'),
+    ...heading,
+    items: z.array(z.object({ title: z.string(), text: text, icon: text })).default([]),
+  }),
+  z.object({
+    type: z.literal('cards'),
+    ...heading,
+    badge: text,
+    items: z
+      .array(
+        z.object({
+          eyebrow: text,
+          title: z.string(),
+          text: text,
+          bullets: z.array(z.string()).default([]),
+          tags: z.array(z.string()).default([]),
+        }),
+      )
+      .default([]),
+    highlightsLabel: text,
+    highlights: z.array(z.string()).default([]),
+    price: text,
+    priceNote: text,
+    button: cta.nullish(),
+    note: text,
+  }),
+  z.object({
+    type: z.literal('steps'),
+    ...heading,
+    facts: z.array(z.object({ label: z.string(), value: z.string(), unit: text, text: text, note: text })).default([]),
+    steps: z.array(item).default([]),
+  }),
+  z.object({
+    type: z.literal('configurator'),
+    ...heading,
+    baseTitle: z.string(),
+    baseHint: text,
+    base: z.array(item).default([]),
+    modulesTitle: z.string(),
+    modulesHint: text,
+    modules: z.array(z.object({ title: z.string(), text: text, special: z.boolean().default(false) })).default([]),
+    summaryTitle: z.string(),
+    includedLabel: z.string(),
+    noneLabel: z.string(),
+    countLabel: z.string(),
+    resetLabel: z.string(),
+    specialNote: text,
+    specialLink: cta.nullish(),
+    button: cta,
+    footnote: text,
+    after: text,
+    afterLink: cta.nullish(),
+  }),
+  z.object({
+    type: z.literal('calculator'),
+    ...heading,
+    hoursLabel: z.string(),
+    peopleLabel: z.string(),
+    personUnit: z.string(),
+    peopleUnit: z.string(),
+    rateLabel: z.string(),
+    rateHint: text,
+    resultLabel: z.string(),
+    perYear: z.string(),
+    daysText: z.string(),
+    disclaimer: text,
+    explanations: z.array(item).default([]),
+    button: cta.nullish(),
+  }),
+  z.object({
+    type: z.literal('report'),
+    ...heading,
+    bullets: z.array(z.string()).default([]),
+    exampleTitle: text,
+    exampleNote: text,
+    metrics: z.array(z.object({ label: z.string(), value: z.string(), trend: text })).default([]),
+    positionsTitle: text,
+    positions: z.array(z.object({ query: z.string(), rank: z.string(), trend: text })).default([]),
+    columns: z.array(z.object({ title: z.string(), items: z.array(z.string()).default([]) })).default([]),
+  }),
+  z.object({
+    type: z.literal('beforeAfter'),
+    ...heading,
+    image: text,
+    alt: text,
+    beforeLabel: z.string().default('Avant'),
+    items: z.array(z.object({ before: z.string(), afterLabel: z.string(), after: z.string() })).default([]),
+  }),
+  z.object({
+    type: z.literal('cases'),
+    ...heading,
+    beforeLabel: text,
+    afterLabel: text,
+    items: z
+      .array(
+        z.object({
+          title: z.string(),
+          meta: text,
+          text: text,
+          before: text,
+          after: text,
+          tags: z.array(z.string()).default([]),
+          image: text,
+          alt: text,
+        }),
+      )
+      .default([]),
+    link: cta.nullish(),
+  }),
+  z.object({
+    type: z.literal('techs'),
+    ...heading,
+    groups: z.array(z.object({ title: z.string(), tags: z.array(z.string()).default([]) })).default([]),
+  }),
+  z.object({
+    type: z.literal('logos'),
+    ...heading,
+    items: z.array(z.object({ name: z.string(), logo: text })).default([]),
+  }),
+  z.object({
+    type: z.literal('faq'),
+    ...heading,
+    items: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+  }),
+  z.object({
+    type: z.literal('contact'),
+    ...heading,
+    points: z.array(z.string()).default([]),
+    form: formSchema,
+  }),
+]);
+
+const services = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: './src/content/services' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: text,
+    seoDescription: text,
+    hero: z.object({
+      eyebrow: text,
+      title: z.string(),
+      lead: text,
+      image: text,
+      primary: cta.nullish(),
+      secondary: cta.nullish(),
+    }),
+    sections: z.array(sectionSchema).default([]),
+  }),
+});
+
+// Page Contact (/contact) : haut de page et formulaire générique.
+const contact = singleton(
+  'contact',
+  z.object({
+    seoTitle: text,
+    seoDescription: text,
+    eyebrow: text,
+    title: z.string(),
+    lead: text,
+    location: text,
+    form: formSchema,
+  }),
+);
+
 const posts = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/posts' }),
   schema: z.object({
@@ -140,4 +346,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { site, home, offers, posts, pages };
+export const collections = { site, home, offers, contact, services, posts, pages };

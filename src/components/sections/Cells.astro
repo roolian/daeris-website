@@ -1,0 +1,59 @@
+---
+// Grille de cases en verre dépoli (« Pour qui », « Pourquoi »), sur fond de constellation.
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'cells'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+
+// Pictogrammes au trait (32×32), choisis par nom dans le CMS.
+const icons: Record<string, string> = {
+  artisan: '<path d="M5 27 L17 15"/><path d="M14 10 L19 5 L27 13 L22 18 Z"/><path d="M19 5 L21 3"/>',
+  restaurant: '<path d="M7 4 V10 L10 13 L13 10 V4 M10 4 V28"/><path d="M23 4 V28 M23 4 L19 11 V17 H23"/>',
+  commerce: '<path d="M4 12 L7 5 H25 L28 12 Z"/><path d="M6 12 V27 H26 V12"/><path d="M13 27 V19 H19 V27"/>',
+  liberal: '<path d="M4 11 H28 V26 H4 Z"/><path d="M12 11 V7 H20 V11"/><path d="M4 17 H28"/>',
+  tourisme: '<path d="M4 7 V26"/><path d="M4 16 H28 V26"/><path d="M4 21 H28"/><path d="M8 16 V12 H15 V16"/>',
+  services: '<path d="M4 6 H28 V21 H15 L9 26 V21 H4 Z"/><path d="M10 12 H22 M10 16 H18"/>',
+};
+---
+
+<section class="sec cells" id={id} aria-labelledby={`${id}-title`}>
+  <svg class="cells__sky" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="edge" d="M816 96 L960 168 L1056 72 L1200 144 L1296 264 M960 168 L984 312 L1152 384 L1296 264 M984 312 L792 432 L648 384 L504 456 L360 384 L168 456 M792 432 L840 624 L1032 696 L1152 552 L1152 384 M840 624 L600 720 L432 648 L192 744 M1032 696 L1224 816 L1368 696" />
+    <g class="star"><circle cx="816" cy="96" r="4" /><circle cx="1056" cy="72" r="4" /><circle cx="1200" cy="144" r="4" /><circle cx="1296" cy="264" r="5" /><circle cx="984" cy="312" r="4" /><circle cx="1152" cy="384" r="4" /><circle cx="792" cy="432" r="5" /><circle cx="648" cy="384" r="3" /><circle cx="504" cy="456" r="4" /><circle cx="360" cy="384" r="3" /><circle cx="168" cy="456" r="4" /><circle cx="840" cy="624" r="4" /><circle cx="1032" cy="696" r="5" /><circle cx="1152" cy="552" r="3" /><circle cx="600" cy="720" r="4" /><circle cx="432" cy="648" r="3" /><circle cx="192" cy="744" r="4" /><circle cx="1224" cy="816" r="4" /><circle cx="1368" cy="696" r="3" /></g>
+    <circle class="lead" cx="960" cy="168" r="6" />
+  </svg>
+  <div class="wrap cells__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <div class="cells__grid">
+      {section.items.map((item) => (
+        <div class="cell">
+          {item.icon && icons[item.icon] && (
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" set:html={icons[item.icon]} />
+          )}
+          <h3 class="cell__title">{item.title}</h3>
+          {item.text && <p class="cell__text">{item.text}</p>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cells { position: relative; overflow: hidden; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cells__sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cells__sky .edge { fill: none; stroke: var(--line); stroke-width: 1; }
+  .cells__sky .star { fill: var(--border); }
+  .cells__sky .lead { fill: var(--aurora); }
+  .cells__inner { position: relative; display: flex; flex-direction: column; gap: var(--space-12); }
+  .cells__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .cell { position: relative; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-12) var(--space-8); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background 0.2s ease-out; }
+  .cell::before { content: ''; position: absolute; z-index: 1; top: -4px; left: -4px; width: var(--star); height: var(--star); border-radius: 50%; background: var(--border); transition: background 0.2s ease-out, box-shadow 0.2s ease-out; }
+  .cell:hover { background: color-mix(in srgb, var(--surface-raised) 75%, transparent); }
+  .cell:hover::before { background: var(--aurora); box-shadow: var(--glow-aurora); }
+  .cell__title { margin: 0; font: 400 20px/28px var(--font-sans); }
+  .cell__text { margin: 0; color: var(--ink-muted); }
+</style>

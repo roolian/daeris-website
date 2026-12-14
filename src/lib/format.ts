@@ -14,3 +14,8 @@ export function formatDate(date: Date): string {
 export function splitEmphasis(text: string): { text: string; em: boolean }[] {
   return text.split(/\*([^*]+)\*/).map((part, i) => ({ text: part, em: i % 2 === 1 })).filter((p) => p.text);
 }
+
+/** Typographie française : espace insécable avant « : ; ? ! » et à l'intérieur des guillemets (évite un « ? » seul en début de ligne). */
+export function nbsp(text: string): string {
+  return text.replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ');
+}

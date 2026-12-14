@@ -1,0 +1,133 @@
+---
+// Formulaire de demande, décrit dans le contenu : choix (boutons radio), champs libres, puis les champs communs
+// (nom, entreprise, email, téléphone) dont les libellés viennent de settings/site.yaml.
+// Envoi bloqué tant que site.formEndpoint est vide (endpoint hors périmètre du POC).
+import type { ContactForm, Site } from '../../lib/content';
+
+interface Props {
+  form: ContactForm;
+  site: Site;
+  id: string;
+}
+const { form, site, id } = Astro.props;
+const endpoint = site.formEndpoint || undefined;
+const labels = site.form;
+---
+
+<form id={id} class="form-panel cf" method="post" action={endpoint} data-endpoint={endpoint ? 'on' : 'off'}>
+  {form.choices.map((choice, c) => (
+    <fieldset class="cf__choice" data-choice>
+      <legend class="cf__label">{choice.label}</legend>
+      <div class="cf__opts">
+        {choice.options.map((opt, o) => (
+          <label class="cf__opt">
+            <input type="radio" name={choice.name} value={opt.label} checked={o === 0} data-note={opt.note ? `${id}-n${c}-${o}` : undefined} />
+            <span>{opt.label}</span>
+          </label>
+        ))}
+      </div>
+      {choice.options.map((opt, o) => opt.note && <p class="cf__note" id={`${id}-n${c}-${o}`} hidden>{opt.note}</p>)}
+    </fieldset>
+  ))}
+
+  {form.fields.length > 0 && (
+    <div class="cf__grid">
+      {form.fields.map((f) => (
+        <label class="cf__field" class:list={{ 'cf__field--wide': f.kind === 'textarea' }}>
+          <span class="cf__label">{f.label}</span>
+          {f.kind === 'textarea' ? (
+            <textarea class="dae-field__input" name={f.name} rows="4" placeholder={f.placeholder ?? undefined}></textarea>
+          ) : (
+            <input class="dae-field__input" name={f.name} type={f.kind} placeholder={f.placeholder ?? undefined} />
+          )}
+        </label>
+      ))}
+    </div>
+  )}
+
+  {form.attach !== 'none' && (
+    <div class="cf__attach" data-attach hidden>
+      {form.attachLabel && <span class="cf__label">{form.attachLabel}</span>}
+      <p data-attach-text></p>
+      <input type="hidden" name={form.attach} data-attach-input />
+    </div>
+  )}
+
+  <div class="cf__grid">
+    <label class="cf__field"><span class="cf__label">{labels.nameLabel}</span><input class="dae-field__input" name="nom" type="text" autocomplete="name" required /></label>
+    <label class="cf__field"><span class="cf__label">{labels.companyLabel}</span><input class="dae-field__input" name="entreprise" type="text" autocomplete="organization" /></label>
+    <label class="cf__field"><span class="cf__label">{labels.emailLabel}</span><input class="dae-field__input" name="email" type="email" autocomplete="email" required /></label>
+    <label class="cf__field"><span class="cf__label">{labels.phoneLabel}</span><input class="dae-field__input" name="telephone" type="tel" autocomplete="tel" /></label>
+  </div>
+
+  <div class="cf__hp" aria-hidden="true"><input name="site_web" type="text" tabindex="-1" autocomplete="off" /></div>
+
+  <div class="cf__foot">
+    {labels.privacy && (
+      <p class="cf__privacy">{labels.privacy} {labels.privacyLinkLabel && site.footer.legalHref && <a href={site.footer.legalHref}>{labels.privacyLinkLabel}</a>}</p>
+    )}
+    <button type="submit" class="dae-btn">{form.button} <span class="dae-btn__arrow" aria-hidden="true">→</span></button>
+  </div>
+  <p class="cf__status" role="status" data-status hidden>{labels.pending}</p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.cf').forEach((form) => {
+    // Note liée à l'option choisie (ex. « Fait ailleurs » → vérification gratuite)
+    form.querySelectorAll<HTMLElement>('[data-choice]').forEach((group) => {
+      const radios = [...group.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
+      const sync = () => radios.forEach((r) => {
+        if (r.dataset.note) document.getElementById(r.dataset.note)!.hidden = !r.checked;
+      });
+      radios.forEach((r) => r.addEventListener('change', sync));
+      sync();
+    });
+
+    // Configuration ou estimation jointe (envoyée par le configurateur / calculateur de la page)
+    const attach = form.querySelector<HTMLElement>('[data-attach]');
+    if (attach) {
+      document.addEventListener('demande:attach', (e) => {
+        const text = (e as CustomEvent<string>).detail;
+        attach.hidden = !text;
+        attach.querySelector('[data-attach-text]')!.textContent = text;
+        attach.querySelector<HTMLInputElement>('[data-attach-input]')!.value = text;
+      });
+    }
+
+    if (form.dataset.endpoint === 'off') {
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        form.querySelector<HTMLElement>('[data-status]')!.hidden = false;
+      });
+    }
+  });
+</script>
+
+<style>
+  .cf { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
+  .cf__choice { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cf__label { color: var(--ink-muted); font: 500 11px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  legend.cf__label { padding: 0; margin-bottom: 10px; }
+  .cf__opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cf__opt { position: relative; display: inline-flex; }
+  .cf__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .cf__opt span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 14px; cursor: pointer; transition: background 0.2s ease-out; }
+  .cf__opt span:hover { background: var(--surface-raised); }
+  .cf__opt input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .cf__opt input:focus-visible + span { outline: 2px solid var(--aurora); outline-offset: 2px; }
+  .cf__note { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+  .cf__note[hidden] { display: none; }
+  .cf__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--space-4); }
+  .cf__field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .cf__field--wide { grid-column: 1 / -1; }
+  .cf .dae-field__input { background: var(--bg); }
+  .cf__attach { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border: 1px solid var(--line); background: var(--bg); }
+  .cf__attach[hidden] { display: none; }
+  .cf__attach p { margin: 0; font-size: 14px; line-height: 22px; }
+  .cf__hp { position: absolute; left: -9999px; }
+  .cf__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .cf__privacy { margin: 0; color: var(--ink-muted); font-size: 13px; line-height: 20px; max-width: 360px; }
+  .cf__privacy a { color: var(--ink-muted); }
+  .cf__status { margin: 0; color: var(--nova); font-size: 14px; }
+  .cf__status[hidden] { display: none; }
+</style>

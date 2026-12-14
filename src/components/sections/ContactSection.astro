@@ -1,0 +1,42 @@
+---
+import { nbsp } from '../../lib/format';
+// Appel au contact en bas de page de service : titre, texte, étapes éventuelles, puis le formulaire.
+import ContactForm from './ContactForm.astro';
+import type { SectionOf, Site } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'contact'>;
+  site: Site;
+  id: string;
+  formId: string;
+}
+const { section, site, id, formId } = Astro.props;
+---
+
+<section class="sec contact" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap contact__row">
+    <div class="contact__text">
+      {section.eyebrow && <p class="dae-heading__overline">{section.eyebrow}</p>}
+      <h2 id={`${id}-title`} class="contact__title">{nbsp(section.title)}</h2>
+      {section.intro && <p class="contact__lead">{section.intro}</p>}
+      {section.points.length > 0 && (
+        <ol class="contact__points">{section.points.map((p, i) => <li><span class="dae-ov">{String(i + 1).padStart(2, '0')}</span>{p}</li>)}</ol>
+      )}
+      {site.email && <a class="contact__mail" href={`mailto:${site.email}`}>{site.email}</a>}
+    </div>
+    <div class="contact__form"><ContactForm form={section.form} site={site} id={formId} /></div>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--surface); }
+  .contact__row { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+  .contact__text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  .contact__title { margin: 0; font: 200 clamp(36px, 4vw, 56px)/1.1 var(--font-sans); letter-spacing: -0.015em; text-wrap: balance; }
+  .contact__lead { margin: 0; color: var(--ink-muted); font: 300 20px/32px var(--font-sans); }
+  .contact__points { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .contact__points li { display: flex; align-items: baseline; gap: var(--space-4); }
+  .contact__mail { padding-bottom: 2px; border-bottom: 1px solid var(--line); color: var(--ink-muted); font: 500 13px/18px var(--font-mono); letter-spacing: 0.08em; text-decoration: none; }
+  .contact__form { flex: 1 1 440px; min-width: 0; }
+  .contact__form :global(.form-panel) { background: linear-gradient(225deg, transparent 7.49px, color-mix(in srgb, var(--border) 60%, transparent) 7.49px, color-mix(in srgb, var(--border) 60%, transparent) 8.49px, transparent 8.49px) border-box, var(--surface-raised); }
+</style>

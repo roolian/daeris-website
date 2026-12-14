@@ -1,0 +1,36 @@
+---
+// Technologies par familles (liste de tags).
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'techs'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+---
+
+<section class="sec techs" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap techs__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <dl class="techs__list">
+      {section.groups.map((g) => (
+        <div class="techs__group">
+          <dt class="dae-ov">{g.title}</dt>
+          <dd>{g.tags.map((t) => <span class="dae-tag">{t}</span>)}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .techs { background: var(--surface); }
+  .techs__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .techs__list { margin: 0; border-top: 1px solid var(--line); }
+  .techs__group { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: var(--space-4) var(--space-8); padding: var(--space-6) 0; border-bottom: 1px solid var(--line); }
+  .techs__group dt { padding-top: 6px; }
+  .techs__group dd { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+  .techs__group .dae-tag { color: var(--ink); }
+  @media (max-width: 640px) { .techs__group { grid-template-columns: 1fr; } }
+</style>

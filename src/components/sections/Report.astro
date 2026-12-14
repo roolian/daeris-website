@@ -1,0 +1,88 @@
+---
+// Rapport mensuel : texte et liste à gauche, exemple de rapport à droite.
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'report'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+---
+
+<section class="sec report" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap report__row">
+    <div class="report__text">
+      <SectionHeading id={`${id}-title`} section={section} />
+      {section.bullets.length > 0 && (
+        <ul class="report__bullets">{section.bullets.map((b) => <li><span class="dae-star" aria-hidden="true"></span>{b}</li>)}</ul>
+      )}
+    </div>
+    <figure class="form-panel sheet" aria-label={section.exampleTitle ?? undefined}>
+      <div class="sheet__head">
+        {section.exampleTitle && <span class="dae-ov">{section.exampleTitle}</span>}
+        {section.exampleNote && <span class="dae-ov sheet__note">{section.exampleNote}</span>}
+      </div>
+      {section.metrics.length > 0 && (
+        <div class="sheet__metrics">
+          {section.metrics.map((m) => (
+            <div class="metric">
+              <span class="metric__label">{m.label}</span>
+              <span class="metric__value">{m.value}</span>
+              {m.trend && <span class="metric__trend">{m.trend}</span>}
+            </div>
+          ))}
+        </div>
+      )}
+      {section.positions.length > 0 && (
+        <div class="sheet__block">
+          {section.positionsTitle && <span class="dae-ov">{section.positionsTitle}</span>}
+          <table class="sheet__table">
+            <tbody>
+              {section.positions.map((p) => (
+                <tr><td>{p.query}</td><td class="rank">{p.rank}</td><td class="trend">{p.trend}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {section.columns.length > 0 && (
+        <div class="sheet__cols">
+          {section.columns.map((c) => (
+            <div class="sheet__col">
+              <span class="dae-ov">{c.title}</span>
+              <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </figure>
+  </div>
+</section>
+
+<style>
+  .report { border-top: 1px solid var(--line); }
+  .report__row { display: flex; flex-wrap: wrap; gap: var(--space-12); align-items: flex-start; }
+  .report__text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-8); }
+  .report__bullets { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .report__bullets li { display: flex; align-items: center; gap: var(--space-3); }
+  .report__bullets .dae-star { flex: none; background: var(--aurora); }
+  .sheet { flex: 1 1 480px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-6); }
+  .sheet__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding-bottom: var(--space-4); border-bottom: 1px solid var(--line); }
+  .sheet__head .dae-ov { font-size: 11px; letter-spacing: 0.12em; }
+  .sheet__note { color: var(--nova); }
+  .sheet__metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--space-4); }
+  .metric { display: flex; flex-direction: column; gap: 2px; padding: var(--space-4); background: var(--bg); border: 1px solid var(--line); }
+  .metric__label { color: var(--ink-muted); font-size: 13px; }
+  .metric__value { font: 300 32px/1.2 var(--font-sans); }
+  .metric__trend { color: var(--aurora); font-size: 13px; }
+  .sheet__block { display: flex; flex-direction: column; gap: var(--space-3); }
+  .sheet__block .dae-ov, .sheet__col .dae-ov { font-size: 11px; letter-spacing: 0.12em; }
+  .sheet__table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .sheet__table td { padding: 10px 0; border-top: 1px solid var(--line); }
+  .sheet__table .rank { width: 64px; text-align: right; }
+  .sheet__table .trend { width: 80px; text-align: right; color: var(--ink-muted); font-size: 13px; }
+  .sheet__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-4); }
+  .sheet__col { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .sheet__col ul { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 20px; }
+</style>

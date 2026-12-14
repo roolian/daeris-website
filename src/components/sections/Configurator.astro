@@ -1,0 +1,145 @@
+---
+// Configurateur sans prix : base toujours incluse + modules à cocher.
+// Les cases sont rattachées au formulaire de demande (attribut form) : les modules choisis partent avec la demande.
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'configurator'>;
+  id: string;
+  formId: string;
+}
+const { section, id, formId } = Astro.props;
+---
+
+<section class="sec cfg" id={id} aria-labelledby={`${id}-title`} data-cfg data-none={section.noneLabel} data-count={section.countLabel}>
+  <div class="wrap cfg__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <div class="cfg__row">
+      <div class="cfg__main">
+        <div class="cfg__group" role="group" aria-labelledby={`${id}-base`}>
+          <div class="cfg__ghead">
+            <h3 id={`${id}-base`} class="cfg__gtitle">{section.baseTitle}</h3>
+            {section.baseHint && <p class="cfg__ghint">{section.baseHint}</p>}
+          </div>
+          <ul class="cfg__grid">
+            {section.base.map((m) => (
+              <li class="mod mod--lock"><span class="box" aria-hidden="true"></span><span class="mod__txt"><span class="mod__t">{m.title}</span>{m.text && <span class="mod__d">{m.text}</span>}</span></li>
+            ))}
+          </ul>
+        </div>
+        <fieldset class="cfg__group cfg__group--opt">
+          <legend class="cfg__ghead">
+            <span class="cfg__gtitle">{section.modulesTitle}</span>
+            {section.modulesHint && <span class="cfg__ghint">{section.modulesHint}</span>}
+          </legend>
+          <div class="cfg__grid">
+            {section.modules.map((m) => (
+              <label class="mod" class:list={{ 'mod--special': m.special }}>
+                <input type="checkbox" name="modules" value={m.title} form={formId} data-special={m.special ? '' : undefined} />
+                <span class="box" aria-hidden="true"></span>
+                <span class="mod__txt"><span class="mod__t">{m.title}</span>{m.text && <span class="mod__d">{m.text}</span>}</span>
+              </label>
+            ))}
+          </div>
+          <div><button type="button" class="chip" data-cfg-reset>{section.resetLabel}</button></div>
+        </fieldset>
+      </div>
+      <aside class="cfg__aside" aria-labelledby={`${id}-summary`}>
+        <h3 id={`${id}-summary`} class="cfg__stitle">{section.summaryTitle}</h3>
+        <div class="cfg__line"><span><span class="dae-star" aria-hidden="true"></span>{section.baseTitle}</span><span class="cfg__muted">{section.base.length} {section.includedLabel}</span></div>
+        <div class="cfg__line cfg__line--mods"><span><span class="dae-star dae-star--aurora" aria-hidden="true"></span>{section.modulesTitle}</span><span class="cfg__muted" data-cfg-count aria-live="polite">{section.noneLabel}</span></div>
+        <ul class="cfg__chosen" data-cfg-list></ul>
+        {section.specialNote && (
+          <div class="cfg__special" data-cfg-special hidden>
+            <span>{section.specialNote}</span>
+            {section.specialLink && <a href={section.specialLink.href}>{section.specialLink.label} →</a>}
+          </div>
+        )}
+        <a class="dae-btn cfg__btn" href={section.button.href}>{section.button.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>
+        {section.footnote && <p class="cfg__foot">{section.footnote}</p>}
+      </aside>
+    </div>
+    {section.after && (
+      <div class="cfg__after">
+        <p>{section.after}</p>
+        {section.afterLink && <a class="dae-ov" href={section.afterLink.href}>{section.afterLink.label} →</a>}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cfg]').forEach((root) => {
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('input[name="modules"]')];
+    const count = root.querySelector<HTMLElement>('[data-cfg-count]')!;
+    const list = root.querySelector<HTMLElement>('[data-cfg-list]')!;
+    const special = root.querySelector<HTMLElement>('[data-cfg-special]');
+    const update = () => {
+      const chosen = boxes.filter((b) => b.checked);
+      count.textContent = chosen.length ? `${chosen.length} ${root.dataset.count}` : root.dataset.none!;
+      list.replaceChildren(...chosen.map((b) => Object.assign(document.createElement('li'), { textContent: b.value })));
+      if (special) special.hidden = !chosen.some((b) => b.dataset.special !== undefined);
+      document.dispatchEvent(new CustomEvent('demande:attach', { detail: chosen.map((b) => b.value).join(', ') }));
+    };
+    boxes.forEach((b) => b.addEventListener('change', update));
+    root.querySelector('[data-cfg-reset]')?.addEventListener('click', () => {
+      boxes.forEach((b) => (b.checked = false));
+      update();
+    });
+    update();
+  });
+</script>
+
+<style>
+  .cfg__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .cfg__row { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: flex-start; }
+  .cfg__main { flex: 2 1 620px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-6); }
+  .cfg__group { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cfg__group--opt { padding-top: 20px; border-top: 1px solid var(--line); }
+  .cfg__ghead { display: flex; flex-direction: column; gap: 4px; padding: 0; margin-bottom: 14px; }
+  .cfg__gtitle { margin: 0; font: 500 24px/32px var(--font-sans); letter-spacing: -0.01em; }
+  .cfg__ghint { margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 24px; }
+  .cfg__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+  .mod { --_edge: var(--line); --_fill: var(--bg); position: relative; display: flex; gap: 12px; align-items: flex-start; min-height: 64px; padding: 14px 16px; box-sizing: border-box; background: linear-gradient(225deg, transparent 8.49px, var(--_edge) 0); cursor: pointer; }
+  .mod::before { content: ''; position: absolute; inset: 1px; background: linear-gradient(225deg, transparent 8.07px, var(--_fill) 0); }
+  .mod > * { position: relative; }
+  .mod:hover { --_edge: var(--border); }
+  .mod input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .mod:has(input:checked) { --_edge: var(--ink); --_fill: var(--surface); }
+  .mod:has(input:focus-visible) { outline: 2px solid var(--aurora); outline-offset: 2px; }
+  .mod--special { --_edge: var(--nova); }
+  .mod--special:has(input:checked) { --_edge: var(--nova); }
+  .mod--lock { --_edge: var(--border); --_fill: var(--surface-raised); cursor: default; }
+  .box { flex: none; position: relative; width: 20px; height: 20px; box-sizing: border-box; margin-top: 1px; border: 1px solid var(--border); border-radius: 50%; transition: border-color 0.2s ease-out; }
+  .box::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--dot, transparent); box-shadow: var(--glow, none); transition: background 0.2s ease-out; }
+  .mod--lock .box { border-color: var(--ink); --dot: var(--ink); }
+  .mod:has(input:checked) .box { border-color: var(--aurora); --dot: var(--aurora); --glow: var(--glow-aurora); }
+  .mod--special:has(input:checked) .box { border-color: var(--nova); --dot: var(--nova); --glow: none; }
+  .mod__txt { display: flex; flex-direction: column; gap: 2px; }
+  .mod__t { font-size: 16px; line-height: 22px; }
+  .mod__d { color: var(--ink-muted); font-size: 13px; line-height: 18px; }
+  .chip { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-muted); font: 500 12px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+  .chip:hover { background: var(--surface); }
+
+  .cfg__aside { flex: 1 1 320px; min-width: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 20px; padding: 32px; background: var(--surface); border: 1px solid var(--line); }
+  .cfg__stitle { margin: 0; font: 500 20px/28px var(--font-sans); }
+  .cfg__line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 15px; }
+  .cfg__line > span:first-child { display: flex; align-items: center; gap: 10px; }
+  .cfg__line .dae-star { background: var(--ink); }
+  .cfg__line .dae-star--aurora { background: var(--aurora); box-shadow: var(--glow-aurora); }
+  .cfg__line--mods { padding-top: 12px; border-top: 1px solid var(--line); }
+  .cfg__muted { color: var(--ink-muted); font-size: 14px; }
+  .cfg__chosen { display: flex; flex-direction: column; gap: 4px; margin: -8px 0 0; padding: 0 0 0 34px; font-size: 15px; }
+  .cfg__chosen:empty { display: none; }
+  .cfg__special { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--nova); font-size: 14px; line-height: 22px; }
+  .cfg__special[hidden] { display: none; }
+  .cfg__special a { color: var(--ink); }
+  .cfg__btn { height: auto; min-height: 48px; padding: 12px 24px; white-space: normal; text-align: center; }
+  .cfg__foot { margin: 0; color: var(--ink-muted); font-size: 13px; line-height: 20px; }
+  .cfg__after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cfg__after p { margin: 0; max-width: 720px; }
+  .cfg__after a { color: var(--ink); text-decoration: none; }
+  @media (max-width: 960px) { .cfg__aside { position: static; } }
+</style>

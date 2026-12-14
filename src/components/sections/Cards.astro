@@ -1,0 +1,68 @@
+---
+// Cartes à facette : leviers, rôles, formules, approches. Option : badge, puces, tags, bandeau de points forts, prix.
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'cards'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+const hasFooter = section.highlights.length > 0 || section.price || section.button;
+---
+
+<section class="sec cards" id={id} aria-labelledby={`${id}-title`}>
+  <div class="wrap cards__inner">
+    <div class="cards__head">
+      {section.badge && <p class="cards__badge"><span class="dae-star" aria-hidden="true"></span>{section.badge}</p>}
+      <SectionHeading id={`${id}-title`} section={section} />
+    </div>
+    <div class="cards__grid">
+      {section.items.map((card) => (
+        <div class="dae-card card">
+          {card.eyebrow ? <span class="dae-ov">{card.eyebrow}</span> : <span class="card__star" aria-hidden="true"><span class="dae-star"></span></span>}
+          <h3 class="card__title">{card.title}</h3>
+          {card.text && <p class="card__text">{card.text}</p>}
+          {card.bullets.length > 0 && <ul class="card__list">{card.bullets.map((b) => <li>{b}</li>)}</ul>}
+          {card.tags.length > 0 && <div class="card__tags">{card.tags.map((t) => <span class="dae-tag">{t}</span>)}</div>}
+        </div>
+      ))}
+    </div>
+    {hasFooter && (
+      <div class="cards__foot">
+        <div class="cards__highlights">
+          {section.highlightsLabel && <span class="dae-ov">{section.highlightsLabel}</span>}
+          {section.highlights.map((h) => <span class="dae-tag dae-tag--aurora"><span class="dae-star" aria-hidden="true"></span>{h}</span>)}
+        </div>
+        {(section.price || section.button) && (
+          <div class="cards__offer">
+            {section.price && <p class="cards__price">{section.price}{section.priceNote && <span>{section.priceNote}</span>}</p>}
+            {section.button && <a class="dae-btn" href={section.button.href}>{section.button.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>}
+          </div>
+        )}
+      </div>
+    )}
+    {section.note && <p class="cards__note">{section.note}</p>}
+  </div>
+</section>
+
+<style>
+  .cards__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .cards__head { display: flex; flex-direction: column; gap: var(--space-4); }
+  .cards__badge { display: inline-flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--ink); font: 500 13px/18px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .cards__badge .dae-star { background: var(--nova); }
+  .cards__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-6); }
+  .card__star .dae-star { background: var(--aurora); box-shadow: var(--glow-aurora); }
+  .card__title { margin: 0; font: 500 26px/34px var(--font-sans); letter-spacing: -0.01em; }
+  .card__text { margin: 0; color: var(--ink-muted); }
+  .card__list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; color: var(--ink-muted); }
+  .card__list li { position: relative; padding-left: 20px; }
+  .card__list li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--border); }
+  .card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; }
+  .cards__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--line); }
+  .cards__highlights { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+  .cards__offer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+  .cards__price { display: flex; flex-direction: column; margin: 0; font: 300 32px/1.1 var(--font-sans); }
+  .cards__price span { color: var(--ink-muted); font: 500 12px/16px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 6px; }
+  .cards__note { margin: 0; color: var(--ink-muted); font-size: 14px; }
+</style>

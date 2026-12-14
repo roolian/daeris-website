@@ -1,0 +1,23 @@
+---
+// Fil d'Ariane en bas de page (Accueil / page courante).
+interface Props {
+  home: string;
+  current: string;
+}
+const { home, current } = Astro.props;
+---
+
+<div class="crumb">
+  <nav class="wrap" aria-label="Fil d’Ariane">
+    <a href="/">{home}</a> <span aria-hidden="true">/</span> <span aria-current="page">{current}</span>
+  </nav>
+</div>
+
+<style>
+  .crumb { padding: var(--space-6) 0; border-top: 1px solid var(--line); }
+  nav { color: var(--ink-muted); font: 500 12px/16px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  nav span[aria-hidden] { margin: 0 8px; }
+  a { color: var(--ink-muted); text-decoration: none; }
+  a:hover { color: var(--ink); }
+  [aria-current] { color: var(--ink); }
+</style>

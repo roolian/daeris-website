@@ -1,0 +1,44 @@
+---
+// Haut de page des pages intérieures : surtitre, h1, chapeau, deux boutons, illustration optionnelle à droite.
+import type { Service } from '../../lib/content';
+import { nbsp, splitEmphasis } from '../../lib/format';
+
+interface Props {
+  hero: Service['hero'];
+}
+const { hero } = Astro.props;
+---
+
+<section class="page-hero hero" class:list={{ 'hero--art': !!hero.image }}>
+  {hero.image && <div class="hero__art" aria-hidden="true"><img src={hero.image} alt="" fetchpriority="high" /></div>}
+  <div class="wrap hero__inner">
+    {hero.eyebrow && <p class="dae-heading__overline">{hero.eyebrow}</p>}
+    <h1 class="hero__title">{splitEmphasis(nbsp(hero.title)).map((p) => (p.em ? <em>{p.text}</em> : p.text))}</h1>
+    {hero.lead && <p class="hero__lead">{hero.lead}</p>}
+    {(hero.primary || hero.secondary) && (
+      <div class="hero__actions">
+        {hero.primary && <a class="dae-btn" href={hero.primary.href}>{hero.primary.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>}
+        {hero.secondary && <a class="dae-btn dae-btn--ghost" href={hero.secondary.href}>{hero.secondary.label}</a>}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero { overflow: hidden; padding: clamp(48px, 7vw, 112px) 0; }
+  .hero--art { min-height: 560px; display: flex; align-items: center; }
+  .hero__inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+  .hero__inner > * { max-width: 640px; }
+  .hero__title { margin: 0; font: 200 clamp(36px, 4.2vw, 56px)/1.12 var(--font-sans); letter-spacing: -0.015em; text-wrap: balance; }
+  .hero__title em { font-style: normal; color: var(--aurora); }
+  .hero__lead { margin: 0; color: var(--ink-muted); font: 300 20px/32px var(--font-sans); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .hero__art { position: absolute; top: 0; right: 0; bottom: 0; z-index: 0; width: min(60%, 900px); pointer-events: none; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, transparent 0%, #000 25%, #000 76%, transparent 100%); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, transparent 0%, #000 25%, #000 76%, transparent 100%); mask-composite: intersect; }
+  .hero__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 80%; }
+  @media (max-width: 960px) {
+    .hero--art { min-height: 0; flex-direction: column-reverse; align-items: stretch; padding-top: 0; }
+    .hero__art { position: relative; width: 100%; height: 320px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%); }
+  }
+</style>

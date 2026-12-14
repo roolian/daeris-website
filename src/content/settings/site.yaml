@@ -64,3 +64,12 @@ footer:
   formHref: /contact
   legalLabel: Mentions légales
   legalHref: /mentions-legales
+breadcrumbHome: Accueil
+form:
+  nameLabel: Nom
+  companyLabel: Entreprise
+  emailLabel: Email
+  phoneLabel: Téléphone (facultatif)
+  privacy: Vos données servent uniquement à vous répondre.
+  privacyLinkLabel: En savoir plus
+  pending: 'Formulaire en cours de branchement : écrivez-nous directement par email en attendant.'
