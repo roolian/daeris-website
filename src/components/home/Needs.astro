@@ -1,0 +1,42 @@
+---
+import type { Home } from '../../lib/content';
+
+interface Props {
+  needs: Home['needs'];
+  id?: string;
+}
+const { needs, id } = Astro.props;
+---
+
+<section class="sec needs" id={id} aria-labelledby="needs-title">
+  {needs.image && <img class="needs__planet" src={needs.image} alt="" aria-hidden="true" width="1080" height="1080" loading="lazy" />}
+  <div class="wrap needs__inner">
+    <div class="dae-heading">
+      {needs.eyebrow && <p class="dae-heading__overline">{needs.eyebrow}</p>}
+      <h2 id="needs-title" class="dae-heading__title">{needs.title}</h2>
+    </div>
+    <div class="needs__grid">
+      {needs.items.map((n) => (
+        <a class="dae-card" href={n.href}>
+          <span class="dae-card__index" aria-hidden="true"><span class="dae-star"></span></span>
+          <h3 class="dae-card__title">{n.title}</h3>
+          <p class="dae-card__text">{n.text}</p>
+          {n.tags.length > 0 && <ul class="needs__tags">{n.tags.map((t) => <li class="dae-tag">{t}</li>)}</ul>}
+          {n.linkLabel && <span class="dae-btn dae-btn--quiet dae-card__more">{n.linkLabel} <span class="dae-btn__arrow" aria-hidden="true">→</span></span>}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .needs { position: relative; overflow: hidden; }
+  .needs__inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--space-12); }
+  .needs__planet { position: absolute; left: -170px; bottom: -120px; width: 760px; height: 760px; pointer-events: none; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
+  .needs__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: var(--space-8); }
+  .needs__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 768px) {
+    .needs { padding-bottom: 330px; background: linear-gradient(to bottom, var(--bg) calc(100% - 160px), var(--surface)); }
+    .needs__planet { left: -95px; bottom: -60px; width: 420px; height: 420px; }
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+import type { Home } from '../../lib/content';
+
+interface Props {
+  realisations: Home['realisations'];
+  id?: string;
+}
+const { realisations: r, id = 'realisations' } = Astro.props;
+---
+
+<section class="sec" id={id} aria-labelledby="realisations-title">
+  <div class="wrap real">
+    <div class="real__head">
+      <div class="dae-heading">
+        {r.eyebrow && <p class="dae-heading__overline">{r.eyebrow}</p>}
+        <h2 id="realisations-title" class="dae-heading__title">{r.title}</h2>
+        {r.intro && <p class="dae-heading__lead">{r.intro}</p>}
+      </div>
+      {r.linkLabel && r.href && <a class="dae-btn dae-btn--ghost" href={r.href}>{r.linkLabel}</a>}
+    </div>
+    <div class="real__grid">
+      {r.items.map((item) => (
+        <article class="real__item">
+          {item.image
+            ? <img class="real__img" src={item.image} alt={item.alt ?? ''} loading="lazy" />
+            : <div class="dae-slot real__img" aria-hidden="true">Capture à venir</div>}
+          {item.category && <p class="dae-heading__overline real__cat">{item.category}</p>}
+          <h3 class="real__title">{item.title}</h3>
+          {item.tag && <span class="dae-tag real__tag">{item.tag}</span>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .real { display: flex; flex-direction: column; gap: var(--space-12); }
+  .real__head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-6); }
+  .real__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--space-8); }
+  .real__item { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  .real__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); }
+  .real__cat { margin-top: var(--space-2); }
+  .real__cat::after { display: none; }
+  .real__title { margin: 0; font: 400 20px/28px var(--font-sans); }
+  .real__tag { align-self: flex-start; max-width: 100%; white-space: normal; height: auto; min-height: 28px; }
+</style>

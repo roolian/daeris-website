@@ -1,0 +1,48 @@
+---
+import type { Home, Site } from '../../lib/content';
+
+interface Props {
+  contact: Home['contact'];
+  site: Site;
+  id?: string;
+}
+const { contact, site, id = 'contact' } = Astro.props;
+---
+
+<section class="sec cta" id={id} aria-labelledby="cta-title">
+  <div class="wrap cta__row">
+    <div class="cta__text">
+      {contact.eyebrow && <p class="dae-heading__overline">{contact.eyebrow}</p>}
+      <h2 id="cta-title" class="cta__title">{contact.title}</h2>
+      {contact.text && <p class="cta__lead">{contact.text}</p>}
+      {contact.points.length > 0 && (
+        <ul class="cta__points">{contact.points.map((p) => <li><span class="dae-star" aria-hidden="true"></span>{p}</li>)}</ul>
+      )}
+      <div class="cta__actions">
+        <a class="dae-btn" href={contact.button.href}>{contact.button.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>
+        {site.email && <a class="cta__mail" href={`mailto:${site.email}`}>{site.email}</a>}
+      </div>
+    </div>
+    {contact.image && <div class="cta__art"><img src={contact.image} alt="" aria-hidden="true" width="1000" height="1000" loading="lazy" /></div>}
+  </div>
+</section>
+
+<style>
+  .cta { position: relative; overflow: hidden; border-top: 1px solid var(--line); }
+  .cta__row { display: grid; grid-template-columns: minmax(0, 680px) minmax(320px, 1fr); gap: var(--space-12); align-items: center; }
+  .cta__text { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+  .cta__title { margin: 0; font: 200 clamp(40px, 4vw, 56px)/1.1 var(--font-sans); letter-spacing: -0.015em; text-wrap: balance; }
+  .cta__lead { margin: 0; color: var(--ink-muted); font: 300 20px/32px var(--font-sans); }
+  .cta__points { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+  .cta__points li { display: flex; align-items: center; gap: var(--space-3); }
+  .cta__points .dae-star { background: var(--aurora); }
+  .cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+  .cta__mail { padding-bottom: 2px; border-bottom: 1px solid var(--line); color: var(--ink-muted); font: 500 13px/18px var(--font-mono); letter-spacing: 0.08em; text-decoration: none; }
+  .cta__mail:hover { color: var(--ink); border-color: var(--aurora); }
+  .cta__art { min-width: 0; }
+  .cta__art img { display: block; width: 420px; max-width: none; height: auto; margin: -24px 0 -24px 4%; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  @media (max-width: 860px) {
+    .cta__row { grid-template-columns: 1fr; }
+    .cta__art img { width: min(420px, 100%); margin: 0 auto; }
+  }
+</style>

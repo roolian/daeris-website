@@ -1,21 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Services from '../components/Services.astro';
-import Pricing from '../components/Pricing.astro';
-import Process from '../components/Process.astro';
-import CallToAction from '../components/CallToAction.astro';
-import Contact from '../components/Contact.astro';
-import { getHome, getOffers, getSite } from '../lib/content';
+import Hero from '../components/home/Hero.astro';
+import References from '../components/home/References.astro';
+import Needs from '../components/home/Needs.astro';
+import Expertise from '../components/home/Expertise.astro';
+import Realisations from '../components/home/Realisations.astro';
+import ContactCta from '../components/home/ContactCta.astro';
+import { getHome, getSite } from '../lib/content';
 
-const [site, home, offers] = await Promise.all([getSite(), getHome(), getOffers()]);
+const [site, home] = await Promise.all([getSite(), getHome()]);
 ---
 
-<BaseLayout title={home.seoTitle || undefined} description={home.seoDescription || undefined}>
+<BaseLayout title={home.seoTitle || undefined} description={home.seoDescription || undefined} backdrop={home.hero.image}>
   <Hero hero={home.hero} />
-  <Services services={home.services} />
-  <Pricing heading={home.offers} offers={offers} />
-  <Process process={home.process} />
-  <CallToAction cta={home.cta} />
-  <Contact contact={home.contact} site={site} />
+  <References references={home.references} />
+  <Needs needs={home.needs} />
+  <Expertise expertise={home.expertise} />
+  <Realisations realisations={home.realisations} />
+  <ContactCta contact={home.contact} site={site} />
 </BaseLayout>

@@ -2,8 +2,8 @@ name: Daeris
 legalName: Julien Sartory — Daeris (EI)
 tagline: Création digitale
 description: >-
-  Daeris aide les commerçants, restaurateurs, artisans et TPE de Brive-la-Gaillarde
-  et de Corrèze à être trouvés localement : site rapide, fiche Google optimisée et suivi mensuel.
+  Agence web à Brive-la-Gaillarde : sites qui travaillent pour vous, outils sur mesure
+  et référencement, du commerce de proximité à la grande organisation.
 phone: 06 00 00 00 00
 phoneE164: '+33600000000'
 email: contact@daeris.fr
@@ -26,3 +26,41 @@ formEndpoint: ''
 social:
   - label: LinkedIn
     url: https://www.linkedin.com/
+navigation:
+  links:
+    - label: Visibilité
+      href: /visibilite-google
+    - label: Outils
+      href: /outils-sur-mesure
+    - label: Suivi
+      href: /suivi-maintenance
+    - label: Expertise
+      href: /renfort-equipe
+  cta:
+    label: Nous contacter
+    href: /contact
+footer:
+  columns:
+    - title: Services
+      links:
+        - label: Visibilité sur Google
+          href: /visibilite-google
+        - label: Outils sur mesure
+          href: /outils-sur-mesure
+        - label: Suivi et maintenance
+          href: /suivi-maintenance
+        - label: Renfort d’équipe
+          href: /renfort-equipe
+    - title: Daeris
+      links:
+        - label: Expertise
+          href: /#expertise
+        - label: Réalisations
+          href: /#realisations
+        - label: Blog
+          href: /blog
+  contactTitle: Contact
+  formLabel: Formulaire de contact
+  formHref: /contact
+  legalLabel: Mentions légales
+  legalHref: /mentions-legales

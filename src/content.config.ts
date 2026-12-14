@@ -7,6 +7,7 @@ import { z } from 'astro/zod';
 
 const text = z.string().nullish();
 const cta = z.object({ label: z.string(), href: z.string() });
+const link = cta;
 
 const offer = z.object({
   name: z.string(),
@@ -43,6 +44,15 @@ const site = singleton(
     siret: text,
     formEndpoint: text,
     social: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
+    navigation: z.object({ links: z.array(link).default([]), cta: link.nullish() }),
+    footer: z.object({
+      columns: z.array(z.object({ title: z.string(), links: z.array(link).default([]) })).default([]),
+      contactTitle: text,
+      formLabel: text,
+      formHref: text,
+      legalLabel: text,
+      legalHref: text,
+    }),
   }),
 );
 
@@ -53,15 +63,49 @@ const home = singleton(
   z.object({
     seoTitle: text,
     seoDescription: text,
-    hero: z.object({ eyebrow: text, title: z.string(), subtitle: text, primary: cta, secondary: cta }),
-    services: z.object({
-      ...section,
-      items: z.array(z.object({ title: z.string(), text: z.string(), quote: text })).default([]),
+    hero: z.object({ eyebrow: text, title: z.string(), lead: text, image: text, primary: cta, secondary: cta.nullish() }),
+    references: z.object({
+      title: text,
+      items: z.array(z.object({ name: z.string(), logo: text })).default([]),
     }),
-    offers: z.object(section),
-    process: z.object({ ...section, steps: z.array(z.object({ title: z.string(), text: z.string() })).default([]) }),
-    cta: z.object({ title: z.string(), text: text, button: cta }),
-    contact: z.object(section),
+    needs: z.object({
+      eyebrow: text,
+      title: text,
+      image: text,
+      items: z
+        .array(
+          z.object({
+            title: z.string(),
+            text: z.string(),
+            tags: z.array(z.string()).default([]),
+            linkLabel: text,
+            href: z.string(),
+          }),
+        )
+        .default([]),
+    }),
+    expertise: z.object({
+      ...section,
+      poles: z
+        .array(z.object({ name: z.string(), title: z.string(), text: z.string(), image: text, alt: text }))
+        .default([]),
+    }),
+    realisations: z.object({
+      ...section,
+      linkLabel: text,
+      href: text,
+      items: z
+        .array(z.object({ category: text, title: z.string(), tag: text, image: text, alt: text }))
+        .default([]),
+    }),
+    contact: z.object({
+      eyebrow: text,
+      title: z.string(),
+      text: text,
+      points: z.array(z.string()).default([]),
+      image: text,
+      button: cta,
+    }),
   }),
 );
 

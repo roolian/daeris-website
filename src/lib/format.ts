@@ -9,3 +9,8 @@ export function formatPrice(min?: number | null, max?: number | null, unit = 'HT
 export function formatDate(date: Date): string {
   return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(date);
 }
+
+/** Découpe « texte *mot* texte » pour mettre en couleur les mots entre astérisques (titres édités dans le CMS). */
+export function splitEmphasis(text: string): { text: string; em: boolean }[] {
+  return text.split(/\*([^*]+)\*/).map((part, i) => ({ text: part, em: i % 2 === 1 })).filter((p) => p.text);
+}

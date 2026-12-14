@@ -1,10 +1,10 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import type { Home, Site } from '../lib/content';
+import type { Site } from '../lib/content';
 
 interface Props {
   id?: string;
-  contact: Home['contact'];
+  contact: { eyebrow?: string | null; title?: string | null; intro?: string | null };
   site: Site;
 }
 const { id = 'contact', contact, site } = Astro.props;
@@ -65,7 +65,7 @@ const label = 'text-xs font-normal uppercase tracking-label text-paper/80';
         <p class="text-xs text-muted">
           Vos données servent uniquement à vous répondre. <a href="/mentions-legales" class="underline underline-offset-4">En savoir plus</a>
         </p>
-        <button type="submit" class="btn btn-primary">Envoyer</button>
+        <button type="submit" class="dae-btn">Envoyer</button>
       </div>
       <p class="hidden text-sm text-muted sm:col-span-2" role="status" data-form-status></p>
     </form>

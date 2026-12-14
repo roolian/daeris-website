@@ -1,0 +1,86 @@
+---
+import type { Home } from '../../lib/content';
+
+interface Props {
+  expertise: Home['expertise'];
+  id?: string;
+}
+const { expertise, id = 'expertise' } = Astro.props;
+---
+
+<section class="sec expertise" id={id} aria-labelledby="expertise-title">
+  <div class="wrap expertise__inner">
+    <div class="dae-heading">
+      {expertise.eyebrow && <p class="dae-heading__overline">{expertise.eyebrow}</p>}
+      <h2 id="expertise-title" class="dae-heading__title">{expertise.title}</h2>
+      {expertise.intro && <p class="dae-heading__lead">{expertise.intro}</p>}
+    </div>
+
+    <!-- Onglets : sans JavaScript, les trois pôles s'affichent les uns sous les autres -->
+    <div class="expertise__tabs" role="tablist" aria-label={expertise.title ?? undefined} hidden>
+      {expertise.poles.map((p, i) => (
+        <button class="expertise__tab" role="tab" type="button" id={`pole-tab-${i}`} aria-controls={`pole-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{p.name}</button>
+      ))}
+    </div>
+
+    {expertise.poles.map((p, i) => (
+      <div class="expertise__pole" id={`pole-${i}`} role="tabpanel" aria-labelledby={`pole-tab-${i}`}>
+        {p.image && <div class="dae-frame expertise__art"><img src={p.image} alt={p.alt ?? ''} width="1000" height="1000" loading="lazy" /></div>}
+        <div class="expertise__panel">
+          <p class="dae-heading__overline">{p.name}</p>
+          <h3 class="expertise__title">{p.title}</h3>
+          <p class="expertise__text">{p.text}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Active les onglets : un pôle visible à la fois, flèches gauche/droite au clavier.
+  document.querySelectorAll<HTMLElement>('.expertise').forEach((root) => {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    if (!list || tabs.length < 2) return;
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        t.setAttribute('aria-selected', String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+        panels[j].hidden = i !== j;
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) select((i + d + tabs.length) % tabs.length, true);
+      });
+    });
+    list.hidden = false;
+    select(0);
+  });
+</script>
+
+<style>
+  .expertise { background: var(--surface); }
+  .expertise__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .expertise__tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  .expertise__tabs[hidden] { display: none; }
+  .expertise__tab { margin-right: var(--space-6); padding: var(--space-4) var(--space-6) var(--space-4) 0; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--ink-muted); font: 500 13px/18px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: color 0.2s ease-out, border-color 0.2s ease-out; }
+  .expertise__tab:hover, .expertise__tab[aria-selected='true'] { color: var(--ink); }
+  .expertise__tab[aria-selected='true'] { border-bottom-color: var(--aurora); }
+  .expertise__pole { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-12); align-items: center; }
+  .expertise__pole[hidden] { display: none; }
+  .expertise__art { width: 100%; max-width: 520px; justify-self: center; }
+  .expertise__panel { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); min-height: 440px; padding: var(--space-12); background: var(--bg); border: 1px solid var(--line); }
+  .expertise__panel > * { max-width: 440px; margin: 0; }
+  .expertise__title { font: 300 28px/36px var(--font-sans); color: var(--ink); }
+  .expertise__text { font: 400 16px/26px var(--font-sans); color: var(--ink-muted); }
+  @media (max-width: 768px) {
+    .expertise__pole { grid-template-columns: 1fr; gap: var(--space-8); }
+    .expertise__art { max-width: 320px; }
+    .expertise__panel { min-height: 0; padding: var(--space-8); }
+  }
+</style>

@@ -49,66 +49,98 @@ content:
         type: object
         fields:
           - { name: eyebrow, label: Surtitre, type: string }
-          - { name: title, label: Titre principal, type: string, required: true }
-          - { name: subtitle, label: Sous-titre, type: text }
+          - { name: title, label: Titre principal, type: string, required: true, description: "Entourez un mot d'astérisques pour le mettre en couleur, par exemple *avancer*" }
+          - { name: lead, label: Texte d'introduction, type: text }
+          - { name: image, label: Illustration de fond, type: image }
           - { name: primary, label: Bouton principal, component: cta }
           - { name: secondary, label: Bouton secondaire, component: cta }
-      - name: services
+      - name: references
+        label: Références
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - name: items
+            label: Clients
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - { name: name, label: Nom du client, type: string, required: true }
+              - { name: logo, label: Logo, type: image }
+      - name: needs
+        label: Vos besoins
+        type: object
+        fields:
+          - { name: eyebrow, label: Surtitre, type: string }
+          - { name: title, label: Titre, type: string }
+          - { name: image, label: Illustration décorative, type: image }
+          - name: items
+            label: Cartes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: text, label: Texte, type: text, required: true }
+              - { name: tags, label: Mots-clés, type: string, list: true }
+              - { name: linkLabel, label: Texte du lien, type: string }
+              - { name: href, label: Lien, type: string, required: true, description: "Adresse de la page, par exemple /visibilite-google" }
+      - name: expertise
         label: Expertise
         type: object
         fields:
           - { name: eyebrow, label: Surtitre, type: string }
           - { name: title, label: Titre, type: string }
           - { name: intro, label: Introduction, type: text }
+          - name: poles
+            label: Métiers
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name}"
+            fields:
+              - { name: name, label: Nom de l'onglet, type: string, required: true }
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: text, label: Texte, type: text, required: true }
+              - { name: image, label: Illustration, type: image }
+              - { name: alt, label: Description de l'illustration, type: string, description: "Lue par les lecteurs d'écran" }
+      - name: realisations
+        label: Réalisations
+        type: object
+        fields:
+          - { name: eyebrow, label: Surtitre, type: string }
+          - { name: title, label: Titre, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: linkLabel, label: Texte du bouton, type: string }
+          - { name: href, label: Lien du bouton, type: string }
           - name: items
-            label: Pôles
+            label: Projets
             type: object
             list:
               collapsible:
                 collapsed: true
                 summary: "{title}"
             fields:
-              - { name: title, label: Pôle, type: string, required: true }
-              - { name: text, label: Texte, type: text, required: true }
-              - { name: quote, label: Citation, type: string }
-      - name: offers
-        label: Offres (en-tête)
+              - { name: category, label: Catégorie, type: string }
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: tag, label: Étiquette, type: string }
+              - { name: image, label: Capture, type: image }
+              - { name: alt, label: Description de la capture, type: string }
+      - name: contact
+        label: Appel au contact
         type: object
         fields:
           - { name: eyebrow, label: Surtitre, type: string }
-          - { name: title, label: Titre, type: string }
-          - { name: intro, label: Introduction, type: text }
-      - name: process
-        label: Méthodologie
-        type: object
-        fields:
-          - { name: eyebrow, label: Surtitre, type: string }
-          - { name: title, label: Titre, type: string }
-          - { name: intro, label: Introduction, type: text }
-          - name: steps
-            label: Étapes
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{title}"
-            fields:
-              - { name: title, label: Étape, type: string, required: true }
-              - { name: text, label: Texte, type: text, required: true }
-      - name: cta
-        label: Bandeau d'appel à l'action
-        type: object
-        fields:
           - { name: title, label: Titre, type: string, required: true }
           - { name: text, label: Texte, type: text }
+          - { name: points, label: Points forts, type: string, list: true }
+          - { name: image, label: Illustration, type: image }
           - { name: button, label: Bouton, component: cta }
-      - name: contact
-        label: Contact
-        type: object
-        fields:
-          - { name: eyebrow, label: Surtitre, type: string }
-          - { name: title, label: Titre, type: string }
-          - { name: intro, label: Introduction, type: text }
 
   - name: offers
     label: Offres et tarifs
@@ -156,6 +188,43 @@ content:
         fields:
           - { name: label, label: Réseau, type: string, required: true }
           - { name: url, label: Adresse de la page, type: string, required: true }
+      - name: navigation
+        label: Menu
+        type: object
+        fields:
+          - name: links
+            label: Liens du menu
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Libellé, type: string, required: true }
+              - { name: href, label: Lien, type: string, required: true }
+          - { name: cta, label: Bouton du menu, component: cta }
+      - name: footer
+        label: Pied de page
+        type: object
+        fields:
+          - name: columns
+            label: Colonnes de liens
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - { name: title, label: Titre, type: string, required: true }
+              - name: links
+                label: Liens
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Libellé, type: string, required: true }
+                  - { name: href, label: Lien, type: string, required: true }
+          - { name: contactTitle, label: Titre de la colonne contact, type: string }
+          - { name: formLabel, label: Texte du lien vers le formulaire, type: string }
+          - { name: formHref, label: Lien vers le formulaire, type: string }
+          - { name: legalLabel, label: Texte du lien mentions légales, type: string }
+          - { name: legalHref, label: Lien mentions légales, type: string }
       # Champs techniques, masqués au client et conservés grâce à settings.content.merge.
       - { name: latitude, type: string, hidden: true }
       - { name: longitude, type: string, hidden: true }

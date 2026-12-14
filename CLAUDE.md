@@ -24,7 +24,7 @@ Le client reçoit une invitation par email, se connecte avec un code à usage un
 ## Organisation
 ```
 .pages.yml                  Schéma de TOUS les contenus éditables (côté CMS)
-src/content/settings/*.yaml Singletons : site (NAP/SEO), home (textes des sections), offers (tarifs)
+src/content/settings/*.yaml Singletons : site (NAP/SEO, menu, pied de page), home (textes des sections), offers (offres)
 src/content/posts/*.md      Blog
 src/content/pages/*.md      Pages simples servies à la racine (/mentions-legales…)
 src/content.config.ts       Schémas zod de toutes les collections (singletons inclus) — à garder aligné avec .pages.yml
@@ -37,14 +37,15 @@ src/layouts/BaseLayout.astro Shell HTML + SEO + header/footer
 
 ## Conventions
 - **Aucun texte en dur dans les composants** : tout texte visible vient des contenus éditables (singletons ou collections). Les composants reçoivent les données en props, typées depuis `src/lib/content.ts`.
-- Une section = un composant (`Hero`, `Services`, `Pricing`, `Process`, `CallToAction`, `Contact`, `Footer`). Chaque section prend un `id` optionnel (ancre) et un titre `h2` relié par `aria-labelledby`.
+- Une section = un composant. Accueil : `src/components/home/` (`Hero`, `References`, `Needs`, `Expertise`, `Realisations`, `ContactCta`) ; communs : `Header`, `Footer`, `Logo`, `SectionHeading`, `Contact` (formulaire), `Pricing`. Chaque section prend un `id` optionnel (ancre) et un titre `h2` relié par `aria-labelledby`.
 - Ajouter un champ éditable : 1) `.pages.yml`, 2) `src/content.config.ts` (zod), 3) le YAML/MD de contenu, 4) le composant. Les types des composants suivent le schéma zod.
 - Champs optionnels : `nullish()` dans `src/content.config.ts`, car un champ vidé dans le CMS peut être enregistré à `null`. Les composants testent donc la valeur avant de l'afficher.
 - Champs techniques : `hidden: true` dans `.pages.yml`. Ils ne sont conservés à l'enregistrement que grâce à `settings.content.merge: true` : ne pas retirer ce réglage.
 - Labels de `.pages.yml` en français simple, écrits pour un commerçant (« Titre pour Google », pas « seoTitle »).
 - YAML édité à la main : quoter les valeurs contenant « : » (typographie française) — sinon le build casse. Le CMS gère le quoting lui-même à l'enregistrement.
-- Style : uniquement des utilitaires Tailwind + les classes de `global.css` (`container-site`, `label`, `btn btn-primary|btn-ghost`, `prose-site`). Pour un client, changer d'abord les tokens `@theme` (couleurs, police, tracking).
-- Police auto-hébergée via `@fontsource-variable/*` (pas de Google Fonts, pour la perf et le RGPD).
+- Style : design system Daeris (thème Nuit) repris de la maquette « Maquettes daeris.fr » : tokens et composants `dae-*` dans `src/styles/daeris.css` (`dae-btn`, `dae-card`, `dae-tag`, `dae-heading`, `dae-field`, `dae-frame`, `dae-slot`, `.wrap`, `.sec`) ; styles propres à une section dans le `<style>` scopé du composant (`:global(svg)` pour atteindre le SVG de `Logo`). Utilitaires Tailwind alignés dans `global.css` (`container-site`, `label`, `prose-site`) pour le blog et les pages simples. Pour un client, changer d'abord les tokens.
+- Titres édités dans le CMS : un mot entre astérisques (`*avancer*`) est mis en couleur (`splitEmphasis` dans `src/lib/format.ts`).
+- Polices auto-hébergées via `@fontsource-variable/jost` et `@fontsource-variable/jetbrains-mono` (pas de Google Fonts, pour la perf et le RGPD).
 
 ## SEO / local
 - NAP (nom, adresse, téléphone) : source unique `settings/site.yaml`, réutilisée par le footer, la section contact et le JSON-LD. Doit être **identique** à la fiche Google Business.
@@ -60,6 +61,6 @@ src/layouts/BaseLayout.astro Shell HTML + SEO + header/footer
 Stats (Umami/Matomo), rapport mensuel automatisé, instance Pages CMS (VPS, PostgreSQL, GitHub App, envoi d'emails), endpoint du formulaire (champ `formEndpoint`, masqué dans le CMS, envoi bloqué tant qu'il est vide), édition visuelle.
 
 ## Placeholders à remplacer
-- Logos SVG officiels (wordmark typographique dans `Logo.astro`, loup PNG dans `Hero.astro`)
+- Logos des clients (bandeau Références) et captures des réalisations : emplacements vides en attendant
 - Téléphone, adresse, SIRET, hébergeur (mentions légales)
 - Tarifs : hypothèses à valider par Julien avant publication

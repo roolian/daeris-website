@@ -1,0 +1,112 @@
+/* Design system Daeris (thème Nuit), repris de la maquette « Maquettes daeris.fr ».
+   Tokens puis composants préfixés dae-. Pour un site client, changer d'abord les tokens. */
+
+:root {
+  --font-sans: 'Jost Variable', 'Futura', 'Century Gothic', 'Avenir Next', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-full: 9999px;
+  --control: 48px;
+  --control-sm: 36px;
+  --hairline: 1px;
+  --star: 6px;
+  --container: 1200px;
+  --measure: 640px;
+  --bg: #070815;
+  --surface: #0f1331;
+  --surface-raised: #171b3d;
+  --line: #232a52;
+  --border: #6c73a3;
+  --ink: #f3f4fb;
+  --ink-muted: #a9aed3;
+  --on-ink: #070815;
+  --aurora: #5ce6c4;
+  --on-aurora: #04120e;
+  --aurora-soft: #0c2a33;
+  --nova: #ff8a5c;
+  --danger: #ff8370;
+  --glow-aurora: 0 0 0 1px #5ce6c466, 0 0 32px -4px #5ce6c480;
+  --focus-ring: 0 0 0 2px #070815, 0 0 0 4px #5ce6c4;
+  --veil: #0f13318c;
+}
+
+/* Mise en page commune */
+.wrap { box-sizing: border-box; width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--space-8); }
+.sec { padding: var(--space-32) 0; }
+@media (max-width: 768px) {
+  .wrap { padding: 0 20px; }
+  .sec { padding: var(--space-16) 0; }
+}
+
+/* Étoile : le nœud d'une constellation */
+.dae-star { display: inline-block; flex: none; width: var(--star); height: var(--star); border-radius: var(--radius-full); background: var(--ink); }
+
+/* Bouton : coin haut droit coupé */
+.dae-btn { --_bg: var(--ink); --_fg: var(--on-ink); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); height: var(--control); padding: 0 var(--space-6); border: 0; border-radius: 0; background: linear-gradient(225deg, transparent calc(var(--space-3) * 0.7071), var(--_bg) 0); color: var(--_fg); font: 500 13px/18px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: box-shadow 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out; }
+.dae-btn:hover { --_bg: var(--aurora); --_fg: var(--on-aurora); color: var(--_fg); }
+.dae-btn:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+.dae-btn__arrow { transition: transform 0.2s ease-out; }
+.dae-btn:hover .dae-btn__arrow { transform: translateX(4px); }
+.dae-btn--ghost { background: transparent; border: var(--hairline) solid var(--border); color: var(--ink); }
+.dae-btn--ghost:hover { border-color: var(--ink); color: var(--ink); }
+.dae-btn--quiet { height: auto; padding: var(--space-1) 0; background: transparent; border-bottom: var(--hairline) solid var(--border); color: var(--ink); }
+.dae-btn--quiet:hover { border-color: var(--aurora); color: var(--aurora); }
+.dae-btn--sm { height: var(--control-sm); padding: 0 var(--space-4); font-size: 12px; }
+
+/* Étiquette */
+.dae-tag { box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--space-2); height: 28px; padding: 0 var(--space-3); border: var(--hairline) solid var(--line); border-radius: var(--radius-xs); color: var(--ink-muted); font: 500 12px/16px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+
+/* Carte : contour à facette, coin haut droit coupé */
+.dae-card { --_edge: var(--line); --_fill: var(--surface); position: relative; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8); background: linear-gradient(225deg, transparent calc(var(--space-3) * 0.7071), var(--_edge) 0); color: var(--ink); text-decoration: none; }
+.dae-card::before { content: ''; position: absolute; inset: var(--hairline); background: linear-gradient(225deg, transparent calc(var(--space-3) * 0.7071 - 0.414px), var(--_fill) 0); }
+.dae-card > * { position: relative; }
+a.dae-card:hover { --_edge: var(--border); --_fill: var(--surface-raised); }
+a.dae-card:focus-visible { outline: 2px solid transparent; box-shadow: var(--focus-ring); }
+.dae-card__index { display: flex; align-items: center; gap: var(--space-3); }
+.dae-card__index .dae-star { background: var(--aurora); transition: box-shadow 0.2s ease-out; }
+a.dae-card:hover .dae-star { box-shadow: var(--glow-aurora); }
+.dae-card__title { margin: var(--space-4) 0 0; font: 300 28px/36px var(--font-sans); }
+.dae-card__text { margin: 0; color: var(--ink-muted); font: 400 16px/26px var(--font-sans); }
+.dae-card__more { align-self: flex-start; margin-top: auto; }
+
+/* Titre de section : surtitre + titre + chapeau */
+.dae-heading { display: flex; flex-direction: column; gap: var(--space-4); max-width: 760px; }
+.dae-heading__overline { display: flex; align-items: center; gap: var(--space-3); margin: 0; color: var(--aurora); font: 500 12px/16px var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; }
+.dae-heading__overline::after { content: ''; width: var(--space-12); height: var(--hairline); background: var(--border); }
+.dae-heading__title { margin: 0; font: 300 40px/48px var(--font-sans); letter-spacing: -0.01em; text-wrap: balance; }
+.dae-heading__lead { margin: 0; color: var(--ink-muted); font: 300 20px/32px var(--font-sans); }
+@media (max-width: 480px) {
+  .dae-heading__overline { letter-spacing: 0.12em; }
+  .dae-heading__overline::after { display: none; }
+  .dae-heading__title { font-size: 32px; line-height: 40px; }
+}
+
+/* Champ de formulaire */
+.dae-field { display: flex; flex-direction: column; gap: var(--space-2); }
+.dae-field__label { color: var(--ink); font: 500 13px/18px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+.dae-field__input { box-sizing: border-box; width: 100%; height: var(--control); padding: 0 var(--space-4); background: var(--surface); border: var(--hairline) solid var(--border); border-radius: var(--radius-xs); color: var(--ink); font: 400 16px/26px var(--font-sans); }
+textarea.dae-field__input { height: auto; min-height: 120px; padding: var(--space-3) var(--space-4); resize: vertical; }
+.dae-field__input::placeholder { color: var(--ink-muted); opacity: 0.85; }
+.dae-field__input:focus-visible { outline: 2px solid transparent; border-color: var(--aurora); box-shadow: var(--focus-ring); }
+
+/* Cadre à facette pour les illustrations */
+.dae-frame { position: relative; background: linear-gradient(225deg, transparent 7.49px, color-mix(in srgb, var(--border) 60%, transparent) 7.49px, color-mix(in srgb, var(--border) 60%, transparent) 8.49px, transparent 8.49px) border-box, var(--bg); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+.dae-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+
+/* Emplacement en attente d'un visuel (logo, capture) */
+.dae-slot { box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: var(--space-4); border: 1px solid var(--line); color: var(--ink-muted); font: 500 11px/16px var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class^='dae-'], [class*=' dae-'] { transition: none !important; animation: none !important; }
+}

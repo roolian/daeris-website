@@ -1,75 +1,94 @@
-seoTitle: Daeris — Site internet & visibilité locale à Brive-la-Gaillarde
-seoDescription: "Être trouvé par vos clients à Brive et en Corrèze : site
-  rapide, fiche Google optimisée, référencement local et rapport mensuel. Pour
-  commerçants, restaurateurs, artisans et TPE."
+seoTitle: 'Daeris · Agence web à Brive-la-Gaillarde : sites, outils sur mesure et référencement'
+seoDescription: 'Des sites qui travaillent pour vous, des outils qui simplifient votre quotidien, un référencement qui vous rend visible. Du commerce de proximité à la grande organisation.'
 hero:
-  eyebrow: Brive-la-Gaillarde · Corrèze
-  title: Soyez visible pour vos clients locaux
-  subtitle: Site rapide, fiche Google soignée, référencement local et suivi chaque
-    mois. Une offre pensée pour les commerçants, restaurateurs, artisans et TPE
-    de Corrèze.
+  eyebrow: Agence web à Brive-la-Gaillarde
+  title: Des outils digitaux qui font *avancer* votre activité.
+  lead: Des sites qui travaillent pour vous, des outils qui simplifient votre quotidien, un référencement qui vous rend visible. Du commerce de proximité à la grande organisation, la même exigence à chaque échelle.
+  image: /uploads/ciel-nuit.jpg
   primary:
-    label: Voir les offres
-    href: "#offres"
+    label: Démarrer un projet
+    href: /contact
   secondary:
-    label: Parlons de votre projet
-    href: "#contact"
-services:
-  eyebrow: Expertise
-  title: Quatre pôles, un seul objectif
-  intro: "Que l’on vous trouve quand on vous cherche. Le site n’est qu’une brique
-    : c’est l’ensemble qui fait venir des clients."
+    label: Renforcer votre équipe
+    href: /renfort-equipe
+references:
+  title: Ils nous font confiance
   items:
-    - title: Communication
-      text: "Une image claire et cohérente partout où l’on vous croise : site, fiche
-        Google, réseaux, devanture numérique."
-      quote: Votre image, c’est la première impression que vous laissez.
-    - title: Emarketing
-      text: "Fiche Google Business optimisée, avis clients, publications régulières :
-        on attire ceux qui cherchent « près de chez moi »."
-      quote: Être visible là où vos clients regardent déjà.
-    - title: Optimisation
-      text: "Référencement local, données structurées, Search Console et pages rapides
-        : chaque détail compte pour remonter dans les résultats."
-      quote: Un site lent est un client perdu.
-    - title: Développement
-      text: Des sites modernes, ultra-rapides et simples à mettre à jour, construits
-        par un développeur avec plus de 15 ans d’expérience.
-      quote: La technique au service de votre activité, pas l’inverse.
-offers:
-  eyebrow: Offres
-  title: Un site, puis de la visibilité qui dure
-  intro: Un pack pour démarrer sur de bonnes bases, un abonnement pour rester
-    visible mois après mois.
-process:
-  eyebrow: Méthodologie
-  title: Du premier café au rapport mensuel
-  intro: Une démarche simple, transparente, sans jargon.
-  steps:
-    - title: Découverte
-      text: On échange sur votre activité, vos clients, vos concurrents locaux et vos
-        objectifs.
-    - title: Maquette en ligne
-      text: Vous découvrez une maquette consultable en ligne, à commenter directement.
-    - title: Construction
-      text: Le site est développé, optimisé pour le mobile et la vitesse dès le
-        départ.
-    - title: Contenus
-      text: Textes, photos et fiche Google sont rédigés et optimisés pour le
-        référencement local.
-    - title: Mise en ligne
-      text: "Nom de domaine, Search Console, données structurées : tout est vérifié
-        avant le lancement."
-    - title: Suivi mensuel
-      text: Chaque mois, un rapport clair sur vos visites, appels et positions, avec
-        les actions à mener.
-cta:
-  title: Vos clients vous cherchent déjà. Faisons en sorte qu’ils vous trouvent.
-  text: Premier échange gratuit et sans engagement, à Brive ou en visio.
-  button:
-    label: Prendre rendez-vous
-    href: "#contact"
+    - name: BNP Paribas
+    - name: Département de Seine-et-Marne
+    - name: Edifice
+    - name: Stunt Workshop
+    - name: CFG Audit
+needs:
+  eyebrow: Vos besoins
+  title: Votre site et vos outils métier, pensés pour votre activité
+  image: /uploads/planete.jpg
+  items:
+    - title: Être visible sur Google
+      text: 'Quand on cherche votre métier près de chez vous, c’est vous qu’on doit voir. Création ou refonte de site, fiche Google soignée, référencement suivi dans la durée.'
+      tags: [Site internet, Refonte, Fiche Google, Référencement]
+      linkLabel: Visibilité sur Google
+      href: /visibilite-google
+    - title: Gagner du temps
+      text: 'Devis, planning, réservations, suivi des clients : ce que vous faites encore à la main, un outil sur mesure peut le faire pour vous.'
+      tags: [Application sur mesure, Outil métier, Automatisation]
+      linkLabel: Outils sur mesure
+      href: /outils-sur-mesure
+    - title: Garder un site fiable et sécurisé
+      text: 'Mises à jour, sauvegardes, sécurité, vitesse : nous veillons sur votre site pour qu’il reste rapide et protégé. Et si besoin, nous l’auditons, chiffres à l’appui.'
+      tags: [Maintenance, Sécurité, Performance, Audit]
+      linkLabel: Maintenance et sécurité
+      href: /suivi-maintenance
+    - title: Renforcer votre équipe
+      text: 'Agences, éditeurs, collectivités : un renfort senior pour un projet exigeant, sur WordPress, Laravel, Symfony ou TypeScript, au forfait ou au jour.'
+      tags: [Renfort technique, Product owner, Expertise, Conseil]
+      linkLabel: Notre expertise
+      href: /renfort-equipe
+expertise:
+  eyebrow: Expertise
+  title: Trois métiers, un même objectif
+  intro: 'Piloter, attirer, développer : nous relions ces trois métiers pour que vos outils servent vraiment votre activité. Et vous n’avez qu’un interlocuteur pour les trois.'
+  poles:
+    - name: Pilotage de projet
+      title: Cadrer, prioriser, livrer
+      text: 'Ateliers de cadrage, rédaction des besoins, gestion du backlog, coordination entre les équipes métier et techniques, recette : nous pilotons vos projets de bout en bout, ou renforçons votre équipe comme product owner ou chef de projet technique.'
+      image: /uploads/metier-pilotage.jpg
+      alt: 'Cockpit de vaisseau : un pilote et un robot côte à côte aux commandes, face à la nuit étoilée'
+    - name: Marketing digital
+      title: Aller chercher vos futurs clients
+      text: 'Référencement, fiche Google, réseaux sociaux, campagnes : nous construisons le dispositif qui va chercher vos futurs clients là où ils passent déjà du temps. Et nous mesurons ce qu’il vous rapporte.'
+      image: /uploads/metier-marketing.jpg
+      alt: Phare sur un astéroïde guidant des vaisseaux dans son faisceau
+    - name: Développement et optimisation
+      title: Un code solide, rapide, évolutif
+      text: 'Sites vitrines, plateformes sur mesure, renfort pour les équipes techniques : WordPress, Laravel, Symfony et TypeScript, portés par plus de 15 ans d’expérience en développement web. Et sur l’existant, nous auditons la vitesse, le référencement technique et les parcours des visiteurs, puis nous améliorons, chiffres avant et après à l’appui.'
+      image: /uploads/metier-developpement.jpg
+      alt: Mécanicien à genoux réglant un moteur de fusée sous une lampe, devant un hublot étoilé
+realisations:
+  eyebrow: Réalisations
+  title: Quelques réalisations
+  intro: Des projets de toutes tailles, menés avec la même méthode.
+  linkLabel: Voir les réalisations
+  href: /realisations
+  items:
+    - category: Plateforme web
+      title: Département de Seine-et-Marne · Plateforme orientis77, avec Edifice
+      tag: Conçue de zéro · En production
+    - category: Application métier
+      title: Stunt Workshop International · Intranet de gestion des comédiens
+      tag: Intranet + site vitrine sur mesure
+    - category: Site vitrine
+      title: Edifice · Site vitrine de l’éditeur
+      tag: Développement sur mesure
 contact:
   eyebrow: Contact
-  title: Parlons de votre visibilité
-  intro: Décrivez votre activité en quelques mots, je vous réponds sous 48 h ouvrées.
+  title: Un projet, une question ? Parlons-en.
+  text: 'Un site à créer ou à refaire, un outil à imaginer, une équipe à renforcer : racontez-nous où vous en êtes. Nous vous aidons à y voir clair, même si le projet n’est encore qu’une idée.'
+  points:
+    - Premier échange sans engagement
+    - À Brive ou en visio
+    - Un seul interlocuteur, du cadrage à la mise en ligne
+  image: /uploads/lune-lanterne.jpg
+  button:
+    label: Nous contacter
+    href: /contact

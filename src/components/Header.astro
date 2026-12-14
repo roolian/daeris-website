@@ -6,50 +6,56 @@ interface Props {
   site: Site;
 }
 const { site } = Astro.props;
-
-const nav = [
-  { label: 'Expertise', href: '/#expertise' },
-  { label: 'Offres', href: '/#offres' },
-  { label: 'Méthodologie', href: '/#methodologie' },
-  { label: 'Blog', href: '/blog' },
-];
+const { links, cta } = site.navigation;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur">
-  <div class="container-site flex h-18 items-center justify-between gap-6">
-    <a href="/" class="py-2" aria-label={`${site.name} — accueil`}>
-      <Logo baseline={site.tagline} />
-    </a>
+<header class="nav">
+  <a class="nav__logo" href="/"><Logo class="nav__logo-img" label={`${site.name}, accueil`} /></a>
 
-    <nav aria-label="Navigation principale" class="hidden md:block">
-      <ul class="flex items-center gap-8">
-        {nav.map((item) => (
-          <li><a href={item.href} class="label text-paper/80 transition-colors hover:text-paper">{item.label}</a></li>
-        ))}
-        <li><a href="/#contact" class="btn btn-ghost px-5 py-2.5">Contact</a></li>
+  <nav aria-label="Navigation principale" class="nav__desktop">
+    <ul class="nav__links">
+      {links.map((l) => (
+        <li><a class="nav__link" href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  {cta && <a class="dae-btn dae-btn--sm nav__cta" href={cta.href}>{cta.label}</a>}
+
+  <details class="nav__mobile">
+    <summary aria-label="Menu">
+      <svg class="nav__icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+      <svg class="nav__icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </summary>
+    <nav aria-label="Navigation mobile" class="nav__panel">
+      <ul>
+        {[...links, ...(cta ? [cta] : [])].map((l) => <li><a class="nav__link" href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
-
-    <details class="group md:hidden">
-      <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line [&::-webkit-details-marker]:hidden">
-        <span class="sr-only">Menu</span>
-        <svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
-        <svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
-      </summary>
-      <nav aria-label="Navigation mobile" class="absolute inset-x-0 top-full border-b border-line bg-ink">
-        <ul class="container-site flex flex-col py-4">
-          {[...nav, { label: 'Contact', href: '/#contact' }].map((item) => (
-            <li><a href={item.href} class="label block py-3 text-paper">{item.label}</a></li>
-          ))}
-        </ul>
-      </nav>
-    </details>
-  </div>
+  </details>
 </header>
 
-<script>
-  // Referme le menu mobile après un clic sur une ancre.
-  document.querySelectorAll<HTMLAnchorElement>('header details a').forEach((a) =>
-    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
-  );
-</script>
+<style>
+  .nav { position: relative; z-index: 10; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); height: 80px; padding: 0 var(--space-8); }
+  .nav__logo { display: block; flex: none; color: var(--ink); }
+  .nav__logo :global(svg) { display: block; height: 20px; width: auto; }
+  .nav__desktop { margin-left: auto; }
+  .nav__links { display: flex; align-items: center; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+  .nav__link { position: relative; display: block; padding: var(--space-2) 0; color: var(--ink-muted); font: 500 13px/18px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: color 0.2s ease-out; }
+  .nav__link:hover, .nav__link[aria-current='page'] { color: var(--ink); }
+  .nav__link[aria-current='page']::after { content: ''; position: absolute; left: 50%; bottom: -6px; width: var(--star); height: var(--star); margin-left: calc(var(--star) / -2); border-radius: var(--radius-full); background: var(--aurora); box-shadow: var(--glow-aurora); }
+  .nav__mobile { display: none; }
+  .nav__mobile summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); cursor: pointer; list-style: none; color: var(--ink); }
+  .nav__mobile summary::-webkit-details-marker { display: none; }
+  .nav__mobile svg { width: 20px; height: 20px; }
+  .nav__icon-close, .nav__mobile[open] .nav__icon-open { display: none; }
+  .nav__mobile[open] .nav__icon-close { display: block; }
+  .nav__panel { position: absolute; left: 0; right: 0; top: 100%; padding: var(--space-4) 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav__panel ul { margin: 0; padding: 0; list-style: none; }
+  .nav__panel .nav__link { padding: var(--space-3) 0; color: var(--ink); }
+  @media (max-width: 768px) {
+    .nav { padding: 0 20px; }
+    .nav__desktop, .nav__cta { display: none; }
+    .nav__mobile { display: block; }
+  }
+</style>
