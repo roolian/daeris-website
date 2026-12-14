@@ -251,6 +251,8 @@ content:
                   - { name: label, label: Libellé, type: string, required: true }
                   - { name: href, label: Lien, type: string, required: true }
           - { name: contactTitle, label: Titre de la colonne contact, type: string }
+          - { name: location, label: Lieu affiché, type: string, description: "Vide : code postal et ville" }
+          - { name: showPhone, label: Afficher le téléphone, type: boolean }
           - { name: formLabel, label: Texte du lien vers le formulaire, type: string }
           - { name: formHref, label: Lien vers le formulaire, type: string }
           - { name: legalLabel, label: Texte du lien mentions légales, type: string }
@@ -394,7 +396,8 @@ content:
               - { name: noneLabel, label: Texte si aucun module, type: string, required: true }
               - { name: countLabel, label: Texte après le nombre de modules, type: string, required: true }
               - { name: resetLabel, label: Bouton pour tout effacer, type: string, required: true }
-              - { name: specialNote, label: Message pour un module à étudier, type: string }
+              - { name: specialLabel, label: Titre de l'encadré « à étudier », type: string }
+          - { name: specialNote, label: Message pour un module à étudier, type: string }
               - { name: specialLink, label: Lien pour un module à étudier, component: cta }
               - { name: button, label: Bouton du récapitulatif, component: cta }
               - { name: footnote, label: Note sous le bouton, type: text }

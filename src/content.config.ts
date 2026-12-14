@@ -48,6 +48,8 @@ const site = singleton(
     footer: z.object({
       columns: z.array(z.object({ title: z.string(), links: z.array(link).default([]) })).default([]),
       contactTitle: text,
+      location: text,
+      showPhone: z.boolean().nullish(),
       formLabel: text,
       formHref: text,
       legalLabel: text,
@@ -210,6 +212,7 @@ const sectionSchema = z.discriminatedUnion('type', [
     noneLabel: z.string(),
     countLabel: z.string(),
     resetLabel: z.string(),
+    specialLabel: text,
     specialNote: text,
     specialLink: cta.nullish(),
     button: cta,

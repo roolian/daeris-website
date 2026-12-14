@@ -110,6 +110,7 @@ sections:
     noneLabel: Aucun module choisi
     countLabel: modules choisis
     resetLabel: Tout effacer
+    specialLabel: À étudier ensemble
     specialNote: Décrivez votre besoin dans la demande de devis.
     specialLink:
       label: Voir nos outils sur mesure
@@ -120,7 +121,7 @@ sections:
     footnote: Le prix dépend des modules choisis. Vous recevez un devis détaillé après un premier échange.
     after: 'Et ensuite ? Un abonnement de suivi garde votre site à jour et votre visibilité en progrès, mois après mois.'
     afterLink:
-      label: Voir le suivi
+      label: Voir les offres
       href: /suivi-maintenance
   - type: steps
     eyebrow: Méthode
@@ -150,6 +151,9 @@ sections:
         meta: Coordination de cascades · Cinéma et télévision
         text: Un site qui met en valeur l’expertise de l’équipe, avec l’inscription aux formations directement en ligne.
         tags: [Site vitrine, Inscriptions en ligne]
+    link:
+      label: Voir toutes les réalisations
+      href: /realisations
   - type: faq
     eyebrow: Questions
     title: Vos questions

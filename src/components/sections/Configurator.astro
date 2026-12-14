@@ -52,6 +52,7 @@ const { section, id, formId } = Astro.props;
         <ul class="cfg__chosen" data-cfg-list></ul>
         {section.specialNote && (
           <div class="cfg__special" data-cfg-special hidden>
+            {section.specialLabel && <span class="dae-ov cfg__slabel">{section.specialLabel}</span>}
             <span>{section.specialNote}</span>
             {section.specialLink && <a href={section.specialLink.href}>{section.specialLink.label} →</a>}
           </div>
@@ -135,6 +136,7 @@ const { section, id, formId } = Astro.props;
   .cfg__chosen:empty { display: none; }
   .cfg__special { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--nova); font-size: 14px; line-height: 22px; }
   .cfg__special[hidden] { display: none; }
+  .cfg__slabel { color: var(--nova); font-size: 11px; }
   .cfg__special a { color: var(--ink); }
   .cfg__btn { height: auto; min-height: 48px; padding: 12px 24px; white-space: normal; text-align: center; }
   .cfg__foot { margin: 0; color: var(--ink-muted); font-size: 13px; line-height: 20px; }

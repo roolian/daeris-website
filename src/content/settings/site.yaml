@@ -57,9 +57,11 @@ footer:
           href: /#expertise
         - label: Réalisations
           href: /realisations
-        - label: Blog
+        - label: Ressources
           href: /blog
   contactTitle: Contact
+  location: Brive-la-Gaillarde, Corrèze
+  showPhone: false
   formLabel: Formulaire de contact
   formHref: /contact
   legalLabel: Mentions légales
