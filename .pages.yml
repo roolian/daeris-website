@@ -225,10 +225,18 @@ content:
           - name: links
             label: Liens du menu
             type: object
-            list: true
+            list: { collapsible: { collapsed: true, summary: "{label}" } }
             fields:
               - { name: label, label: Libellé, type: string, required: true }
               - { name: href, label: Lien, type: string, required: true }
+              - name: children
+                label: Sous-menu (facultatif)
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: Libellé, type: string, required: true }
+                  - { name: href, label: Lien, type: string, required: true }
+                  - { name: description, label: Petite ligne sous le libellé, type: string }
           - { name: cta, label: Bouton du menu, component: cta }
       - name: footer
         label: Pied de page
@@ -309,6 +317,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - name: items
                 label: Cases
                 type: object
@@ -324,6 +333,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - { name: badge, label: Badge au-dessus du titre, type: string }
               - name: items
                 label: Cartes
@@ -348,6 +358,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - name: facts
                 label: Chiffres clés
                 type: object
@@ -366,43 +377,39 @@ content:
                   - { name: title, label: Titre, type: string, required: true }
                   - { name: text, label: Texte, type: text }
           - name: configurator
-            label: Configurateur de site
+            label: Configurateur avec prix
             type: object
             fields:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
-              - { name: baseTitle, label: Titre de la base, type: string, required: true }
-              - { name: baseHint, label: Précision de la base, type: string }
-              - name: base
-                label: Éléments toujours inclus
+              - { name: art, label: Illustration décorative, type: image }
+              - name: groups
+                label: Groupes d'options
                 type: object
                 list: { collapsible: { collapsed: true, summary: "{title}" } }
                 fields:
-                  - { name: title, label: Titre, type: string, required: true }
-                  - { name: text, label: Texte, type: string }
-              - { name: modulesTitle, label: Titre des modules, type: string, required: true }
-              - { name: modulesHint, label: Précision des modules, type: string }
-              - name: modules
-                label: Modules à cocher
-                type: object
-                list: { collapsible: { collapsed: true, summary: "{title}" } }
-                fields:
-                  - { name: title, label: Titre, type: string, required: true }
-                  - { name: text, label: Texte, type: string }
-                  - { name: special, label: À étudier ensemble (encadré orange), type: boolean }
+                  - { name: title, label: Titre du groupe, type: string, required: true }
+                  - name: items
+                    label: Options à cocher
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: "{title}" } }
+                    fields:
+                      - { name: title, label: Titre, type: string, required: true }
+                      - { name: text, label: Texte, type: string }
+                      - { name: price, label: Prix HT, type: number, description: "Vide : sur devis" }
+              - { name: moreTitle, label: Titre de l'encadré « autre besoin », type: string }
+              - { name: moreText, label: Texte de l'encadré « autre besoin », type: text, description: "Un lien s'écrit [texte](#contact)" }
               - { name: summaryTitle, label: Titre du récapitulatif, type: string, required: true }
-              - { name: includedLabel, label: "Texte après le nombre d'éléments inclus", type: string, required: true }
-              - { name: noneLabel, label: Texte si aucun module, type: string, required: true }
-              - { name: countLabel, label: Texte après le nombre de modules, type: string, required: true }
-              - { name: resetLabel, label: Bouton pour tout effacer, type: string, required: true }
-              - { name: specialLabel, label: Titre de l'encadré « à étudier », type: string }
-          - { name: specialNote, label: Message pour un module à étudier, type: string }
-              - { name: specialLink, label: Lien pour un module à étudier, component: cta }
+              - { name: baseLabel, label: Ligne de base (libellé), type: string }
+              - { name: baseValue, label: Ligne de base (valeur), type: string }
+              - { name: unit, label: Texte après le total, type: string, required: true }
+              - { name: mobileUnit, label: Texte après le total (mobile), type: string }
+              - { name: quoteLabel, label: Texte pour une option sans prix, type: string }
+              - { name: quoteNote, label: Mention si une option est sur devis, type: string }
               - { name: button, label: Bouton du récapitulatif, component: cta }
               - { name: footnote, label: Note sous le bouton, type: text }
-              - { name: after, label: Phrase sous le configurateur, type: text }
-              - { name: afterLink, label: Lien sous le configurateur, component: cta }
+              - { name: resetLabel, label: Bouton pour tout effacer, type: string, required: true }
           - name: calculator
             label: Calculateur de temps perdu
             type: object
@@ -410,6 +417,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - { name: hoursLabel, label: Libellé du temps, type: string, required: true }
               - { name: peopleLabel, label: Libellé des personnes, type: string, required: true }
               - { name: personUnit, label: Unité (1 personne), type: string, required: true }
@@ -435,6 +443,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - { name: bullets, label: Contenu du rapport, type: string, list: true }
               - { name: exampleTitle, label: Titre de l'exemple, type: string }
               - { name: exampleNote, label: Mention de l'exemple, type: string }
@@ -469,17 +478,17 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
-              - { name: image, label: Illustration, type: image }
-              - { name: alt, label: "Description de l'illustration", type: string }
-              - { name: beforeLabel, label: Étiquette « avant », type: string, required: true }
+              - { name: art, label: Illustration décorative, type: image }
+              - { name: beforeLabel, label: Mot « avant » (lu par les lecteurs d'écran), type: string }
+              - { name: afterPrefix, label: Mot « après » (lu par les lecteurs d'écran), type: string }
               - name: items
                 label: Exemples
                 type: object
                 list: true
                 fields:
                   - { name: before, label: Avant, type: string, required: true }
-                  - { name: afterLabel, label: Étiquette « après », type: string, required: true }
                   - { name: after, label: Après, type: string, required: true }
+                  - { name: afterLabel, label: Nom de l'outil, type: string, required: true }
           - name: cases
             label: Réalisations
             type: object
@@ -487,6 +496,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - { name: beforeLabel, label: Étiquette « avant », type: string }
               - { name: afterLabel, label: Étiquette « après », type: string }
               - name: items
@@ -510,6 +520,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - name: groups
                 label: Familles
                 type: object
@@ -524,6 +535,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - name: items
                 label: Clients
                 type: object
@@ -538,13 +550,176 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - name: items
                 label: Questions
                 type: object
                 list: { collapsible: { collapsed: true, summary: "{question}" } }
                 fields:
                   - { name: question, label: Question, type: string, required: true }
-                  - { name: answer, label: Réponse, type: text, required: true, description: "Une ligne vide sépare deux paragraphes" }
+                  - { name: answer, label: Réponse, type: text, required: true, description: "Une ligne vide sépare deux paragraphes. Un lien s'écrit [texte](/adresse)" }
+          - name: banner
+            label: Bandeau de renvoi
+            type: object
+            fields:
+              - { name: text, label: Texte, type: string }
+              - { name: link, label: Lien, component: cta }
+          - name: promise
+            label: Avantages en onglets
+            type: object
+            fields:
+              - { name: eyebrow, label: Surtitre, type: string }
+              - { name: title, label: Titre, type: string, required: true, description: "Un mot entre astérisques (*mot*) est mis en couleur" }
+              - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
+              - { name: tabsLabel, label: Nom de la liste (lecteurs d'écran), type: string }
+              - { name: prevLabel, label: Flèche précédente (lecteurs d'écran), type: string }
+              - { name: nextLabel, label: Flèche suivante (lecteurs d'écran), type: string }
+              - name: items
+                label: Avantages
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{title}" } }
+                fields:
+                  - { name: title, label: Titre de l'onglet, type: string, required: true }
+                  - { name: text, label: Sous-titre de l'onglet, type: string }
+                  - { name: label, label: Étiquette sur mobile, type: string }
+                  - { name: punch, label: Phrase forte, type: string, required: true, description: "Un mot entre astérisques (*mot*) est mis en couleur" }
+                  - name: kind
+                    label: Visuel
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - { value: status, label: État du site }
+                        - { value: mail, label: Mail puis mise en ligne }
+                        - { value: roadmap, label: Feuille de route }
+                        - { value: report, label: Rapport }
+                        - { value: speed, label: Score de vitesse }
+                  - { name: cardTitle, label: Titre de la carte (feuille de route, rapport), type: string }
+                  - { name: cardTag, label: Mention de la carte, type: string }
+                  - name: rows
+                    label: Lignes (état, feuille de route, tableau du rapport)
+                    type: object
+                    list: true
+                    fields:
+                      - { name: label, label: Libellé, type: string, required: true }
+                      - { name: value, label: Valeur, type: string, required: true }
+                      - { name: extra, label: Complément, type: string }
+                      - { name: state, label: Pastille, type: select, options: { values: [none, ok, done, now, todo] } }
+                  - name: metrics
+                    label: Chiffres (rapport)
+                    type: object
+                    list: true
+                    fields:
+                      - { name: label, label: Libellé, type: string, required: true }
+                      - { name: value, label: Valeur, type: string, required: true }
+                  - { name: tableTitle, label: Titre du tableau (rapport), type: string }
+                  - { name: columns, label: Colonnes du tableau (rapport), type: string, list: true }
+                  - { name: fromLabel, label: "Mail : libellé « De »", type: string }
+                  - { name: from, label: "Mail : expéditeur", type: string }
+                  - { name: subjectLabel, label: "Mail : libellé « Objet »", type: string }
+                  - { name: subject, label: "Mail : objet", type: string }
+                  - { name: body, label: "Mail : message", type: text }
+                  - { name: attachments, label: "Mail : pièces jointes", type: string, list: true }
+                  - { name: doneTitle, label: "Mail : confirmation", type: string }
+                  - { name: doneText, label: "Mail : détail de la confirmation", type: string }
+                  - { name: score, label: "Vitesse : score affiché", type: string }
+                  - { name: gauge, label: "Vitesse : remplissage de la jauge (sur 100)", type: number }
+                  - { name: scoreLabel, label: "Vitesse : libellé", type: string }
+                  - { name: scoreHint, label: "Vitesse : précision", type: string }
+                  - { name: link, label: Lien sous le visuel, component: cta }
+                  - { name: note, label: Note sous le visuel, type: string }
+          - name: plans
+            label: Formules et tarifs
+            type: object
+            fields:
+              - { name: eyebrow, label: Surtitre, type: string }
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
+              - { name: baseLabel, label: Encadré commun (surtitre), type: string }
+              - { name: baseTitle, label: Encadré commun (titre), type: string }
+              - { name: baseItems, label: Encadré commun (éléments), type: string, list: true }
+              - { name: includedLabel, label: Mot « inclus » (lecteurs d'écran), type: string }
+              - { name: excludedLabel, label: Mot « non inclus » (lecteurs d'écran), type: string }
+              - name: plans
+                label: Formules
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{name}" } }
+                fields:
+                  - { name: name, label: Nom, type: string, required: true }
+                  - { name: tagline, label: Accroche, type: string }
+                  - { name: price, label: Prix, type: string, required: true }
+                  - { name: unit, label: Texte après le prix, type: string }
+                  - { name: badge, label: Badge, type: string }
+                  - { name: highlighted, label: Mise en avant, type: boolean }
+                  - name: features
+                    label: Lignes
+                    type: object
+                    list: { collapsible: { collapsed: true, summary: "{label}" } }
+                    fields:
+                      - { name: label, label: Libellé, type: string, required: true }
+                      - { name: detail, label: Précision, type: string }
+                      - { name: included, label: Inclus, type: boolean, default: true }
+                      - { name: key, label: Mise en avant, type: boolean }
+                  - { name: button, label: Bouton, component: cta }
+                  - { name: choice, label: Choix à cocher dans le formulaire, type: string, description: "Doit être identique à une option du formulaire" }
+          - name: quiz
+            label: Questionnaire oui / non
+            type: object
+            fields:
+              - { name: eyebrow, label: Surtitre, type: string }
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
+              - { name: introLabel, label: "Accueil : surtitre", type: string }
+              - { name: introTitle, label: "Accueil : titre", type: string, required: true }
+              - { name: introText, label: "Accueil : texte", type: text }
+              - { name: startLabel, label: "Accueil : bouton", type: string, required: true }
+              - { name: progressLabel, label: Progression, type: string, required: true, description: "{n} et {total} sont remplacés par les numéros" }
+              - { name: yesLabel, label: Bouton oui, type: string, required: true }
+              - { name: noLabel, label: Bouton non, type: string, required: true }
+              - name: questions
+                label: Questions (« oui » = hors du cadre)
+                type: object
+                list: { collapsible: { collapsed: true, summary: "{text}" } }
+                fields:
+                  - { name: text, label: Question, type: string, required: true }
+                  - { name: hint, label: Précision, type: string }
+                  - { name: exitTitle, label: "Si oui : titre", type: string, required: true }
+                  - { name: exitText, label: "Si oui : texte", type: text }
+                  - { name: exitLink, label: "Si oui : lien", component: cta }
+              - { name: exitLabel, label: "Hors cadre : surtitre", type: string, required: true }
+              - { name: exitButton, label: "Hors cadre : bouton", component: cta }
+              - { name: resultLabel, label: "Résultat : surtitre", type: string, required: true }
+              - { name: resultTitle, label: "Résultat : titre", type: string, required: true }
+              - { name: resultText, label: "Résultat : texte", type: text }
+              - { name: resultPrimary, label: "Résultat : bouton principal", component: cta }
+              - { name: resultSecondary, label: "Résultat : bouton secondaire", component: cta }
+              - { name: resultExtra, label: "Résultat : phrase en bas", type: string }
+              - { name: resultExtraLink, label: "Résultat : lien en bas", component: cta }
+              - { name: backLabel, label: Lien « question précédente », type: string, required: true }
+              - { name: restartLabel, label: Lien « recommencer », type: string, required: true }
+          - name: compare
+            label: Deux encadrés à comparer
+            type: object
+            fields:
+              - { name: eyebrow, label: Surtitre, type: string }
+              - { name: title, label: Titre, type: string, required: true }
+              - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
+              - name: items
+                label: Encadrés
+                type: object
+                list: true
+                fields:
+                  - { name: eyebrow, label: Surtitre, type: string }
+                  - { name: title, label: Titre, type: string, required: true }
+                  - { name: text, label: Texte, type: text }
+                  - { name: noteTitle, label: Note (début en couleur), type: string }
+                  - { name: note, label: Note (suite), type: string }
+              - { name: exampleLabel, label: Exemple (début en gras), type: string }
+              - { name: example, label: Exemple (suite), type: text }
           - name: contact
             label: Formulaire de contact
             type: object
@@ -552,6 +727,7 @@ content:
               - { name: eyebrow, label: Surtitre, type: string }
               - { name: title, label: Titre, type: string, required: true }
               - { name: intro, label: Introduction, type: text }
+              - { name: art, label: Illustration décorative, type: image }
               - { name: points, label: Étapes numérotées, type: string, list: true }
               - { name: form, label: Formulaire, component: requestForm }
 
@@ -567,7 +743,7 @@ content:
       - { name: eyebrow, label: Surtitre, type: string }
       - { name: title, label: Grand titre, type: string, required: true }
       - { name: lead, label: Chapeau, type: text }
-      - { name: location, label: Lieu affiché, type: string }
+      - { name: image, label: Illustration sous le chapeau, type: image }
       - { name: form, label: Formulaire, component: requestForm }
 
   - name: posts

@@ -28,14 +28,20 @@ social:
     url: https://www.linkedin.com/
 navigation:
   links:
-    - label: Visibilité
+    - label: Sites internet
       href: /visibilite-google
-    - label: Outils
+    - label: Outils sur mesure
       href: /outils-sur-mesure
-    - label: Suivi
+    - label: Maintenance
       href: /suivi-maintenance
-    - label: Expertise
+    - label: Renfort technique
       href: /renfort-equipe
+    - label: Offres
+      href: /pack-visibilite
+      children:
+        - label: Pack visibilité en ligne
+          href: /pack-visibilite
+          description: Site, fiche Google et suivi · dès 129 € HT/mois
   cta:
     label: Nous contacter
     href: /contact

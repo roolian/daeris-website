@@ -5,7 +5,7 @@ hero:
   eyebrow: Renfort technique · Pilotage et développement augmentés par l’IA
   title: Un renfort senior, opérationnel dès le premier jour.
   lead: 'Pilotage de projet et développement : plus de 15 ans d’expérience, et une pratique quotidienne de l’IA pour avancer plus vite sans rien céder sur la qualité. Au forfait ou au jour, à distance ou sur site.'
-  image: /uploads/metier-developpement.jpg
+  image: /uploads/atelier-developpeur.webp
   primary:
     label: Discuter d’une mission
     href: '#contact'
@@ -28,6 +28,7 @@ sections:
   - type: cards
     eyebrow: Nos rôles
     title: Ce que nous apportons à votre équipe
+    art: /uploads/orbite.webp
     items:
       - title: Product owner et chef de projet
         text: Cadrer, prioriser, piloter, faire le lien entre le métier et la technique. L’IA accélère la rédaction des besoins, les maquettes et la documentation.
@@ -55,20 +56,6 @@ sections:
         tags: [Figma, Photoshop, Illustrator, Claude Design]
       - title: SEO et mesure
         tags: [SEO technique, Google Search Console, Google Analytics, Matomo, Umami, Core Web Vitals]
-  - type: cards
-    eyebrow: Collaboration
-    title: Comment nous travaillons ensemble
-    intro: 'Facturé au jour, au rythme de votre projet. Quelques exemples :'
-    items:
-      - eyebrow: Exemple
-        title: À plein temps
-        text: Nous rejoignons votre équipe à plein temps, à distance, avec une journée par mois dans vos locaux.
-      - eyebrow: Exemple
-        title: Un jour par semaine
-        text: Un jour fixe chaque semaine, sur les tickets que vous nous assignez dans votre Jira.
-      - eyebrow: Exemple
-        title: Un crédit de jours
-        text: Un lot de 20 jours réglé à l’avance et mobilisé selon vos besoins. Il suffit de planifier chaque intervention 2 semaines avant.
   - type: logos
     eyebrow: Références
     title: Ils nous ont fait confiance
@@ -78,6 +65,7 @@ sections:
       - name: Département de Seine-et-Marne
   - type: contact
     title: Parlons de votre mission
+    art: /uploads/bouteille-mer.webp
     intro: Décrivez votre besoin, nous revenons vers vous pour en discuter.
     form:
       choices:

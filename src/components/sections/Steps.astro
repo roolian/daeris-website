@@ -1,5 +1,6 @@
 ---
 // Méthode : étapes numérotées, avec chiffres clés optionnels (budget, délai) sous le titre.
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -10,7 +11,8 @@ interface Props {
 const { section, id } = Astro.props;
 ---
 
-<section class="sec steps" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec steps', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <div class="wrap steps__row">
     <div class="steps__aside">
       <SectionHeading id={`${id}-title`} section={section} />

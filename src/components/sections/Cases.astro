@@ -1,5 +1,6 @@
 ---
 // Réalisations / cas d'usage : capture (ou emplacement vide), titre, contexte, texte ou avant/après, tags.
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -10,7 +11,8 @@ interface Props {
 const { section, id } = Astro.props;
 ---
 
-<section class="sec cases" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec cases', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <div class="wrap cases__inner">
     <SectionHeading id={`${id}-title`} section={section} />
     <div class="cases__grid">

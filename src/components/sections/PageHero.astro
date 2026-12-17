@@ -1,5 +1,7 @@
 ---
-// Haut de page des pages intérieures : surtitre, h1, chapeau, deux boutons, illustration optionnelle à droite.
+// Haut de page des pages intérieures : surtitre, h1, chapeau, deux boutons.
+// Avec une image : illustration plein cadre derrière l'en-tête et le texte (sous le texte sur mobile).
+// Un retour à la ligne dans le titre est conservé ; un *mot* entre astérisques est mis en couleur.
 import type { Service } from '../../lib/content';
 import { nbsp, splitEmphasis } from '../../lib/format';
 
@@ -7,13 +9,21 @@ interface Props {
   hero: Service['hero'];
 }
 const { hero } = Astro.props;
+const lines = nbsp(hero.title).split('\n');
 ---
 
-<section class="page-hero hero" class:list={{ 'hero--art': !!hero.image }}>
+<section class="page-hero hero" class:list={{ 'hero--full': !!hero.image }}>
   {hero.image && <div class="hero__art" aria-hidden="true"><img src={hero.image} alt="" fetchpriority="high" /></div>}
   <div class="wrap hero__inner">
     {hero.eyebrow && <p class="dae-heading__overline">{hero.eyebrow}</p>}
-    <h1 class="hero__title">{splitEmphasis(nbsp(hero.title)).map((p) => (p.em ? <em>{p.text}</em> : p.text))}</h1>
+    <h1 class="hero__title">
+      {lines.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {splitEmphasis(line).map((p) => (p.em ? <em>{p.text}</em> : p.text))}
+        </>
+      ))}
+    </h1>
     {hero.lead && <p class="hero__lead">{hero.lead}</p>}
     {(hero.primary || hero.secondary) && (
       <div class="hero__actions">
@@ -26,19 +36,25 @@ const { hero } = Astro.props;
 
 <style>
   .hero { overflow: hidden; padding: clamp(48px, 7vw, 112px) 0; }
-  .hero--art { min-height: 560px; display: flex; align-items: center; }
-  .hero__inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+  .hero__inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
   .hero__inner > * { max-width: 640px; }
   .hero__title { margin: 0; font: 200 clamp(36px, 4.2vw, 56px)/1.12 var(--font-sans); letter-spacing: -0.015em; text-wrap: balance; }
   .hero__title em { font-style: normal; color: var(--aurora); }
-  .hero__lead { margin: 0; color: var(--ink-muted); font: 300 20px/32px var(--font-sans); }
+  .hero__lead { margin: 0; max-width: 600px; color: var(--ink-muted); font: 300 20px/32px var(--font-sans); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-  .hero__art { position: absolute; top: 0; right: 0; bottom: 0; z-index: 0; width: min(60%, 900px); pointer-events: none; overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, transparent 0%, #000 25%, #000 76%, transparent 100%); -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0%, #000 40%), linear-gradient(to bottom, transparent 0%, #000 25%, #000 76%, transparent 100%); mask-composite: intersect; }
-  .hero__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 100% 80%; }
-  @media (max-width: 960px) {
-    .hero--art { min-height: 0; flex-direction: column-reverse; align-items: stretch; padding-top: 0; }
-    .hero__art { position: relative; width: 100%; height: 320px; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 70%, transparent 100%); }
+
+  /* Image plein cadre : remonte sous l'en-tête (80px), voile à gauche et en haut pour la lisibilité */
+  .hero--full { margin-top: -80px; padding: calc(clamp(48px, 7vw, 112px) + 80px) 0 clamp(96px, 12vw, 180px); }
+  .hero__art { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .hero__art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%); }
+  .hero__art::after { content: ''; position: absolute; inset: 0; background:
+      linear-gradient(to bottom, color-mix(in srgb, var(--bg) 94%, transparent) 0, color-mix(in srgb, var(--bg) 94%, transparent) 80px, transparent 230px),
+      radial-gradient(55% 60% at 25% 62%, color-mix(in srgb, var(--bg) 60%, transparent), transparent 70%),
+      linear-gradient(to right, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 78%, transparent) 40%, transparent 64%); }
+  @media (max-width: 860px) {
+    .hero--full { padding-bottom: 380px; }
+    .hero__art { top: auto; height: 420px; }
+    .hero__art::after { display: none; }
+    .hero__art img { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 80%, transparent 100%); }
   }
 </style>

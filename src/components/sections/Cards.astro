@@ -1,5 +1,6 @@
 ---
 // Cartes à facette : leviers, rôles, formules, approches. Option : badge, puces, tags, bandeau de points forts, prix.
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -11,7 +12,8 @@ const { section, id } = Astro.props;
 const hasFooter = section.highlights.length > 0 || section.price || section.button;
 ---
 
-<section class="sec cards" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec cards', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <div class="wrap cards__inner">
     <div class="cards__head">
       {section.badge && <p class="cards__badge"><span class="dae-star" aria-hidden="true"></span>{section.badge}</p>}

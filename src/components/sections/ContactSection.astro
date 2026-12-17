@@ -1,7 +1,8 @@
 ---
 import { nbsp } from '../../lib/format';
-// Appel au contact en bas de page de service : titre, texte, étapes éventuelles, puis le formulaire.
+// Appel au contact en bas de page de service : titre, texte, étapes éventuelles, illustration, puis le formulaire.
 import ContactForm from './ContactForm.astro';
+import Art from '../Art.astro';
 import type { SectionOf, Site } from '../../lib/content';
 
 interface Props {
@@ -22,7 +23,7 @@ const { section, site, id, formId } = Astro.props;
       {section.points.length > 0 && (
         <ol class="contact__points">{section.points.map((p, i) => <li><span class="dae-ov">{String(i + 1).padStart(2, '0')}</span>{p}</li>)}</ol>
       )}
-      {site.email && <a class="contact__mail" href={`mailto:${site.email}`}>{site.email}</a>}
+      <Art src={section.art} variant="side" />
     </div>
     <div class="contact__form"><ContactForm form={section.form} site={site} id={formId} /></div>
   </div>
@@ -36,7 +37,6 @@ const { section, site, id, formId } = Astro.props;
   .contact__lead { margin: 0; color: var(--ink-muted); font: 300 20px/32px var(--font-sans); }
   .contact__points { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
   .contact__points li { display: flex; align-items: baseline; gap: var(--space-4); }
-  .contact__mail { padding-bottom: 2px; border-bottom: 1px solid var(--line); color: var(--ink-muted); font: 500 13px/18px var(--font-mono); letter-spacing: 0.08em; text-decoration: none; }
   .contact__form { flex: 1 1 440px; min-width: 0; }
   .contact__form :global(.form-panel) { background: linear-gradient(225deg, transparent 7.49px, color-mix(in srgb, var(--border) 60%, transparent) 7.49px, color-mix(in srgb, var(--border) 60%, transparent) 8.49px, transparent 8.49px) border-box, var(--surface-raised); }
 </style>

@@ -1,0 +1,53 @@
+---
+// Deux encadrés côte à côte (ex. modification / évolution), chacun avec une note, puis un exemple.
+import Art from '../Art.astro';
+import Rich from '../Rich.astro';
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'compare'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+---
+
+<section class:list={['sec cmp', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap cmp__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <div class="cmp__two">
+      {section.items.map((it) => (
+        <div class="cmp__box">
+          {it.eyebrow && <span class="dae-ov cmp__ov">{it.eyebrow}</span>}
+          <h3 class="cmp__title">{it.title}</h3>
+          {it.text && <p class="cmp__text">{it.text}</p>}
+          {(it.noteTitle || it.note) && (
+            <p class="cmp__note">{it.noteTitle && <strong>{it.noteTitle}</strong>} {it.note && <Rich text={it.note} />}</p>
+          )}
+        </div>
+      ))}
+    </div>
+    {section.example && (
+      <div class="cmp__ex">
+        <span class="dae-star" aria-hidden="true"></span>
+        <p>{section.exampleLabel && <strong>{section.exampleLabel}</strong>} <Rich text={section.example} /></p>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .cmp__inner { display: flex; flex-direction: column; gap: 40px; }
+  .cmp__two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; }
+  .cmp__box { display: flex; flex-direction: column; gap: 14px; padding: 32px; background: var(--bg); border: 1px solid var(--line); }
+  .cmp__ov { color: var(--aurora); }
+  .cmp__title { margin: 0; font: 400 24px/32px var(--font-sans); }
+  .cmp__text { margin: 0; color: var(--ink-muted); }
+  .cmp__note { margin: auto 0 0; padding: 12px 14px; border-left: 2px solid var(--aurora); background: color-mix(in srgb, var(--aurora) 8%, transparent); font-size: 15px; line-height: 24px; }
+  .cmp__note strong { font-weight: 500; color: var(--aurora); }
+  .cmp__ex { display: flex; gap: 16px; align-items: flex-start; padding: 20px 24px; background: var(--surface); border: 1px solid var(--line); font-size: 16px; line-height: 26px; }
+  .cmp__ex .dae-star { margin-top: 10px; background: var(--aurora); }
+  .cmp__ex p { margin: 0; }
+  .cmp__ex strong { font-weight: 500; }
+</style>

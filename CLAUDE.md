@@ -38,7 +38,7 @@ src/layouts/BaseLayout.astro Shell HTML + SEO + header/footer
 
 ## Conventions
 - **Aucun texte en dur dans les composants** : tout texte visible vient des contenus éditables (singletons ou collections). Les composants reçoivent les données en props, typées depuis `src/lib/content.ts`.
-- Une section = un composant. Accueil : `src/components/home/` (`Hero`, `References`, `Needs`, `Expertise`, `Realisations`, `ContactCta`) ; communs : `Header`, `Footer`, `Logo`, `SectionHeading`, `Breadcrumb`, `Pricing`. Pages de service : `src/components/sections/` (`PageHero`, `Sections` qui aiguille par `type` vers `Cells`, `Cards`, `Steps`, `Configurator`, `Calculator`, `Report`, `BeforeAfter`, `Cases`, `Techs`, `Logos`, `Faq`, `ContactSection`) ; `ContactForm` sert aussi la page /contact.
+- Une section = un composant. Accueil : `src/components/home/` (`Hero`, `References`, `Needs`, `Expertise`, `Realisations`, `ContactCta`) ; communs : `Header`, `Footer`, `Logo`, `SectionHeading`, `Breadcrumb`, `Pricing`. Pages de service : `src/components/sections/` (`PageHero`, `Sections` qui aiguille par `type` vers `Cells`, `Cards`, `Steps`, `Configurator` (options à prix), `Calculator`, `Report`, `BeforeAfter`, `Cases`, `Techs`, `Logos`, `Faq`, `ContactSection`, `Banner`, `Plans` (formules), `Quiz` (oui / non), `PromiseTabs` (type `promise`), `Compare`) ; `ContactForm` sert aussi la page /contact. `Art` : illustration décorative d'une section (champ `art`, variante `deco` en haut à droite ou `side` sous le titre). `Rich` : texte avec liens `[texte](lien)` et `**gras**` (réponses de FAQ, encadrés).
 - Nouveau type de section : 1) bloc dans `sections` de `.pages.yml` (`type: block`, `blockKey: type`), 2) variante de `sectionSchema` dans `src/content.config.ts`, 3) composant + `case` dans `Sections.astro`. Chaque section prend un `id` optionnel (ancre) et un titre `h2` relié par `aria-labelledby`.
 - Ajouter un champ éditable : 1) `.pages.yml`, 2) `src/content.config.ts` (zod), 3) le YAML/MD de contenu, 4) le composant. Les types des composants suivent le schéma zod.
 - Champs optionnels : `nullish()` dans `src/content.config.ts`, car un champ vidé dans le CMS peut être enregistré à `null`. Les composants testent donc la valeur avant de l'afficher.
@@ -48,6 +48,8 @@ src/layouts/BaseLayout.astro Shell HTML + SEO + header/footer
 - Style : design system Daeris (thème Nuit) repris de la maquette « Maquettes daeris.fr » : tokens et composants `dae-*` dans `src/styles/daeris.css` (`dae-btn`, `dae-card`, `dae-tag`, `dae-heading`, `dae-field`, `dae-frame`, `dae-slot`, `.wrap`, `.sec`) ; styles propres à une section dans le `<style>` scopé du composant (`:global(svg)` pour atteindre le SVG de `Logo`). Utilitaires Tailwind alignés dans `global.css` (`container-site`, `label`, `prose-site`) pour le blog et les pages simples. Pour un client, changer d'abord les tokens.
 - Titres : `nbsp()` (`src/lib/format.ts`) met les espaces insécables avant « : ; ? ! ».
 - Titres édités dans le CMS : un mot entre astérisques (`*avancer*`) est mis en couleur (`splitEmphasis` dans `src/lib/format.ts`).
+- Haut de page des services : avec une `image`, l'illustration passe en plein cadre derrière le texte (sous le menu). Un retour à la ligne dans le grand titre (`\n`) est conservé.
+- Valeur par défaut d'un champ : `orDefault()` dans `src/content.config.ts` (accepte `null`), pas `.default()` seul.
 - Polices auto-hébergées via `@fontsource-variable/jost` et `@fontsource-variable/jetbrains-mono` (pas de Google Fonts, pour la perf et le RGPD).
 
 ## SEO / local

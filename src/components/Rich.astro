@@ -1,0 +1,11 @@
+---
+// Rend un texte court du CMS avec ses liens « [libellé](/lien) » et son gras « **mot** ».
+import { inlineParts, nbsp } from '../lib/format';
+
+interface Props {
+  text: string;
+}
+const parts = inlineParts(nbsp(Astro.props.text));
+---
+
+{parts.map((p) => (p.href ? <a href={p.href}>{p.text}</a> : p.strong ? <strong>{p.text}</strong> : p.text))}

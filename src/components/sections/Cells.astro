@@ -1,5 +1,6 @@
 ---
 // Grille de cases en verre dépoli (« Pour qui », « Pourquoi »), sur fond de constellation.
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -20,7 +21,8 @@ const icons: Record<string, string> = {
 };
 ---
 
-<section class="sec cells" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec cells', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <svg class="cells__sky" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <path class="edge" d="M816 96 L960 168 L1056 72 L1200 144 L1296 264 M960 168 L984 312 L1152 384 L1296 264 M984 312 L792 432 L648 384 L504 456 L360 384 L168 456 M792 432 L840 624 L1032 696 L1152 552 L1152 384 M840 624 L600 720 L432 648 L192 744 M1032 696 L1224 816 L1368 696" />
     <g class="star"><circle cx="816" cy="96" r="4" /><circle cx="1056" cy="72" r="4" /><circle cx="1200" cy="144" r="4" /><circle cx="1296" cy="264" r="5" /><circle cx="984" cy="312" r="4" /><circle cx="1152" cy="384" r="4" /><circle cx="792" cy="432" r="5" /><circle cx="648" cy="384" r="3" /><circle cx="504" cy="456" r="4" /><circle cx="360" cy="384" r="3" /><circle cx="168" cy="456" r="4" /><circle cx="840" cy="624" r="4" /><circle cx="1032" cy="696" r="5" /><circle cx="1152" cy="552" r="3" /><circle cx="600" cy="720" r="4" /><circle cx="432" cy="648" r="3" /><circle cx="192" cy="744" r="4" /><circle cx="1224" cy="816" r="4" /><circle cx="1368" cy="696" r="3" /></g>

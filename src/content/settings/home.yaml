@@ -86,9 +86,9 @@ contact:
   text: 'Un site à créer ou à refaire, un outil à imaginer, une équipe à renforcer : racontez-nous où vous en êtes. Nous vous aidons à y voir clair, même si le projet n’est encore qu’une idée.'
   points:
     - Premier échange sans engagement
-    - À Brive ou en visio
+    - Secteur de Brive ou en visio
     - Un seul interlocuteur, du cadrage à la mise en ligne
-  image: /uploads/lune-lanterne.jpg
+  image: /uploads/lune-lanterne-rouge.webp
   button:
     label: Nous contacter
     href: /contact

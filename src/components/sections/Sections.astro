@@ -12,6 +12,11 @@ import Techs from './Techs.astro';
 import Logos from './Logos.astro';
 import Faq from './Faq.astro';
 import ContactSection from './ContactSection.astro';
+import Banner from './Banner.astro';
+import Plans from './Plans.astro';
+import Quiz from './Quiz.astro';
+import PromiseTabs from './PromiseTabs.astro';
+import Compare from './Compare.astro';
 import type { Section, Site } from '../../lib/content';
 
 interface Props {
@@ -23,7 +28,11 @@ const formId = 'demande';
 
 // Ancre de chaque section : celles visées par les boutons du haut de page gardent un nom lisible.
 const anchors: Partial<Record<Section['type'], string>> = {
-  configurator: 'offres',
+  banner: 'offres',
+  promise: 'promesse',
+  plans: 'formules',
+  quiz: 'pour-qui',
+  configurator: 'mise-en-route',
   report: 'rapport',
   cases: 'realisations',
   logos: 'references',
@@ -53,5 +62,10 @@ const idFor = (s: Section, i: number) => {
     case 'logos': return <Logos section={s} id={id} />;
     case 'faq': return <Faq section={s} id={id} />;
     case 'contact': return <ContactSection section={s} site={site} id={id} formId={formId} />;
+    case 'banner': return <Banner section={s} id={id} />;
+    case 'plans': return <Plans section={s} id={id} formId={formId} />;
+    case 'quiz': return <Quiz section={s} id={id} />;
+    case 'promise': return <PromiseTabs section={s} id={id} />;
+    case 'compare': return <Compare section={s} id={id} />;
   }
 })}

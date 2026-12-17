@@ -1,0 +1,261 @@
+---
+// Promesse en onglets : à gauche la liste des avantages, à droite un petit visuel d'exemple par avantage
+// (état du site, mail → mise en ligne, feuille de route, rapport, score de vitesse).
+// Ordinateur : un visuel à la fois (onglets + flèches). Mobile : tous les visuels en carrousel horizontal, sans JS.
+import Art from '../Art.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { nbsp, splitEmphasis } from '../../lib/format';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'promise'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+const n = section.items.length;
+const C = 326.7; // circonférence de la jauge (r = 52)
+---
+
+<section class:list={['sec pr', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`} data-pr>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap pr__wrap">
+    <div class="pr__side">
+      <SectionHeading id={`${id}-title`} section={section} />
+      <div class="pr__tabs" role="tablist" aria-label={section.tabsLabel ?? undefined}>
+        {section.items.map((it, i) => (
+          <button type="button" class="pr__tab" role="tab" id={`${id}-tab-${i}`} aria-controls={`${id}-slide-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={i}>
+            <span class="pr__tab-t">{it.title}</span>
+            {it.text && <span class="pr__tab-d">{it.text}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="pr__main">
+      <div class="pr__vis">
+        {section.items.map((it, i) => (
+          <div class:list={['pr__slide', `pr__slide--${it.kind}`, { 'is-on': i === 0 }]} id={`${id}-slide-${i}`} role="tabpanel" aria-labelledby={`${id}-tab-${i}`} data-slide={i}>
+            {it.label && <span class="dae-ov pr__label">{it.label}</span>}
+            <p class="pr__punch">{splitEmphasis(nbsp(it.punch)).map((p) => (p.em ? <em>{p.text}</em> : p.text))}</p>
+
+            {it.kind === 'status' && (
+              <div class="pr__card">
+                {it.rows.map((r) => (
+                  <div class="pr__row"><span>{r.label}</span><span class:list={[{ 'pr__ok': r.state === 'ok' }]}>{r.state === 'ok' && <i aria-hidden="true"></i>}{r.value}</span></div>
+                ))}
+              </div>
+            )}
+
+            {it.kind === 'mail' && (
+              <div class="pr__mail">
+                <div class="mail">
+                  {it.from && <div class="mail__row"><b>{it.fromLabel}</b><span>{it.from}</span></div>}
+                  {it.subject && <div class="mail__row"><b>{it.subjectLabel}</b><span>{it.subject}</span></div>}
+                  {it.body && <p class="mail__body">{nbsp(it.body)}</p>}
+                  {it.attachments.length > 0 && <div class="mail__att">{it.attachments.map((a) => <span class="dae-tag">{a}</span>)}</div>}
+                </div>
+                <span class="pr__link" aria-hidden="true"></span>
+                <div class="pr__done"><i aria-hidden="true"></i><span>{it.doneTitle && <strong>{it.doneTitle}</strong>} {it.doneText && <span class="pr__muted">{it.doneText}</span>}</span></div>
+                {it.note && <span class="dae-ov pr__note">{it.note}</span>}
+              </div>
+            )}
+
+            {it.kind === 'roadmap' && (
+              <div class="pr__card pr__road">
+                <div class="pr__chead"><span class="dae-ov pr__ctitle">{it.cardTitle}</span>{it.cardTag && <span class="dae-ov pr__ctag">{it.cardTag}</span>}</div>
+                {it.rows.map((r) => (
+                  <div class:list={['pr__step', `pr__step--${r.state}`]}><i aria-hidden="true"></i><span class="dae-ov pr__when">{r.label}</span><span>{nbsp(r.value)}</span><b>{r.extra}</b></div>
+                ))}
+                {it.note && <p class="pr__rnote">{it.note}</p>}
+              </div>
+            )}
+
+            {it.kind === 'report' && (
+              <figure class="pr__card pr__report">
+                <div class="pr__chead"><span class="dae-ov pr__ctitle">{it.cardTitle}</span>{it.cardTag && <span class="dae-ov pr__ctag">{it.cardTag}</span>}</div>
+                {it.metrics.length > 0 && (
+                  <div class="pr__stats">{it.metrics.map((m) => <div><span>{m.label}</span><b>{m.value}</b></div>)}</div>
+                )}
+                {it.rows.length > 0 && (
+                  <div class="pr__tbl">
+                    {it.tableTitle && <span class="dae-ov pr__ttitle">{it.tableTitle}</span>}
+                    <table class="pr__terms">
+                      {it.columns.length > 0 && <thead><tr>{it.columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>}
+                      <tbody>{it.rows.map((r) => <tr><td>{nbsp(r.label)}</td><td>{r.value}</td>{it.columns.length > 2 && <td>{r.extra}</td>}</tr>)}</tbody>
+                    </table>
+                  </div>
+                )}
+                {it.note && <figcaption class="dae-ov pr__ctag">{it.note}</figcaption>}
+              </figure>
+            )}
+
+            {it.kind === 'speed' && (
+              <div class="pr__card pr__speed">
+                <div class="pr__gauge">
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="8" />
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="var(--aurora)" stroke-width="8" stroke-linecap="round" stroke-dasharray={C} stroke-dashoffset={C * (1 - (it.gauge ?? 96) / 100)} transform="rotate(-90 60 60)" />
+                  </svg>
+                  <span class="pr__gauge-v">{it.score}</span>
+                </div>
+                <div class="pr__glabel">{it.scoreLabel && <span class="pr__gl">{it.scoreLabel}</span>}{it.scoreHint && <span class="pr__muted">{it.scoreHint}</span>}</div>
+                {it.link && <a class="pr__proof" href={it.link.href} target={it.link.href.startsWith('http') ? '_blank' : undefined} rel={it.link.href.startsWith('http') ? 'noopener' : undefined}>{nbsp(it.link.label)} →</a>}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      {n > 1 && (
+        <div class="pr__nav">
+          <button type="button" class="pr__arrow" data-prev aria-label={section.prevLabel}>←</button>
+          <span class="pr__count" data-count>1 / {n}</span>
+          <button type="button" class="pr__arrow" data-next aria-label={section.nextLabel}>→</button>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pr]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const count = root.querySelector<HTMLElement>('[data-count]');
+    const n = slides.length;
+    let cur = 0;
+    const go = (i: number, focus = false) => {
+      cur = (i + n) % n;
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', String(k === cur));
+        t.tabIndex = k === cur ? 0 : -1;
+      });
+      slides.forEach((s, k) => s.classList.toggle('is-on', k === cur));
+      if (count) count.textContent = `${cur + 1} / ${n}`;
+      if (focus) tabs[cur].focus();
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => go(k));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
+      });
+    });
+    root.querySelector('[data-prev]')?.addEventListener('click', () => go(cur - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => go(cur + 1));
+  });
+</script>
+
+<style>
+  .pr { border-top: 1px solid var(--line); overflow-x: clip; }
+  .pr__wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+  .pr__side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .pr__main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  .pr__tabs { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+  .pr__tab { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 14px 0 14px 18px; border: 0; border-bottom: 1px solid var(--line); border-left: 2px solid transparent; background: none; color: var(--ink-muted); font: inherit; text-align: left; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+  .pr__tab:hover { color: var(--ink); }
+  .pr__tab[aria-selected='true'] { background: var(--surface); border-left: 3px solid var(--aurora); color: var(--ink); }
+  .pr__tab[aria-selected='true'] .pr__tab-t { font-weight: 500; }
+  .pr__tab:focus-visible { outline: 2px solid var(--aurora); outline-offset: 2px; }
+  .pr__tab-t { font-size: 18px; line-height: 26px; }
+  .pr__tab-d { color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+
+  .pr__vis { position: relative; height: 520px; display: flex; align-items: stretch; }
+  .pr__vis::before { content: ''; position: absolute; inset: -40px; background: radial-gradient(50% 60% at 60% 40%, #1b2060, transparent); pointer-events: none; }
+  .pr__slide { position: relative; display: none; flex-direction: column; gap: 20px; width: 100%; height: 100%; }
+  .pr__slide.is-on { display: flex; animation: prIn 0.35s ease-out both; }
+  .pr__slide > .pr__card { flex: 1; justify-content: center; }
+  .pr__label { display: none; color: var(--aurora); }
+  .pr__punch { margin: 0; color: var(--ink); font: 300 clamp(24px, 2.4vw, 32px)/1.2 var(--font-sans); letter-spacing: -0.01em; }
+  .pr__punch em { font-style: normal; color: var(--aurora); }
+  .pr__muted { color: var(--ink-muted); }
+
+  .pr__card { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 28px; box-sizing: border-box; background: linear-gradient(225deg, transparent 7.49px, var(--border) 7.49px, var(--border) 8.49px, transparent 8.49px) border-box, var(--surface); border: 1px solid var(--border); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+  .pr__row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; animation: prIn 0.4s ease-out both; }
+  .pr__row:nth-child(2) { animation-delay: 0.08s; }
+  .pr__row:nth-child(3) { animation-delay: 0.16s; }
+  .pr__row:nth-child(4) { animation-delay: 0.24s; }
+  .pr__ok { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+  .pr__ok i { width: 8px; height: 8px; border-radius: 50%; background: var(--aurora); box-shadow: var(--glow-aurora); }
+
+  .pr__mail { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 540px; }
+  .mail { display: flex; flex-direction: column; gap: 14px; padding: 24px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 60%, transparent); box-shadow: var(--shadow-raise); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+  .mail__row { display: flex; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 20px; }
+  .mail__row b { min-width: 56px; color: var(--ink-muted); font: 500 11px/20px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  .mail__body { margin: 0; color: var(--ink-muted); font-size: 15px; line-height: 24px; }
+  .mail__att { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pr__link { display: block; height: 28px; margin-left: 28px; border-left: 1px dashed var(--aurora); animation: prIn 0.3s ease-out 0.3s both; }
+  .pr__done { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; line-height: 20px; animation: prIn 0.4s ease-out 0.5s both; }
+  .pr__done i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--aurora); box-shadow: var(--glow-aurora); }
+  .pr__done strong { font-weight: 500; }
+  .pr__note { margin-top: 14px; font-size: 11px; }
+
+  .pr__chead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  .pr__ctitle { color: var(--ink); }
+  .pr__ctag { color: var(--nova); font-size: 11px; }
+  .pr__road { gap: 0; }
+  .pr__road .pr__chead { margin-bottom: 12px; }
+  .pr__step { display: grid; grid-template-columns: 22px 110px 1fr auto; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); font-size: 15px; animation: prIn 0.4s ease-out both; }
+  .pr__step i { width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--border); }
+  .pr__step b { color: var(--ink-muted); font: 500 11px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  .pr__when { font-size: 11px; }
+  .pr__step--done i { background: var(--aurora); border-color: var(--aurora); }
+  .pr__step--done b { color: var(--aurora); }
+  .pr__step--now i { border-color: var(--aurora); box-shadow: 0 0 0 4px color-mix(in srgb, var(--aurora) 20%, transparent); animation: prDot 1.4s ease-in-out infinite; }
+  .pr__step--now b { color: var(--ink); }
+  .pr__rnote { margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 13px; line-height: 20px; }
+
+  .pr__report { border-color: var(--ink); background: linear-gradient(225deg, transparent 7.49px, var(--ink) 7.49px, var(--ink) 8.49px, transparent 8.49px) border-box, var(--surface); gap: 20px; }
+  .pr__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .pr__stats div { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--bg); }
+  .pr__stats span { color: var(--ink-muted); font-size: 13px; }
+  .pr__stats b { font: 300 28px/36px var(--font-sans); }
+  .pr__tbl { display: flex; flex-direction: column; gap: 8px; }
+  .pr__ttitle { font-size: 11px; }
+  .pr__terms { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .pr__terms th { padding: 0 0 8px; color: var(--ink-muted); font: 500 11px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; text-align: right; }
+  .pr__terms th:first-child, .pr__terms td:first-child { text-align: left; }
+  .pr__terms td { padding: 10px 0; border-top: 1px solid var(--line); text-align: right; }
+  .pr__terms tr:first-child td { color: var(--ink); }
+
+  .pr__speed { align-items: center; gap: 20px; text-align: center; }
+  .pr__gauge { position: relative; width: 180px; height: 180px; filter: drop-shadow(0 0 30px rgba(92, 230, 196, 0.25)); }
+  .pr__gauge svg { width: 100%; height: 100%; }
+  .pr__gauge circle:last-of-type { animation: prGauge 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .pr__gauge-v { position: absolute; inset: 0; display: grid; place-items: center; color: var(--aurora); font: 200 48px/1 var(--font-sans); }
+  .pr__glabel { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .pr__gl { font-size: 18px; }
+  .pr__proof { color: var(--aurora); font-size: 15px; line-height: 22px; text-decoration: underline; text-underline-offset: 3px; }
+  .pr__proof:hover { color: var(--ink); }
+
+  .pr__nav { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+  .pr__arrow { width: 40px; height: 40px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 18px; cursor: pointer; }
+  .pr__arrow:hover { border-color: var(--aurora); }
+  .pr__count { color: var(--ink-muted); font: 500 12px/16px var(--font-mono); letter-spacing: 0.12em; }
+
+  @keyframes prIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes prDot { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+  @keyframes prGauge { from { stroke-dashoffset: 326.7; } }
+  @media (prefers-reduced-motion: reduce) { .pr__slide, .pr__slide * { animation: none !important; } }
+
+  @media (max-width: 960px) {
+    .pr__wrap { grid-template-columns: minmax(0, 1fr); }
+    .pr__vis { height: auto; }
+    .pr__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Mobile : carrousel horizontal de tous les visuels (onglets et flèches masqués) */
+  @media (max-width: 768px) {
+    .pr__tabs, .pr__nav { display: none; }
+    .pr__vis { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 8px; scroll-padding: 0 20px; }
+    .pr__vis::before { display: none; }
+    .pr__slide, .pr__slide.is-on { display: flex; flex: 0 0 82%; min-width: 0; height: auto; gap: 10px; scroll-snap-align: start; animation: none; }
+    .pr__label { display: block; font-size: 12px; }
+    .pr__punch { font-size: 22px; }
+    .pr__card { padding: 18px; }
+    .pr__slide > .pr__card { justify-content: flex-start; }
+    .pr__step { grid-template-columns: 16px 1fr auto; row-gap: 2px; }
+    .pr__step .pr__when, .pr__step span:not(.pr__when) { grid-column: 2; }
+    .pr__step b { grid-row: 1; grid-column: 3; }
+    .pr__stats b { font-size: 24px; }
+  }
+</style>

@@ -1,7 +1,10 @@
 ---
 import { nbsp } from '../../lib/format';
 // Questions fréquentes en accordéon <details> (sans JS). Le balisage FAQPage est ajouté par la page.
+// Réponses : un paragraphe par bloc séparé d'une ligne vide, liens « [libellé](/lien) » acceptés.
 import SectionHeading from '../SectionHeading.astro';
+import Art from '../Art.astro';
+import Rich from '../Rich.astro';
 import type { SectionOf } from '../../lib/content';
 
 interface Props {
@@ -13,12 +16,12 @@ const { section, id } = Astro.props;
 
 <section class="sec faq" id={id} aria-labelledby={`${id}-title`}>
   <div class="wrap faq__row">
-    <div class="faq__head"><SectionHeading id={`${id}-title`} section={section} /></div>
+    <div class="faq__head"><SectionHeading id={`${id}-title`} section={section} /><Art src={section.art} variant="side" /></div>
     <div class="faq__list">
       {section.items.map((q, i) => (
         <details open={i === 0}>
           <summary><span>{nbsp(q.question)}</span><span class="faq__chev" aria-hidden="true">+</span></summary>
-          {q.answer.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+          {q.answer.split(/\n\s*\n/).map((p) => <p><Rich text={p} /></p>)}
         </details>
       ))}
     </div>
@@ -36,4 +39,5 @@ const { section, id } = Astro.props;
   .faq__chev { font-weight: 200; transition: transform 0.2s ease-out; }
   details[open] .faq__chev { transform: rotate(45deg); }
   details p { margin: 12px 0 0; color: var(--ink-muted); }
+  details p a { color: var(--ink); }
 </style>

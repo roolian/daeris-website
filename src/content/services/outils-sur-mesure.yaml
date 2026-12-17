@@ -5,7 +5,7 @@ hero:
   eyebrow: Développement d’outil métier sur mesure
   title: Vous pouvez gagner du temps sur vos tâches répétitives.
   lead: 'Chaque semaine, des heures partent dans des tâches qu’un outil pourrait faire seul. Vous nous expliquez ce qui vous fait perdre du temps : nous construisons l’outil qui le fait pour vous, et nous le faisons évoluer avec votre activité. Vous consacrez enfin ce temps à votre métier.'
-  image: /uploads/boulangerie-robot.jpg
+  image: /uploads/boulangerie-nuit.webp
   primary:
     label: Parler de mon besoin
     href: '#contact'
@@ -16,25 +16,24 @@ sections:
   - type: beforeAfter
     eyebrow: Votre quotidien
     title: Vos tâches de tous les jours, en plus simple
-    alt: Un ouvrier portant ses pierres à la main, et en dessous un avion cargo
     items:
       - before: Refaire chaque devis à la main
-        afterLabel: Après · Simulateur de devis
+        afterLabel: Simulateur de devis
         after: Un devis calculé en ligne, en deux minutes
       - before: Gérer les réservations par téléphone
-        afterLabel: Après · Réservation en ligne
+        afterLabel: Réservation en ligne
         after: Un planning qui se remplit tout seul
       - before: Ressaisir les mêmes informations trois fois
-        afterLabel: Après · Gestion interne
+        afterLabel: Gestion interne
         after: Une saisie unique, partagée partout
       - before: Oublier une relance client
-        afterLabel: Après · Automatisations
+        afterLabel: Automatisations
         after: Des rappels envoyés automatiquement
       - before: Chercher un document dans ses mails
-        afterLabel: Après · Espace client
+        afterLabel: Espace client
         after: Un espace où tout est rangé
       - before: Tenir un planning sur papier
-        afterLabel: Après · Planning partagé
+        afterLabel: Planning partagé
         after: Un planning partagé, à jour sur votre téléphone
   - type: calculator
     eyebrow: Calculateur de temps perdu
@@ -75,16 +74,7 @@ sections:
   - type: steps
     eyebrow: Méthode
     title: L’essentiel d’abord, puis votre outil grandit avec vous
-    facts:
-      - label: Budget fixe
-        value: 5 000 € HT
-        unit: le premier lot
-        text: Précédé d’un audit à 500 € HT, déduit si le projet démarre. Puis des lots d’une semaine à 2 500 € HT, quand vous le décidez.
-      - label: Délai fixe
-        value: 3 semaines
-        unit: pour une première version
-        text: De l’audit à l’essentiel de votre outil, utilisable dès la fin du premier lot.
-        note: Sous réserve de votre disponibilité pour l’audit et les validations.
+    art: /uploads/comete.webp
     steps:
       - title: Audit et compréhension des besoins
         text: Nous étudions votre façon de travailler et vos outils actuels, et repérons ce qui vous fait vraiment perdre du temps.
@@ -111,8 +101,8 @@ sections:
         title: Développer ce qui manque
         text: Quand aucun outil ne colle à votre métier, ou pour réunir tout ce qui compte sur un seul tableau de bord. Nous développons la pièce sur mesure, et seulement celle-là.
   - type: faq
-    eyebrow: Questions
     title: Vos questions
+    art: /uploads/robot-pupitre.webp
     items:
       - question: Combien coûte un outil sur mesure ?
         answer: 'Tout commence par un audit de votre façon de travailler, à 500 € HT, déduit du premier lot si le projet démarre. S’il montre qu’un outil existant suffit, vous le saurez avant d’aller plus loin. Ensuite, nous travaillons par lots, à prix fixe. Le premier lot dure deux semaines, pour 5 000 € HT : au cadrage, nous définissons ensemble ce qui tient dans ces dix jours, l’essentiel de votre outil. Ensuite, vous ajoutez des lots d’une semaine, à 2 500 € HT, selon vos besoins et votre budget. Vous savez toujours ce que vous payez, et ce que vous obtenez.'
@@ -134,10 +124,6 @@ sections:
     eyebrow: Votre projet
     title: Quelles tâches voulez-vous simplifier ?
     intro: Décrivez-nous ce qui vous prend du temps. Nous en parlons lors d’un premier échange gratuit de 30 minutes, pour vérifier ensemble que le besoin est réel.
-    points:
-      - Premier échange gratuit, 30 minutes
-      - Audit à 500 € HT, déduit si le projet démarre
-      - 'Premier lot : 2 semaines, 5 000 € HT'
     form:
       fields:
         - name: taches
@@ -147,6 +133,4 @@ sections:
         - name: outils
           label: Les outils que vous utilisez déjà (facultatif)
           placeholder: Tableur, logiciel de facturation, agenda…
-      attach: calculator
-      attachLabel: Estimation du calculateur, jointe à la demande
       button: Demander un premier échange

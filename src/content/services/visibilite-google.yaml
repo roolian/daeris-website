@@ -5,13 +5,13 @@ hero:
   eyebrow: Site internet · Fiche Google · Référencement
   title: Soyez visible quand vos clients vous cherchent sur Google.
   lead: 'Un site rapide, une fiche Google qui donne envie, un référencement suivi dans la durée. Vos clients vous trouvent et vous appellent, même quand vous êtes sur un chantier ou en cuisine.'
-  image: /uploads/commerces-nuit.jpg
+  image: /uploads/rue-commerces.webp
   primary:
     label: Parler de votre projet
     href: '#contact'
   secondary:
     label: Voir les offres
-    href: '#offres'
+    href: /pack-visibilite
 sections:
   - type: cells
     eyebrow: Pour qui
@@ -50,79 +50,10 @@ sections:
         tags: [SEO local, Contenus, Structure]
     highlightsLabel: Sur chaque site
     highlights: [Optimisé sur mobile, Modifiable par vous, Sécurisé et durable]
-  - type: configurator
-    eyebrow: Votre site
-    title: Composez votre site, module par module
-    intro: Une base de lancement complète, des modules à la carte. Vous ne payez que ce qui sert votre activité.
-    baseTitle: Base de lancement
-    baseHint: Toujours incluse, quels que soient vos choix.
-    base:
-      - title: Page d’accueil
-        text: Votre activité présentée en un coup d’œil
-      - title: Design sur mesure
-        text: Une maquette créée pour vous, à commenter
-      - title: À propos
-        text: Votre histoire, votre équipe
-      - title: Horaires et plan d’accès
-        text: Pour venir vous voir sans chercher
-      - title: Formulaire de contact
-        text: Les demandes arrivent directement dans votre boîte mail
-      - title: Appel en un clic
-        text: Depuis un téléphone, on vous appelle directement
-      - title: Rédaction des textes
-        text: Écrits avec vous, pensés pour Google
-      - title: Référencement local
-        text: Les mots-clés de votre métier et de votre ville
-      - title: Fiche Google
-        text: Créée ou optimisée, reliée à votre site
-      - title: Avis clients
-        text: Vos avis Google affichés sur votre site
-      - title: Adapté au mobile
-        text: Rapide et lisible sur tous les écrans
-      - title: Modification autonome
-        text: Textes et photos à jour, sans compétence technique
-      - title: Mentions légales et cookies
-        text: Votre site est conforme à la loi
-    modulesTitle: Modules
-    modulesHint: 'Facultatifs : chacun enrichit votre site et multiplie les recherches où vous apparaissez.'
-    modules:
-      - title: Services
-        text: Une page par prestation, pour être trouvé sur chacune
-      - title: Zones d’intervention
-        text: Pour ressortir dans chaque ville où vous intervenez
-      - title: Références
-        text: Vos réalisations en photos
-      - title: Catalogue ou carte
-        text: Vos produits ou votre carte, sans vente en ligne
-      - title: Offres d’emploi
-        text: Vos postes à pourvoir, visibles aussi sur Google
-      - title: Questions fréquentes
-        text: Les réponses aux questions que vos clients se posent
-      - title: Conseils
-        text: Des articles qui attirent de nouveaux visiteurs
-      - title: Plusieurs langues
-        text: Votre site traduit pour une clientèle étrangère
-      - title: Fonctionnalité spécifique
-        text: Réservation, simulateur de devis, inscriptions… à étudier ensemble
-        special: true
-    summaryTitle: Votre configuration
-    includedLabel: éléments inclus
-    noneLabel: Aucun module choisi
-    countLabel: modules choisis
-    resetLabel: Tout effacer
-    specialLabel: À étudier ensemble
-    specialNote: Décrivez votre besoin dans la demande de devis.
-    specialLink:
-      label: Voir nos outils sur mesure
-      href: /outils-sur-mesure
-    button:
-      label: Demander un devis pour cette configuration
-      href: '#contact'
-    footnote: Le prix dépend des modules choisis. Vous recevez un devis détaillé après un premier échange.
-    after: 'Et ensuite ? Un abonnement de suivi garde votre site à jour et votre visibilité en progrès, mois après mois.'
-    afterLink:
-      label: Voir les offres
-      href: /suivi-maintenance
+  - type: banner
+    link:
+      label: Voir le pack visibilité en ligne
+      href: /pack-visibilite
   - type: steps
     eyebrow: Méthode
     title: Comment se déroule votre projet
@@ -155,15 +86,15 @@ sections:
       label: Voir toutes les réalisations
       href: /realisations
   - type: faq
-    eyebrow: Questions
     title: Vos questions
+    art: /uploads/livre-fusee.webp
     items:
       - question: Combien de temps pour apparaître sur Google ?
         answer: Votre fiche Google peut ressortir en quelques jours. Pour le site, comptez généralement quelques semaines à quelques mois selon la concurrence de votre métier dans votre zone. Nous vous expliquons honnêtement à quoi vous attendre.
       - question: Pouvez-vous garantir la première place ?
         answer: Non, et méfiez-vous de ceux qui le promettent. Personne ne contrôle Google. Nous mettons en place tout ce qui vous donne les meilleures chances, et nous mesurons les résultats.
       - question: Combien coûte un site ?
-        answer: Cela dépend des modules choisis. Composez votre site plus haut, et nous vous envoyons un devis détaillé après un premier échange.
+        answer: Nos sites démarrent à 129 € HT par mois, création incluse. [Estimez vos options avec le pack visibilité en ligne](/pack-visibilite#mise-en-route), puis nous confirmons le prix après un premier échange.
       - question: Combien de temps faut-il pour créer mon site ?
         answer: Comptez 4 à 8 semaines. Le délai dépend surtout de la disponibilité de vos textes et photos.
       - question: Faut-il payer un abonnement ?
@@ -175,6 +106,7 @@ sections:
   - type: contact
     title: Parlons de votre projet
     intro: Un premier échange gratuit pour comprendre votre activité et vos objectifs.
+    art: /uploads/fusee.webp
     form:
       choices:
         - name: besoin
@@ -188,6 +120,4 @@ sections:
         - name: projet
           label: Votre projet en quelques mots
           kind: textarea
-      attach: configurator
-      attachLabel: Votre configuration · jointe à la demande
       button: Parler de votre projet

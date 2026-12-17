@@ -1,5 +1,6 @@
 ---
 // Bandeau de logos clients ; un emplacement vide (nom en texte) tant que le logo n'est pas fourni.
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -10,7 +11,8 @@ interface Props {
 const { section, id } = Astro.props;
 ---
 
-<section class="sec logos" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec logos', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <div class="wrap logos__inner">
     <SectionHeading id={`${id}-title`} section={section} />
     <ul class="logos__list">

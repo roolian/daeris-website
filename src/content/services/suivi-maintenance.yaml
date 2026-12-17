@@ -11,6 +11,7 @@ hero:
   secondary:
     label: Voir un exemple de rapport
     href: '#rapport'
+  image: /uploads/arbre-lanterne.webp
 sections:
   - type: cells
     eyebrow: Pourquoi
@@ -27,8 +28,8 @@ sections:
         text: 'Horaires de jours fériés oubliés, nouveau service absent, photos d’il y a trois ans : une fiche laissée à l’abandon fait douter vos futurs clients.'
   - type: cards
     eyebrow: L’abonnement
-    badge: Orbite · l’abonnement de suivi Daeris
-    title: Vous vous occupez de votre métier, nous veillons sur le reste
+    title: Le service de suivi Daeris
+    art: /uploads/asteroide-maison.webp
     items:
       - title: Votre site
         bullets:
@@ -50,8 +51,6 @@ sections:
       - Rapport chaque mois
       - Petites modifications incluses
       - 'Besoin de plus ? On s’en occupe, sur demande'
-    price: 129 € HT / mois
-    priceNote: sans engagement
     button:
       label: Demander un devis
       href: '#contact'
@@ -105,8 +104,8 @@ sections:
           - Nous envoyer les photos du chantier [X]
           - Valider le nouveau texte « Chauffe-eau »
   - type: faq
-    eyebrow: Questions
     title: Vos questions
+    art: /uploads/boite-question.webp
     items:
       - question: Est-ce obligatoire ?
         answer: 'Non, votre site fonctionne sans abonnement. Certaines entreprises ont une équipe dédiée à leur présence en ligne : un développeur, un webmaster, un chargé de communication, un spécialiste du référencement. Avec Orbite, vous profitez du même réflexe : un expert qui suit votre site chaque mois, pour un budget maîtrisé.'

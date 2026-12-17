@@ -1,0 +1,149 @@
+---
+// Questionnaire oui / non : « Oui » sort du cadre de l'offre (message + renvoi), « Non » passe à la question suivante ;
+// après la dernière question, résultat positif. Tous les écrans sont rendus côté serveur, un petit script les affiche tour à tour.
+import Art from '../Art.astro';
+import Rich from '../Rich.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { nbsp } from '../../lib/format';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'quiz'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+const total = section.questions.length;
+---
+
+<section class:list={['sec quiz', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`} data-quiz>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap quiz__wrap">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <div class="quiz__box" aria-live="polite">
+      <div class="quiz__dots" aria-hidden="true">{section.questions.map(() => <span class="quiz__dot"></span>)}</div>
+
+      <div class="quiz__screen" data-screen="intro">
+        {section.introLabel && <span class="dae-ov quiz__ov">{section.introLabel}</span>}
+        <p class="quiz__q">{nbsp(section.introTitle)}</p>
+        {section.introText && <p class="quiz__hint quiz__hint--lg">{section.introText}</p>}
+        <div class="quiz__btns"><button type="button" class="dae-btn" data-start>{section.startLabel} <span class="dae-btn__arrow" aria-hidden="true">→</span></button></div>
+      </div>
+
+      {section.questions.map((q, i) => (
+        <div class="quiz__screen" data-screen={`q${i}`} hidden>
+          <span class="dae-ov quiz__ov">{section.progressLabel.replace('{n}', String(i + 1)).replace('{total}', String(total))}</span>
+          <p class="quiz__q">{nbsp(q.text)}</p>
+          {q.hint && <p class="quiz__hint">{q.hint}</p>}
+          <div class="quiz__btns">
+            <button type="button" class="quiz__btn" data-yes={i}>{section.yesLabel}</button>
+            <button type="button" class="quiz__btn" data-no={i}>{section.noLabel}</button>
+          </div>
+        </div>
+      ))}
+
+      {section.questions.map((q, i) => (
+        <div class="quiz__screen" data-screen={`x${i}`} hidden>
+          <span class="dae-ov quiz__ov quiz__ov--exit">{section.exitLabel}</span>
+          <p class="quiz__q">{nbsp(q.exitTitle)}</p>
+          {q.exitText && <p class="quiz__hint quiz__hint--lg">{nbsp(q.exitText)}</p>}
+          <div class="quiz__btns"><a class="dae-btn" href={section.exitButton.href}>{section.exitButton.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a></div>
+          {q.exitLink && <a class="quiz__alt" href={q.exitLink.href}>{q.exitLink.label} →</a>}
+        </div>
+      ))}
+
+      <div class="quiz__screen" data-screen="ok" hidden>
+        <span class="dae-ov quiz__ov quiz__ov--ok">{section.resultLabel}</span>
+        <p class="quiz__q">{nbsp(section.resultTitle)}</p>
+        {section.resultText && <p class="quiz__hint quiz__hint--lg">{section.resultText}</p>}
+        <div class="quiz__btns">
+          <a class="dae-btn" href={section.resultPrimary.href}>{section.resultPrimary.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>
+          {section.resultSecondary && <a class="dae-btn dae-btn--ghost" href={section.resultSecondary.href}>{section.resultSecondary.label}</a>}
+        </div>
+        {section.resultExtra && (
+          <p class="quiz__extra"><Rich text={section.resultExtra} /> {section.resultExtraLink && <a href={section.resultExtraLink.href}>{section.resultExtraLink.label}</a>}</p>
+        )}
+      </div>
+
+      <div class="quiz__foot" hidden>
+        <button type="button" class="quiz__link" data-back>{section.backLabel}</button>
+        <button type="button" class="quiz__link" data-restart>{section.restartLabel}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-quiz]').forEach((root) => {
+    const screens = [...root.querySelectorAll<HTMLElement>('[data-screen]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('.quiz__dot')];
+    const foot = root.querySelector<HTMLElement>('.quiz__foot')!;
+    let history: string[] = [];
+    let current = 'intro';
+
+    const show = (name: string, push = true) => {
+      if (push) history.push(current);
+      current = name;
+      screens.forEach((s) => (s.hidden = s.dataset.screen !== name));
+      foot.hidden = history.length === 0 || name === 'intro';
+      const kind = name[0];
+      const n = Number(name.slice(1));
+      dots.forEach((d, i) => {
+        d.dataset.state =
+          name === 'ok' ? 'ok'
+          : kind === 'x' ? (i <= n ? 'exit' : '')
+          : kind === 'q' ? (i < n ? 'past' : i === n ? 'now' : '')
+          : '';
+      });
+      // Garde le focus dans la carte pour les utilisateurs clavier
+      screens.find((s) => !s.hidden)?.querySelector<HTMLElement>('button, a')?.focus({ preventScroll: true });
+    };
+
+    root.querySelector('[data-start]')!.addEventListener('click', () => show('q0', false));
+    root.querySelectorAll<HTMLElement>('[data-yes]').forEach((b) => b.addEventListener('click', () => show(`x${b.dataset.yes}`)));
+    root.querySelectorAll<HTMLElement>('[data-no]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const next = Number(b.dataset.no) + 1;
+        show(next < dots.length ? `q${next}` : 'ok');
+      }),
+    );
+    root.querySelector('[data-back]')!.addEventListener('click', () => show(history.pop() ?? 'intro', false));
+    root.querySelector('[data-restart]')!.addEventListener('click', () => {
+      history = [];
+      show('q0', false);
+      foot.hidden = true;
+    });
+  });
+</script>
+
+<style>
+  .quiz__wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: start; }
+  .quiz__box { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 36px; background: linear-gradient(225deg, transparent 7.49px, var(--border) 7.49px, var(--border) 8.49px, transparent 8.49px) border-box, var(--surface-raised); border: 1px solid var(--border); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+  .quiz__dots { display: flex; gap: 6px; }
+  .quiz__dot { flex: 1; height: 4px; background: #3a4170; }
+  .quiz__dot[data-state='past'] { background: var(--ink-muted); }
+  .quiz__dot[data-state='now'], .quiz__dot[data-state='ok'] { background: var(--aurora); }
+  .quiz__dot[data-state='exit'] { background: var(--nova); }
+  .quiz__screen { display: flex; flex-direction: column; gap: 16px; }
+  .quiz__screen[hidden], .quiz__foot[hidden] { display: none; }
+  .quiz__ov { font-size: 11px; }
+  .quiz__ov--exit { color: var(--nova); }
+  .quiz__ov--ok { color: var(--aurora); }
+  .quiz__q { margin: 0; color: var(--ink); font: 300 clamp(24px, 2.4vw, 30px)/1.3 var(--font-sans); letter-spacing: -0.01em; }
+  .quiz__hint { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+  .quiz__hint--lg { font-size: 16px; line-height: 26px; }
+  .quiz__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .quiz__btn { min-width: 120px; min-height: 52px; padding: 0 28px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font: 500 14px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+  .quiz__btn:hover { border-color: var(--aurora); background: color-mix(in srgb, var(--aurora) 8%, var(--bg)); }
+  .quiz__btn:focus-visible { outline: 2px solid var(--aurora); outline-offset: 2px; }
+  .quiz__alt { color: var(--aurora); font-size: 14px; line-height: 22px; }
+  .quiz__extra { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+  .quiz__extra a { color: var(--aurora); }
+  .quiz__foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; padding-top: 4px; border-top: 1px solid var(--line); }
+  .quiz__link { padding: 12px 0; background: none; border: 0; color: var(--ink-muted); font: 13px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .quiz__link:hover { color: var(--ink); }
+  @media (max-width: 960px) {
+    .quiz__wrap { grid-template-columns: minmax(0, 1fr); }
+    .quiz__box { padding: 24px; }
+    .quiz__btn { flex: 1; }
+  }
+</style>

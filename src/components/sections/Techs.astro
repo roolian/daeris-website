@@ -1,5 +1,6 @@
 ---
 // Technologies par familles (liste de tags).
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -10,7 +11,8 @@ interface Props {
 const { section, id } = Astro.props;
 ---
 
-<section class="sec techs" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec techs', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <div class="wrap techs__inner">
     <SectionHeading id={`${id}-title`} section={section} />
     <dl class="techs__list">

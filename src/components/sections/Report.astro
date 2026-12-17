@@ -1,5 +1,6 @@
 ---
 // Rapport mensuel : texte et liste à gauche, exemple de rapport à droite.
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -10,7 +11,8 @@ interface Props {
 const { section, id } = Astro.props;
 ---
 
-<section class="sec report" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec report', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <div class="wrap report__row">
     <div class="report__text">
       <SectionHeading id={`${id}-title`} section={section} />

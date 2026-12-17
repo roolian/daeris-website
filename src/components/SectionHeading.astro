@@ -1,6 +1,6 @@
 ---
-import { nbsp } from '../lib/format';
-// Surtitre + titre h2 + chapeau, au style du design system (dae-heading).
+import { nbsp, splitEmphasis } from '../lib/format';
+// Surtitre + titre h2 + chapeau, au style du design system (dae-heading). Un *mot* du titre est mis en couleur.
 interface Props {
   id: string;
   section: { eyebrow?: string | null; title?: string | null; intro?: string | null };
@@ -10,6 +10,6 @@ const { id, section } = Astro.props;
 
 <div class="dae-heading">
   {section.eyebrow && <p class="dae-heading__overline">{section.eyebrow}</p>}
-  {section.title && <h2 id={id} class="dae-heading__title">{nbsp(section.title)}</h2>}
+  {section.title && <h2 id={id} class="dae-heading__title">{splitEmphasis(nbsp(section.title)).map((p) => (p.em ? <em>{p.text}</em> : p.text))}</h2>}
   {section.intro && <p class="dae-heading__lead">{section.intro}</p>}
 </div>

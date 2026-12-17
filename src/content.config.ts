@@ -8,6 +8,8 @@ import { z } from 'astro/zod';
 const text = z.string().nullish();
 const cta = z.object({ label: z.string(), href: z.string() });
 const link = cta;
+// Valeur par défaut qui accepte aussi null (champ vidé dans le CMS).
+const orDefault = <T,>(schema: z.ZodType<T>, value: T) => schema.nullish().transform((v) => v ?? value);
 
 const offer = z.object({
   name: z.string(),
@@ -44,7 +46,17 @@ const site = singleton(
     siret: text,
     formEndpoint: text,
     social: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
-    navigation: z.object({ links: z.array(link).default([]), cta: link.nullish() }),
+    navigation: z.object({
+      links: z
+        .array(
+          link.extend({
+            // Sous-menu (ex. « Offres ») : ouvert au survol ou au focus.
+            children: z.array(z.object({ label: z.string(), href: z.string(), description: text })).nullish(),
+          }),
+        )
+        .default([]),
+      cta: link.nullish(),
+    }),
     footer: z.object({
       columns: z.array(z.object({ title: z.string(), links: z.array(link).default([]) })).default([]),
       contactTitle: text,
@@ -136,7 +148,8 @@ const offers = singleton(
 
 // Pages de service (/visibilite-google, /suivi-maintenance…) : un haut de page puis une liste
 // de sections typées. Côté CMS : champ « block » de .pages.yml, discriminé par `type`.
-const heading = { eyebrow: text, title: z.string(), intro: text };
+// `art` : illustration décorative de la section (placement propre à chaque type, masquée sur mobile si besoin).
+const heading = { eyebrow: text, title: z.string(), intro: text, art: text };
 const item = z.object({ title: z.string(), text: text });
 
 const formSchema = z.object({
@@ -198,27 +211,31 @@ const sectionSchema = z.discriminatedUnion('type', [
     facts: z.array(z.object({ label: z.string(), value: z.string(), unit: text, text: text, note: text })).default([]),
     steps: z.array(item).default([]),
   }),
+  // Configurateur avec prix : options à cocher, total calculé, sélection jointe au formulaire.
   z.object({
     type: z.literal('configurator'),
     ...heading,
-    baseTitle: z.string(),
-    baseHint: text,
-    base: z.array(item).default([]),
-    modulesTitle: z.string(),
-    modulesHint: text,
-    modules: z.array(z.object({ title: z.string(), text: text, special: z.boolean().default(false) })).default([]),
+    groups: z
+      .array(
+        z.object({
+          title: z.string(),
+          // price vide = « sur devis »
+          items: z.array(z.object({ title: z.string(), text: text, price: z.number().nullish() })).default([]),
+        }),
+      )
+      .default([]),
+    moreTitle: text,
+    moreText: text,
     summaryTitle: z.string(),
-    includedLabel: z.string(),
-    noneLabel: z.string(),
-    countLabel: z.string(),
-    resetLabel: z.string(),
-    specialLabel: text,
-    specialNote: text,
-    specialLink: cta.nullish(),
+    baseLabel: text,
+    baseValue: text,
+    unit: z.string(),
+    mobileUnit: text,
+    quoteLabel: orDefault(z.string(), 'sur devis'),
+    quoteNote: text,
     button: cta,
     footnote: text,
-    after: text,
-    afterLink: cta.nullish(),
+    resetLabel: z.string(),
   }),
   z.object({
     type: z.literal('calculator'),
@@ -250,9 +267,9 @@ const sectionSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('beforeAfter'),
     ...heading,
-    image: text,
-    alt: text,
-    beforeLabel: z.string().default('Avant'),
+    // Lus par les lecteurs d'écran uniquement (la flèche fait la liaison à l'écran).
+    beforeLabel: orDefault(z.string(), 'Avant'),
+    afterPrefix: orDefault(z.string(), 'Après'),
     items: z.array(z.object({ before: z.string(), afterLabel: z.string(), after: z.string() })).default([]),
   }),
   z.object({
@@ -297,6 +314,115 @@ const sectionSchema = z.discriminatedUnion('type', [
     points: z.array(z.string()).default([]),
     form: formSchema,
   }),
+  // Bandeau de renvoi vers une autre page (une ligne entre deux filets).
+  z.object({
+    type: z.literal('banner'),
+    text: text,
+    link: cta,
+  }),
+  // Formules mensuelles : socle commun + cartes de prix avec lignes incluses / non incluses.
+  z.object({
+    type: z.literal('plans'),
+    ...heading,
+    baseLabel: text,
+    baseTitle: text,
+    baseItems: z.array(z.string()).default([]),
+    includedLabel: orDefault(z.string(), 'Inclus'),
+    excludedLabel: orDefault(z.string(), 'Non inclus'),
+    plans: z
+      .array(
+        z.object({
+          name: z.string(),
+          tagline: text,
+          price: z.string(),
+          unit: text,
+          badge: text,
+          highlighted: orDefault(z.boolean(), false),
+          features: z
+            .array(z.object({ label: z.string(), detail: text, included: orDefault(z.boolean(), true), key: orDefault(z.boolean(), false) }))
+            .default([]),
+          button: cta.nullish(),
+          // Option du formulaire de demande à présélectionner au clic sur le bouton
+          choice: text,
+        }),
+      )
+      .default([]),
+  }),
+  // Questionnaire oui / non : « oui » sort du cadre de l'offre, « non » passe à la question suivante.
+  z.object({
+    type: z.literal('quiz'),
+    ...heading,
+    introLabel: text,
+    introTitle: z.string(),
+    introText: text,
+    startLabel: z.string(),
+    progressLabel: z.string(),
+    yesLabel: z.string(),
+    noLabel: z.string(),
+    questions: z
+      .array(z.object({ text: z.string(), hint: text, exitTitle: z.string(), exitText: text, exitLink: cta.nullish() }))
+      .default([]),
+    exitLabel: z.string(),
+    exitButton: cta,
+    resultLabel: z.string(),
+    resultTitle: z.string(),
+    resultText: text,
+    resultPrimary: cta,
+    resultSecondary: cta.nullish(),
+    resultExtra: text,
+    resultExtraLink: cta.nullish(),
+    backLabel: z.string(),
+    restartLabel: z.string(),
+  }),
+  // Promesse en onglets : un avantage = un titre, une phrase forte et un petit visuel d'exemple.
+  z.object({
+    type: z.literal('promise'),
+    ...heading,
+    tabsLabel: text,
+    prevLabel: orDefault(z.string(), 'Précédent'),
+    nextLabel: orDefault(z.string(), 'Suivant'),
+    items: z
+      .array(
+        z.object({
+          title: z.string(),
+          text: text,
+          label: text,
+          punch: z.string(),
+          kind: z.enum(['status', 'mail', 'roadmap', 'report', 'speed']),
+          cardTitle: text,
+          cardTag: text,
+          rows: z
+            .array(z.object({ label: z.string(), value: z.string(), extra: text, state: orDefault(z.enum(['ok', 'done', 'now', 'todo', 'none']), 'none') }))
+            .default([]),
+          metrics: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+          tableTitle: text,
+          columns: z.array(z.string()).default([]),
+          fromLabel: text,
+          from: text,
+          subjectLabel: text,
+          subject: text,
+          body: text,
+          attachments: z.array(z.string()).default([]),
+          doneTitle: text,
+          doneText: text,
+          score: text,
+          gauge: z.number().nullish(),
+          scoreLabel: text,
+          scoreHint: text,
+          link: cta.nullish(),
+          note: text,
+        }),
+      )
+      .default([]),
+  }),
+  // Deux encadrés côte à côte, puis un exemple (ex. « Modification ou évolution ? »).
+  z.object({
+    type: z.literal('compare'),
+    ...heading,
+    items: z.array(z.object({ eyebrow: text, title: z.string(), text: text, noteTitle: text, note: text })).default([]),
+    exampleLabel: text,
+    example: text,
+  }),
 ]);
 
 const services = defineCollection({
@@ -326,7 +452,7 @@ const contact = singleton(
     eyebrow: text,
     title: z.string(),
     lead: text,
-    location: text,
+    image: text,
     form: formSchema,
   }),
 );

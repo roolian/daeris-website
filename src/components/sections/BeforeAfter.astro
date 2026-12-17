@@ -1,5 +1,6 @@
 ---
-// Exemples avant / après, avec illustration optionnelle.
+// Exemples « avant → après » en liste : la tâche d'avant barrée, le résultat, et le nom de l'outil.
+import Art from '../Art.astro';
 import SectionHeading from '../SectionHeading.astro';
 import type { SectionOf } from '../../lib/content';
 
@@ -10,17 +11,17 @@ interface Props {
 const { section, id } = Astro.props;
 ---
 
-<section class="sec ba" id={id} aria-labelledby={`${id}-title`}>
+<section class:list={['sec ba', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
   <div class="wrap ba__inner">
-    <div class="ba__head">
-      <SectionHeading id={`${id}-title`} section={section} />
-      {section.image && <img class="ba__art" src={section.image} alt={section.alt ?? ''} loading="lazy" width="800" height="600" />}
-    </div>
-    <ul class="ba__grid">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <ul class="ba__list">
       {section.items.map((it) => (
-        <li class="ba__item">
-          <div class="ba__before"><span class="dae-ov">{section.beforeLabel}</span><span>{it.before}</span></div>
-          <div class="ba__after"><span class="dae-ov">{it.afterLabel}</span><span>{it.after}</span></div>
+        <li class="ba__row">
+          <span class="ba__before"><span class="ba__sr">{section.beforeLabel} : </span>{it.before}</span>
+          <span class="ba__arrow" aria-hidden="true">→</span>
+          <span class="ba__after"><span class="ba__sr">{section.afterPrefix} : </span>{it.after}</span>
+          <span class="ba__tool">{it.afterLabel}</span>
         </li>
       ))}
     </ul>
@@ -30,14 +31,19 @@ const { section, id } = Astro.props;
 <style>
   .ba { border-top: 1px solid var(--line); }
   .ba__inner { display: flex; flex-direction: column; gap: var(--space-12); }
-  .ba__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-8); }
-  .ba__art { max-width: 420px; width: 100%; height: auto; }
-  .ba__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-  .ba__item { display: flex; flex-direction: column; border: 1px solid var(--line); }
-  .ba__before, .ba__after { display: flex; flex-direction: column; gap: 6px; padding: var(--space-4) var(--space-6); }
-  .ba__before { color: var(--ink-muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink-muted) 50%, transparent); }
-  .ba__before .dae-ov { text-decoration: none; }
-  .ba__after { background: var(--surface); border-top: 1px solid var(--line); }
-  .ba__after .dae-ov { color: var(--aurora); font-size: 11px; }
-  .ba__before .dae-ov { font-size: 11px; }
+  .ba__list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+  .ba__row { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.35fr) 190px; align-items: center; gap: 0 16px; padding: 28px 0; border-top: 1px solid var(--line); }
+  .ba__before { color: var(--ink-muted); font-size: 16px; line-height: 24px; text-decoration: line-through; text-decoration-color: var(--border); text-decoration-thickness: 1px; }
+  .ba__arrow { color: var(--aurora); font-size: 20px; text-align: center; transition: transform 0.2s; }
+  .ba__after { color: var(--ink); font: 300 22px/30px var(--font-sans); }
+  .ba__tool { color: var(--aurora); font: 500 11px/16px var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; text-align: right; }
+  .ba__row:hover .ba__arrow { transform: translateX(4px); }
+  .ba__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) { .ba__arrow { transition: none; } }
+  @media (max-width: 860px) {
+    .ba__row { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+    .ba__tool { order: -1; margin-bottom: 4px; text-align: left; }
+    .ba__arrow { display: none; }
+    .ba__after { font-size: 19px; line-height: 27px; }
+  }
 </style>
