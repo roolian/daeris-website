@@ -1,0 +1,189 @@
+---
+// Configurateur avec prix : options à cocher par groupe, total calculé dans le récapitulatif.
+// Les cases sont rattachées au formulaire de demande (attribut form) : les options choisies et le total partent avec la demande.
+// Sans JS, les cases restent utilisables et partent avec le formulaire ; seul le total ne se met pas à jour.
+import Art from '../Art.astro';
+import Rich from '../Rich.astro';
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'configurator'>;
+  id: string;
+  formId: string;
+}
+const { section, id, formId } = Astro.props;
+const eur = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)} €`;
+---
+
+<section
+  class:list={['sec cfg', { 'has-deco': !!section.art }]}
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-cfg
+  data-quote={section.quoteLabel}
+  data-unit={section.unit}
+>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap cfg__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <div class="cfg__row">
+      <div class="cfg__main">
+        {section.groups.map((g, gi) => (
+          <fieldset class="cfg__group">
+            <legend class="dae-ov cfg__gtitle">{g.title}</legend>
+            <div class="cfg__grid">
+              {g.items.map((m) => {
+                const quote = m.price == null;
+                return (
+                  <label class="mod" class:list={{ 'mod--quote': quote }}>
+                    <input type="checkbox" name="options" value={m.title} form={formId} data-price={quote ? '' : m.price} data-group={gi} />
+                    <span class="cbox" aria-hidden="true">✓</span>
+                    <span class="mod__txt">
+                      <span class="mod__t">{m.title}</span>
+                      {m.text && <span class="mod__d">{m.text}</span>}
+                      <span class="mod__p">{quote ? section.quoteLabel : `+${eur(m.price!)}`}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        ))}
+        {(section.moreTitle || section.moreText) && (
+          <div class="cfg__more">
+            <span class="dae-star" aria-hidden="true"></span>
+            <p>{section.moreTitle && <strong>{section.moreTitle}</strong>} {section.moreText && <Rich text={section.moreText} />}</p>
+          </div>
+        )}
+      </div>
+      <aside class="cfg__sum" aria-labelledby={`${id}-sum`} data-empty="true">
+        <span id={`${id}-sum`} class="dae-ov cfg__hide">{section.summaryTitle}</span>
+        {section.baseLabel && (
+          <div class="cfg__line cfg__hide"><span>{section.baseLabel}</span>{section.baseValue && <span class="cfg__ok">{section.baseValue}</span>}</div>
+        )}
+        <ul class="cfg__chosen cfg__hide" data-cfg-list></ul>
+        <div class="cfg__tot">
+          <div class="cfg__totv">
+            <div class="cfg__price"><strong class="cfg__total" data-cfg-total aria-live="polite">{eur(0)}</strong><span class="cfg__unit">{section.unit}</span></div>
+            {section.mobileUnit && <span class="cfg__mob">{section.mobileUnit}</span>}
+            {section.quoteNote && <span class="cfg__qnote" data-cfg-quote hidden>{section.quoteNote}</span>}
+          </div>
+          <a class="dae-btn cfg__btn" href={section.button.href}>{section.button.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        {section.footnote && <p class="cfg__foot cfg__hide">{section.footnote}</p>}
+        <button type="button" class="cfg__reset cfg__hide" data-cfg-reset hidden>{section.resetLabel}</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const fmt = (n: number) => `${new Intl.NumberFormat('fr-FR').format(n)} €`;
+  document.querySelectorAll<HTMLElement>('[data-cfg]').forEach((root) => {
+    const boxes = [...root.querySelectorAll<HTMLInputElement>('input[name="options"]')];
+    const sum = root.querySelector<HTMLElement>('.cfg__sum')!;
+    const list = root.querySelector<HTMLElement>('[data-cfg-list]')!;
+    const total = root.querySelector<HTMLElement>('[data-cfg-total]')!;
+    const quoteNote = root.querySelector<HTMLElement>('[data-cfg-quote]');
+    const reset = root.querySelector<HTMLButtonElement>('[data-cfg-reset]')!;
+    const update = () => {
+      const chosen = boxes.filter((b) => b.checked);
+      const priced = chosen.filter((b) => b.dataset.price !== '');
+      const amount = priced.reduce((t, b) => t + Number(b.dataset.price), 0);
+      const quote = chosen.length > priced.length;
+      total.textContent = fmt(amount);
+      if (quoteNote) quoteNote.hidden = !quote;
+      sum.dataset.empty = String(chosen.length === 0);
+      reset.hidden = chosen.length === 0;
+      list.replaceChildren(
+        ...chosen.map((b) => {
+          const li = document.createElement('li');
+          const price = document.createElement('span');
+          price.textContent = b.dataset.price === '' ? root.dataset.quote! : fmt(Number(b.dataset.price));
+          li.append(b.value, price);
+          return li;
+        }),
+      );
+      // Estimation jointe au formulaire de demande (bloc « Votre estimation jointe »)
+      const text = chosen.length ? `${fmt(amount)} ${root.dataset.unit} · ${chosen.map((b) => b.value).join(', ')}` : '';
+      document.dispatchEvent(new CustomEvent('demande:attach', { detail: text }));
+    };
+    boxes.forEach((b) => b.addEventListener('change', update));
+    reset.addEventListener('click', () => {
+      boxes.forEach((b) => (b.checked = false));
+      update();
+    });
+    update();
+  });
+</script>
+
+<style>
+  .cfg { background: var(--surface); }
+  .cfg__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .cfg__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 32px; align-items: start; }
+  .cfg__main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .cfg__group { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cfg__gtitle { padding: 0; margin-bottom: 12px; font-size: 11px; }
+  .cfg__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+
+  .mod { --_edge: var(--line); --_fill: var(--bg); position: relative; display: flex; gap: 12px; align-items: flex-start; min-height: 64px; padding: 14px 16px; box-sizing: border-box; background: linear-gradient(225deg, transparent 8.49px, var(--_edge) 0); cursor: pointer; }
+  .mod::before { content: ''; position: absolute; inset: 1px; background: linear-gradient(225deg, transparent 8.07px, var(--_fill) 0); }
+  .mod > * { position: relative; }
+  .mod:hover { --_edge: var(--border); }
+  .mod input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .mod:has(input:checked) { --_edge: var(--aurora); --_fill: var(--surface); }
+  .mod--quote:has(input:checked) { --_edge: var(--nova); }
+  .mod:has(input:focus-visible) { outline: 2px solid var(--aurora); outline-offset: 2px; }
+  .cbox { flex: none; display: grid; place-items: center; width: 20px; height: 20px; box-sizing: border-box; margin-top: 1px; border: 1px solid var(--border); border-radius: 4px; color: transparent; font-size: 13px; line-height: 1; font-weight: 700; transition: border-color 0.2s ease-out, background 0.2s ease-out; }
+  .mod:hover .cbox { border-color: var(--ink-muted); }
+  .mod:has(input:checked) .cbox { background: var(--aurora); border-color: var(--aurora); color: var(--bg); }
+  .mod--quote:has(input:checked) .cbox { background: var(--nova); border-color: var(--nova); }
+  .mod__txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+  .mod__t { font-size: 16px; line-height: 22px; }
+  .mod__d { color: var(--ink-muted); font-size: 13px; line-height: 18px; }
+  .mod__p { margin-top: 6px; color: var(--ink-muted); font: 500 13px/18px var(--font-mono); white-space: nowrap; }
+  .mod--quote .mod__p { color: var(--nova); }
+  .mod:has(input:checked) .mod__p { color: var(--aurora); }
+  .mod--quote:has(input:checked) .mod__p { color: var(--nova); }
+
+  .cfg__more { display: flex; gap: 14px; align-items: flex-start; padding: 18px 20px; border: 1px dashed color-mix(in srgb, var(--aurora) 45%, transparent); font-size: 16px; line-height: 26px; }
+  .cfg__more .dae-star { margin-top: 9px; background: var(--aurora); }
+  .cfg__more p { margin: 0; }
+  .cfg__more strong { font-weight: 500; }
+  .cfg__more :global(a) { color: var(--aurora); }
+
+  .cfg__sum { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 16px; padding: 28px; background: var(--bg); border: 1px solid var(--line); }
+  .cfg__line { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+  .cfg__ok { color: var(--aurora); }
+  .cfg__chosen { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  .cfg__chosen:empty { display: none; }
+  .cfg__chosen :global(li) { display: flex; justify-content: space-between; gap: 12px; }
+  .cfg__chosen :global(li span) { color: var(--ink-muted); }
+  .cfg__tot { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .cfg__totv { display: flex; flex-direction: column; gap: 2px; }
+  .cfg__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .cfg__total { color: var(--ink); font: 200 48px/1 var(--font-sans); letter-spacing: -0.015em; }
+  .cfg__unit { color: var(--ink-muted); font-size: 15px; }
+  .cfg__mob { display: none; color: var(--ink-muted); font-size: 12px; line-height: 16px; }
+  .cfg__qnote { color: var(--nova); font-size: 13px; }
+  .cfg__qnote[hidden] { display: none; }
+  .cfg__btn { justify-content: center; height: auto; min-height: 48px; padding: 12px 24px; white-space: normal; text-align: center; }
+  .cfg__foot { margin: 0; color: var(--ink-muted); font-size: 13px; line-height: 20px; }
+  .cfg__reset { align-self: flex-start; padding: 0; background: none; border: 0; color: var(--ink-muted); font: 13px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .cfg__reset:hover { color: var(--ink); }
+  .cfg__reset[hidden] { display: none; }
+
+  /* Mobile : le récapitulatif devient une barre collée en bas de l'écran, visible dès qu'une option est cochée */
+  @media (max-width: 960px) {
+    .cfg__row { grid-template-columns: 1fr; }
+    .cfg__sum { position: sticky; top: auto; bottom: 0; z-index: 2; margin: 0 -20px; padding: 12px 20px; gap: 0; border: 0; border-top: 1px solid var(--line); box-shadow: 0 -12px 32px rgba(7, 8, 21, 0.6); }
+    .cfg__sum[data-empty='true'] { display: none; }
+    .cfg__hide { display: none !important; }
+    .cfg__tot { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding-top: 0; border-top: 0; }
+    .cfg__total { font-size: 28px; }
+    .cfg__unit { display: none; }
+    .cfg__mob { display: block; }
+    .cfg__btn { flex: none; min-height: 44px; padding: 0 16px; font-size: 12px; white-space: nowrap; }
+  }
+</style>

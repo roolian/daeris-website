@@ -1,0 +1,113 @@
+---
+// Formules mensuelles : socle commun à toutes les formules, puis une carte par formule
+// (lignes incluses ✓ / non incluses –, lignes clés surlignées). Les lignes sont alignées d'une carte à l'autre (subgrid).
+// Le bouton d'une formule peut présélectionner l'option correspondante du formulaire de demande (champ « choice »).
+import Art from '../Art.astro';
+import SectionHeading from '../SectionHeading.astro';
+import { nbsp } from '../../lib/format';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'plans'>;
+  id: string;
+  formId: string;
+}
+const { section, id, formId } = Astro.props;
+const rows = Math.max(0, ...section.plans.map((p) => p.features.length)) + 3;
+---
+
+<section class:list={['sec plans', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap plans__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    {(section.baseTitle || section.baseItems.length > 0) && (
+      <div class="base">
+        <div class="base__h">
+          {section.baseLabel && <span class="dae-ov base__ov">{section.baseLabel}</span>}
+          {section.baseTitle && <h3 class="base__title">{section.baseTitle}</h3>}
+        </div>
+        <ul class="base__l">
+          {section.baseItems.map((b) => (
+            <li><span class="y" aria-hidden="true">✓</span><span class="sr">{section.includedLabel} : </span>{b}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <div class="plans__grid" style={`--rows: ${rows}`}>
+      {section.plans.map((p) => (
+        <article class:list={['plan', { 'plan--best': p.highlighted }]}>
+          {p.badge && <span class="plan__badge">{p.badge}</span>}
+          <div class="plan__head">
+            <h3 class="plan__name">{p.name}</h3>
+            {p.tagline && <p class="plan__tag">{p.tagline}</p>}
+          </div>
+          <div class="plan__price"><strong>{nbsp(p.price)}</strong>{p.unit && <span>{p.unit}</span>}</div>
+          {p.features.map((f) => (
+            <div class:list={['plan__f', { 'plan__f--off': !f.included, 'plan__f--key': f.key && f.included }]}>
+              <span class:list={[f.included ? 'y' : 'n']} aria-hidden="true">{f.included ? '✓' : '–'}</span>
+              <span class="sr">{f.included ? section.includedLabel : section.excludedLabel} : </span>
+              <span>{f.label}{f.detail && <small>{nbsp(f.detail)}</small>}</span>
+            </div>
+          ))}
+          {Array.from({ length: rows - 3 - p.features.length }, () => <div aria-hidden="true"></div>)}
+          <div class="plan__go">
+            {p.button && (
+              <a class:list={['dae-btn', { 'dae-btn--ghost': !p.highlighted }]} href={p.button.href} data-pick={p.choice || undefined} data-form={formId}>
+                {p.button.label}{p.highlighted && <span class="dae-btn__arrow" aria-hidden="true"> →</span>}
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // « Choisir … » : coche l'option correspondante dans le formulaire de demande avant d'y descendre.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-pick]').forEach((a) => {
+    a.addEventListener('click', () => {
+      const form = document.getElementById(a.dataset.form!);
+      const radio = [...(form?.querySelectorAll<HTMLInputElement>('input[type="radio"]') ?? [])].find((r) => r.value === a.dataset.pick);
+      if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    });
+  });
+</script>
+
+<style>
+  .plans { background: var(--surface); }
+  .plans__inner { display: flex; flex-direction: column; gap: 48px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .base { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px; margin-bottom: -12px; padding: 28px 32px; background: var(--bg); border: 1px solid var(--line); border-left: 2px solid var(--aurora); }
+  .base__h { display: flex; flex-direction: column; gap: 6px; flex: 1 1 300px; }
+  .base__ov { color: var(--aurora); }
+  .base__title { margin: 0; font: 300 24px/32px var(--font-sans); }
+  .base__l { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 14px 48px; flex: 0 1 auto; margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 24px; }
+  .base__l li { display: flex; gap: 10px; align-items: center; }
+  .base__l .y { color: var(--aurora); font-weight: 600; }
+  @media (max-width: 600px) { .base__l { grid-template-columns: 1fr; } }
+
+  .plans__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); column-gap: 24px; row-gap: 0; margin-top: 12px; }
+  .plan { position: relative; display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; gap: 0; margin-bottom: 24px; padding: 32px; background: var(--bg); border: 1px solid var(--line); }
+  .plan--best { background: linear-gradient(225deg, transparent 7.49px, var(--aurora) 7.49px, var(--aurora) 8.49px, transparent 8.49px) border-box, var(--surface-raised); border-color: var(--aurora); box-shadow: 0 0 0 1px var(--aurora), 0 24px 60px -24px rgba(92, 230, 196, 0.35); }
+  .plan__badge { position: absolute; top: -12px; left: 32px; padding: 4px 10px; background: var(--aurora); color: var(--on-aurora, var(--bg)); font: 500 11px/16px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .plan__head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px; }
+  .plan__name { margin: 0; font: 300 28px/36px var(--font-sans); }
+  .plan__tag { margin: 0; color: var(--ink-muted); font-size: 15px; }
+  .plan__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .plan__price strong { font: 200 48px/1 var(--font-sans); letter-spacing: -0.015em; }
+  .plan--best .plan__price strong { color: var(--aurora); }
+  .plan__price span { color: var(--ink-muted); font-size: 15px; }
+  .plan__f { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; font-size: 15px; line-height: 22px; }
+  .plan__f small { display: block; color: var(--ink-muted); font-size: 13px; }
+  .plan__f .y, .plan__f .n { flex: none; width: 18px; text-align: center; font-weight: 600; }
+  .plan__f .y { color: var(--aurora); }
+  .plan__f .n { color: var(--ink-muted); }
+  .plan__f--off, .plan__f--off small { color: #7d84b3; }
+  .plan__f--key { margin: 2px -12px; padding: 6px 12px; background: color-mix(in srgb, var(--aurora) 9%, transparent); color: var(--ink); font-weight: 500; }
+  .plan__go { align-self: end; padding-top: 28px; }
+</style>

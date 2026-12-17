@@ -1,0 +1,57 @@
+---
+import Logo from './Logo.astro';
+import type { Site } from '../lib/content';
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+const { footer } = site;
+---
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__grid">
+      <a href="/" class="foot__logo"><Logo class="foot__logo-img" label={`${site.name}, ${site.tagline ?? ''}`} /></a>
+
+      {footer.columns.map((col) => (
+        <nav aria-label={col.title} class="foot__col">
+          <p class="foot__title">{col.title}</p>
+          {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      ))}
+
+      <!-- NAP : doit rester identique à la fiche Google et au JSON-LD -->
+      <div class="foot__col">
+        {footer.contactTitle && <p class="foot__title">{footer.contactTitle}</p>}
+        <address>
+          <span class="foot__muted">{footer.location || `${site.postalCode} ${site.city}`}</span>
+          {footer.showPhone && site.phone && <a href={`tel:${site.phoneE164}`}>{site.phone}</a>}
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        </address>
+        {footer.formLabel && footer.formHref && <a href={footer.formHref}>{footer.formLabel}</a>}
+        {site.social.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <span>© {site.name}</span>
+      {footer.legalLabel && footer.legalHref && <a href={footer.legalHref}>{footer.legalLabel}</a>}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--line); padding: var(--space-16) 0 var(--space-8); }
+  .foot__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .foot__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-8); }
+  .foot__logo { align-self: start; color: var(--ink); }
+  .foot__logo :global(svg) { display: block; height: 40px; width: auto; max-width: 100%; }
+  .foot__col, .foot address { display: flex; flex-direction: column; gap: var(--space-3); font-size: 14px; font-style: normal; }
+  .foot__title { margin: 0 0 var(--space-2); color: var(--ink-muted); font: 500 12px/16px var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; }
+  .foot a { color: var(--ink); text-decoration: none; }
+  .foot a:hover { color: var(--aurora); }
+  .foot__muted { color: var(--ink-muted); }
+  .foot__bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 14px; }
+  .foot__bottom a { color: var(--ink-muted); }
+</style>

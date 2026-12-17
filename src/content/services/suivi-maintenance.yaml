@@ -1,0 +1,148 @@
+title: Suivi et maintenance
+seoTitle: 'Suivi et maintenance de site internet à Brive · Daeris'
+seoDescription: 'Mises à jour, sauvegardes, sécurité et suivi de votre visibilité : nous veillons sur votre site chaque mois, avec un rapport clair.'
+hero:
+  eyebrow: Suivi et maintenance de site internet
+  title: Un site toujours à jour, protégé, et qui progresse sur Google.
+  lead: 'Mises à jour, sauvegardes, sécurité et suivi de votre visibilité : nous veillons sur votre site chaque mois, et vous recevez un rapport clair sur ce qui a été fait et ce qui progresse.'
+  primary:
+    label: Demander un devis
+    href: '#contact'
+  secondary:
+    label: Voir un exemple de rapport
+    href: '#rapport'
+  image: /uploads/arbre-lanterne.webp
+sections:
+  - type: cells
+    eyebrow: Pourquoi
+    title: Une présence en ligne sans suivi perd du terrain
+    intro: 'Un client cherche votre métier un dimanche soir. Il tombe sur vos horaires d’il y a deux ans et un site qui s’affiche mal sur son téléphone… et il appelle votre concurrent. La bonne nouvelle : tout cela s’évite facilement, à condition que quelqu’un s’en occupe régulièrement.'
+    items:
+      - title: Il vieillit et ralentit
+        text: Les navigateurs et les téléphones évoluent. Un site jamais mis à jour devient lent, s’affiche mal, et les visiteurs repartent avant de vous contacter.
+      - title: Il devient vulnérable
+        text: De nouvelles failles sont découvertes en permanence. Un site non protégé peut être piraté, signalé comme dangereux par Google ou servir à envoyer des spams.
+      - title: Il perd ses positions
+        text: Vos concurrents publient, Google fait évoluer ses règles. Sans suivi, votre site recule dans les résultats, sans que vous le voyiez.
+      - title: Sa fiche Google se périme
+        text: 'Horaires de jours fériés oubliés, nouveau service absent, photos d’il y a trois ans : une fiche laissée à l’abandon fait douter vos futurs clients.'
+  - type: cards
+    eyebrow: L’abonnement
+    title: Le service de suivi Daeris
+    art: /uploads/asteroide-maison.webp
+    items:
+      - title: Votre site
+        bullets:
+          - Mises à jour du site et de ses extensions
+          - Corrections en cas de problème
+          - Une sauvegarde chaque mois
+          - Surveillance en continu
+      - title: Votre visibilité
+        bullets:
+          - Optimisation SEO continue
+          - Suivi de 3 positions sur Google
+          - Statistiques de visite, sans cookie
+          - Fiche Google tenue à jour
+      - title: Vos demandes
+        bullets:
+          - Petites modifications de texte et d’image
+          - Les pistes du rapport appliquées chaque mois
+    highlights:
+      - Rapport chaque mois
+      - Petites modifications incluses
+      - 'Besoin de plus ? On s’en occupe, sur demande'
+    button:
+      label: Demander un devis
+      href: '#contact'
+    note: Nouvelle page, nouvelle fonctionnalité ou changement de design font l’objet d’un devis séparé.
+  - type: report
+    eyebrow: Le rapport
+    title: Un rapport clair, chaque mois
+    intro: 'Pas de tableau de bord à décrypter. Chaque début de mois, vous recevez par email une page simple : ce qui s’est passé, ce que nous avons fait, et ce que nous allons améliorer.'
+    bullets:
+      - Vos visites, et d’où elles viennent
+      - Vos 3 positions sur Google, et leur évolution
+      - Les demandes reçues par votre site
+      - Ce que nous avons fait ce mois-ci
+      - Ce que nous prévoyons le mois prochain
+      - Ce dont nous avons besoin de votre part, s’il y a lieu
+    exampleTitle: Rapport Orbite · [mois]
+    exampleNote: Exemple fictif · plombier
+    metrics:
+      - label: Visites
+        value: '412'
+        trend: +12 % sur un mois
+      - label: Demandes reçues
+        value: '9'
+        trend: +3 sur un mois
+      - label: Depuis Google
+        value: 68 %
+        trend: des visites
+    positionsTitle: Vos positions sur Google
+    positions:
+      - query: « plombier Brive »
+        rank: 4e
+        trend: '+2'
+      - query: « dépannage plomberie Corrèze »
+        rank: 7e
+        trend: stable
+      - query: « [nom de l’entreprise] »
+        rank: 1er
+        trend: stable
+    columns:
+      - title: Daeris · fait
+        items:
+          - Mises à jour et sauvegarde
+          - Horaires de Noël sur la fiche Google
+          - Page « Chauffe-eau » enrichie
+      - title: Daeris · prévu
+        items:
+          - Ajouter une question « Délai d’intervention »
+          - Publier les photos du chantier [X]
+      - title: De votre côté
+        items:
+          - Nous envoyer les photos du chantier [X]
+          - Valider le nouveau texte « Chauffe-eau »
+  - type: faq
+    title: Vos questions
+    art: /uploads/boite-question.webp
+    items:
+      - question: Est-ce obligatoire ?
+        answer: 'Non, votre site fonctionne sans abonnement. Certaines entreprises ont une équipe dédiée à leur présence en ligne : un développeur, un webmaster, un chargé de communication, un spécialiste du référencement. Avec Orbite, vous profitez du même réflexe : un expert qui suit votre site chaque mois, pour un budget maîtrisé.'
+      - question: Puis-je arrêter quand je veux ?
+        answer: 'Oui, l’abonnement est sans engagement. Vous pouvez l’arrêter à tout moment : il prend fin à la fin du mois où vous nous en faites la demande, et ce dernier mois reste dû.'
+      - question: Que se passe-t-il si mon site a un problème ?
+        answer: Nous sommes alertés automatiquement, souvent avant vous. Nous corrigeons le problème ou restaurons la dernière sauvegarde, sans frais supplémentaires.
+      - question: Quelles modifications sont incluses ?
+        answer: |-
+          Les petites mises à jour du quotidien, dans le cadre d’un usage normal : corriger ou remplacer un texte, changer une photo, mettre à jour un horaire, un tarif ou vos coordonnées.
+
+          Tout ce qui crée quelque chose de nouveau n’en fait pas partie : une page, une section, une fonctionnalité ou un changement de mise en page. Dans ce cas, nous vous envoyons un devis avant de commencer.
+      - question: Mon site a été fait par quelqu’un d’autre
+        answer: |-
+          Orbite est pensé pour les sites que nous créons : ils sont branchés dès leur conception sur notre outil de statistiques et de suivi, ce qui rend le rapport possible.
+
+          Si le vôtre a été fait ailleurs, nous commençons par vérifier gratuitement son socle technique, puisque nous garantirons ensuite son bon fonctionnement. S’il est sain, nous pouvons le reprendre : le temps de reprise est facturé une fois, puis Orbite prend le relais. Sinon, nous vous proposons une refonte sur une base saine, avec un plan de redirection pour préserver votre référencement.
+  - type: contact
+    eyebrow: Rejoindre Orbite
+    title: Confiez-nous votre site, gardez votre temps
+    intro: Dites-nous où en est votre site, nous revenons vers vous avec la suite.
+    form:
+      choices:
+        - name: site
+          label: Votre site
+          options:
+            - label: Créé par Daeris
+            - label: Fait ailleurs
+              note: Nous vérifions gratuitement son socle technique avant toute reprise.
+            - label: Pas encore de site
+              note: 'Commençons par le créer : composez votre site sur la page Visibilité sur Google, Orbite prendra le relais après la mise en ligne.'
+      fields:
+        - name: adresse
+          label: Adresse de votre site
+          kind: url
+          placeholder: www.votre-entreprise.fr
+        - name: besoin
+          label: Un mot sur votre besoin (facultatif)
+          kind: textarea
+      button: Envoyer ma demande

@@ -1,0 +1,32 @@
+---
+// Bandeau de logos clients ; un emplacement vide (nom en texte) tant que le logo n'est pas fourni.
+import Art from '../Art.astro';
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'logos'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+---
+
+<section class:list={['sec logos', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap logos__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <ul class="logos__list">
+      {section.items.map((l) => (
+        <li class="logos__item">{l.logo ? <img src={l.logo} alt={l.name} loading="lazy" /> : <span>{l.name}</span>}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .logos { border-top: 1px solid var(--line); }
+  .logos__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .logos__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .logos__item { display: flex; align-items: center; justify-content: center; min-height: 112px; padding: var(--space-6); border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted); font: 500 13px/18px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
+  .logos__item img { max-width: 100%; max-height: 56px; filter: grayscale(1) brightness(1.6); }
+</style>

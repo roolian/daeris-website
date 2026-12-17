@@ -1,0 +1,287 @@
+title: Site en abonnement
+seoTitle: 'Site internet clé en main à Brive, dès 129 € HT par mois · Daeris'
+seoDescription: 'Nous créons un site personnalisé pour votre activité, puis nous le tenons à jour avec votre fiche Google. Un mail suffit. Dès 129 € HT par mois, création incluse.'
+hero:
+  eyebrow: Site internet clé en main, à Brive
+  title: "Vous gérez votre activité.\nNous assurons votre présence sur internet."
+  lead: 'Nous créons un site personnalisé pour votre activité, puis nous le tenons à jour avec votre fiche Google. Un mail suffit. Dès 129 € HT par mois, création incluse.'
+  image: /uploads/camion-nuit.webp
+  primary:
+    label: Voir les formules
+    href: '#formules'
+sections:
+  - type: promise
+    title: Dès *129 €* par mois, nous nous occupons de tout
+    tabsLabel: Ce qui est inclus
+    prevLabel: Avantage précédent
+    nextLabel: Avantage suivant
+    items:
+      - title: Un site hébergé et sécurisé
+        text: 'Hébergement, sauvegardes, mises à jour : rien à gérer.'
+        label: Hébergement
+        punch: 'Ce que vous avez à faire : *rien*.'
+        kind: status
+        rows:
+          - { label: Votre site, value: En ligne, state: ok }
+          - { label: Connexion sécurisée (HTTPS), value: Active, state: ok }
+          - { label: Dernière sauvegarde, value: Cette nuit }
+          - { label: Mises à jour de sécurité, value: À jour, state: ok }
+      - title: Votre site et fiche Google tenus à jour
+        text: Vous écrivez, nous mettons en ligne.
+        label: Site et fiche Google
+        punch: Un mail. *C’est en ligne.*
+        kind: mail
+        fromLabel: De
+        from: Boulangerie du Marché
+        subjectLabel: Objet
+        subject: Horaires des fêtes
+        body: Bonjour, nous serons fermés le 25 et le 1er. Voici deux photos de la bûche. Merci !
+        attachments: [buche-1.jpg, buche-2.jpg]
+        doneTitle: C’est en ligne.
+        doneText: Horaires mis à jour sur le site et la fiche Google, photos publiées.
+        note: Exemple fictif
+      - title: Un site qui évolue en continu
+        text: Design, pages, fonctionnalités.
+        label: Évolutions
+        punch: Votre site *grandit* avec vous.
+        kind: roadmap
+        cardTitle: Vos évolutions · 2034
+        cardTag: Exemple
+        rows:
+          - { label: Trimestre 1, value: Nouvelle rubrique « Réalisations », extra: En ligne, state: done }
+          - { label: Trimestre 2, value: Formulaire de demande de devis, extra: En ligne, state: done }
+          - { label: Trimestre 3, value: Rafraîchissement graphique, extra: En cours, state: now }
+          - { label: Idée notée, value: Page « Notre équipe », extra: À venir, state: todo }
+        note: Une évolution par trimestre avec Tout inclus, sur devis avec les autres formules.
+      - title: Un rapport clair chaque mois
+        text: Visites, appels, position sur Google.
+        label: Rapport mensuel
+        punch: '*Tout* sur un écran, chaque mois.'
+        kind: report
+        cardTitle: Votre rapport · Mai 2034
+        cardTag: Exemple
+        metrics:
+          - { label: Visites, value: '350' }
+          - { label: Appels, value: '18' }
+          - { label: Itinéraires, value: '26' }
+          - { label: Formulaires, value: '5' }
+        tableTitle: Vos recherches Google les plus efficaces
+        columns: [Recherche, Position, Visites]
+        rows:
+          - { label: « boulangerie Brive », value: 3ᵉ, extra: '112' }
+          - { label: « pain au levain Brive », value: 2ᵉ, extra: '64' }
+          - { label: « bûche de Noël Brive », value: 1ʳᵉ, extra: '41' }
+      - title: Un site ultra-rapide
+        text: Score Google PageSpeed Insights supérieur à 95.
+        label: Vitesse
+        punch: Un site *ultra-rapide*, mesuré par Google.
+        kind: speed
+        score: 95+
+        gauge: 96
+        scoreLabel: Performance
+        scoreHint: Score Google PageSpeed Insights, sur 100
+        link:
+          label: Notre site obtient 100 / 100. Vérifiez-le vous-même
+          href: https://pagespeed.web.dev/report?url=https%3A%2F%2Fdaeris.fr%2F
+  - type: plans
+    eyebrow: Les formules
+    title: Un tarif fixe, chaque mois
+    intro: Prix HT par mois. La création de votre site est incluse dans toutes les formules.
+    baseLabel: Inclus dans toutes les formules
+    baseTitle: Votre site, créé sans frais de départ
+    baseItems:
+      - Une page de présentation
+      - Un formulaire de contact
+      - Mentions légales
+      - Mise en ligne
+    includedLabel: Inclus
+    excludedLabel: Non inclus
+    plans:
+      - name: Présence
+        tagline: L’essentiel, tenu à jour.
+        price: 129 €
+        unit: HT par mois
+        features:
+          - { label: 'Site, hébergement, sécurité', detail: 'sauvegardes incluses, rien à gérer' }
+          - { label: Fiche Google tenue à jour, detail: 'horaires, photos, actus' }
+          - { label: Modifications par mail, detail: 2 par mois }
+          - { label: Rapport mensuel, detail: le nombre de visites }
+          - { label: Position sur Google, detail: 'chaque mois, vos mots‑clés', included: false }
+          - { label: Statistiques de la fiche Google, detail: 'vues, appels, itinéraires', included: false }
+          - { label: 1 évolution par trimestre, detail: une nouveauté pour votre site, included: false }
+          - { label: Bilan trimestriel, detail: 30 minutes pour faire le point, included: false }
+        button:
+          label: Choisir Présence
+          href: '#contact'
+        choice: Présence · 129 € HT par mois
+      - name: Visibilité
+        tagline: Pour être trouvé sur Google.
+        price: 249 €
+        unit: HT par mois
+        features:
+          - { label: 'Site, hébergement, sécurité', detail: 'sauvegardes incluses, rien à gérer' }
+          - { label: Fiche Google tenue à jour, detail: 'horaires, photos, actus' }
+          - { label: Modifications par mail, detail: illimitées }
+          - { label: Rapport mensuel, detail: 'visites, appels, itinéraires, formulaires' }
+          - { label: Position sur Google, detail: 'chaque mois, vos mots‑clés' }
+          - { label: Statistiques de la fiche Google, detail: 'vues, appels, itinéraires' }
+          - { label: 1 évolution par trimestre, detail: une nouveauté pour votre site, included: false }
+          - { label: Bilan trimestriel, detail: 30 minutes pour faire le point, included: false }
+        button:
+          label: Choisir Visibilité
+          href: '#contact'
+        choice: Visibilité · 249 € HT par mois
+      - name: Tout inclus
+        tagline: Votre site évolue avec vous.
+        price: 299 €
+        unit: HT par mois
+        badge: Recommandé
+        highlighted: true
+        features:
+          - { label: 'Site, hébergement, sécurité', detail: 'sauvegardes incluses, rien à gérer' }
+          - { label: Fiche Google tenue à jour, detail: 'horaires, photos, actus' }
+          - { label: Modifications par mail, detail: illimitées }
+          - { label: Rapport mensuel, detail: 'visites, appels, itinéraires, formulaires' }
+          - { label: Position sur Google, detail: 'chaque mois, vos mots‑clés' }
+          - { label: Statistiques de la fiche Google, detail: 'vues, appels, itinéraires' }
+          - { label: 1 évolution par trimestre, detail: une nouveauté pour votre site, key: true }
+          - { label: Bilan trimestriel, detail: 30 minutes pour faire le point, key: true }
+        button:
+          label: Choisir Tout inclus
+          href: '#contact'
+        choice: Tout inclus · 299 € HT par mois
+  - type: quiz
+    title: Cette offre est-elle faite pour vous ?
+    intro: Pour vous proposer un service complet à tarif fixe, nous nous appuyons sur des outils choisis pour fonctionner ensemble et vous rendre visible sur Google.
+    introLabel: 4 questions · moins d’une minute
+    introTitle: Vérifiez si le pack visibilité en ligne est fait pour vous.
+    introText: Répondez par oui ou par non. Nous vous disons tout de suite si votre projet entre dans le cadre de l’offre, ou s’il vaut mieux en parler ensemble.
+    startLabel: Commencer
+    progressLabel: Question {n} sur {total}
+    yesLabel: Oui
+    noLabel: Non
+    questions:
+      - text: Voulez-vous vendre en ligne, avec paiement sur le site ?
+        exitTitle: La vente en ligne sort du cadre de cette offre.
+        exitText: 'Le socle technique pensé pour cette offre n’est pas adapté à une boutique en ligne avec paiement. Parlons de votre projet : nous vous orienterons.'
+        exitLink:
+          label: Voir nos sites sur mesure
+          href: /visibilite-google
+      - text: Avez-vous déjà un outil ou un hébergement que vous voulez garder ?
+        hint: Par exemple WordPress, ou l’hébergeur de votre site actuel.
+        exitTitle: Vous souhaitez garder vos outils.
+        exitText: 'Le socle technique pensé pour cette offre repose sur nos propres outils et notre hébergement : c’est ce qui nous permet de tenir votre site à jour pour un tarif fixe. Il n’est pas adapté si vous voulez garder les vôtres. Parlons-en.'
+      - text: Publiez-vous du contenu plusieurs fois par jour, à plusieurs personnes ?
+        hint: Un média, un blog d’actualité, avec relecture avant publication.
+        exitTitle: Un site très éditorial sort du cadre de cette offre.
+        exitText: Le socle technique pensé pour cette offre n’est pas adapté à une publication fréquente, à plusieurs, avec des étapes de validation. Parlons-en.
+        exitLink:
+          label: Voir nos sites sur mesure
+          href: /visibilite-google
+      - text: Vos visiteurs doivent-ils pouvoir publier sur votre site ?
+        hint: Des annonces, des avis, des commentaires, un forum.
+        exitTitle: Un site où vos visiteurs publient sort du cadre de cette offre.
+        exitText: 'Le socle technique pensé pour cette offre n’est pas adapté aux comptes utilisateurs, à la modération et aux contenus publiés par vos visiteurs. C’est un projet sur mesure : parlons-en.'
+        exitLink:
+          label: Voir nos outils sur mesure
+          href: /outils-sur-mesure
+    exitLabel: Hors du cadre de cette offre
+    exitButton:
+      label: Parlons de votre projet
+      href: '#contact'
+    resultLabel: Bonne nouvelle
+    resultTitle: Cette offre est faite pour vous.
+    resultText: Votre projet entre dans le cadre du pack visibilité en ligne. Choisissez la formule qui vous ressemble, ou parlons-en ensemble.
+    resultPrimary:
+      label: Voir les formules
+      href: '#formules'
+    resultSecondary:
+      label: Parlons-en
+      href: '#contact'
+    resultExtra: Besoin d’un espace client ou d’un outil métier ? Il peut venir en complément de votre site.
+    resultExtraLink:
+      label: Nos outils sur mesure
+      href: /outils-sur-mesure
+    backLabel: ← Question précédente
+    restartLabel: Recommencer
+  - type: configurator
+    title: Un site plus complet, si besoin
+    intro: 'Votre site de départ avec les informations essentielles est inclus. Voici les briques les plus demandées : cochez-les, le prix se calcule au fur et à mesure. Paiement unique, prix HT.'
+    groups:
+      - title: Rubriques · 150 € chacune
+        items:
+          - { title: Services, text: 'Une page par prestation, pour être trouvé sur chacune', price: 150 }
+          - { title: Réalisations, text: Vos réalisations en photos, price: 150 }
+          - { title: Catalogue ou carte, text: 'Vos produits ou votre carte, sans vente en ligne', price: 150 }
+          - { title: Actualités et conseils, text: Des articles qui attirent de nouveaux visiteurs, price: 150 }
+          - { title: Offres d’emploi, text: 'Vos postes à pourvoir, visibles aussi sur Google', price: 150 }
+      - title: Compléments
+        items:
+          - { title: Questions fréquentes, text: Les réponses aux questions de vos clients, price: 60 }
+          - { title: Formulaire supplémentaire, text: 'Demande de devis, candidature…', price: 90 }
+    moreTitle: Un besoin plus spécifique ?
+    moreText: 'Plusieurs pages, une autre langue, une réservation en ligne… [Contactez-nous](#contact), nous ajustons le devis.'
+    summaryTitle: Votre devis estimatif
+    baseLabel: Site de départ
+    baseValue: Inclus
+    unit: HT, une seule fois
+    mobileUnit: Devis estimatif, HT
+    quoteLabel: sur devis
+    quoteNote: + éléments sur devis
+    button:
+      label: Demander ce site
+      href: '#contact'
+    footnote: 'Ce devis est estimatif : le prix définitif est confirmé après un premier échange.'
+    resetLabel: Tout effacer
+  - type: compare
+    title: Modification ou évolution ?
+    intro: 'Une modification change ce qui existe : elle est faite dès réception. Une évolution ajoute du nouveau : elle est notée, puis réalisée chaque trimestre.'
+    items:
+      - eyebrow: Une modification
+        title: Changer ce qui existe
+        text: Textes, photos, horaires, carte, actus, fiche Google.
+        noteTitle: Vous préférez le faire vous-même ?
+        note: Une interface simple est aussi à votre disposition.
+      - eyebrow: Une évolution
+        title: Ajouter du nouveau
+        text: Une page, un formulaire, une rubrique, un rafraîchissement graphique.
+        noteTitle: Incluses avec Tout inclus,
+        note: une par trimestre. Sur devis avec les autres formules.
+    exampleLabel: 'Exemple :'
+    example: créer la rubrique « Réalisations » est une évolution. Y ajouter une réalisation est une modification.
+  - type: faq
+    title: Vos questions
+    art: /uploads/robot-pupitre.webp
+    items:
+      - question: Que se passe-t-il si j’arrête ?
+        answer: Après 12 mois, vous arrêtez quand vous voulez, avec un mois de préavis. Nous vous transmettons sans frais votre site et vos contenus, avec les fichiers sources, pour l’héberger où vous le souhaitez, vous-même ou avec le prestataire de votre choix. Votre nom de domaine et votre fiche Google restent à vous.
+      - question: À qui appartient mon nom de domaine ?
+        answer: À vous, dès le premier jour. Nous l’enregistrons à votre nom, jamais au nôtre.
+      - question: Passez-vous par un organisme de financement ?
+        answer: Non. C’est Daeris qui vous facture directement, chaque mois, sans intermédiaire.
+      - question: Combien de demandes puis-je faire ?
+        answer: Avec Présence, 2 modifications par mois. Avec Visibilité et Tout inclus, autant que vous voulez.
+      - question: Puis-je modifier mon site moi-même ?
+        answer: 'Oui, nous mettons à votre disposition une interface simple pour modifier vos textes et vos photos quand vous le souhaitez. Mais vous pouvez aussi simplement nous écrire : c’est compris dans votre abonnement.'
+      - question: Pourquoi pas Wix ?
+        answer: 'Wix est un outil hébergé : vous louez un logiciel et vous faites tout vous-même. Nous vous proposons une prestation de service complète : nous créons votre site, nous le tenons à jour et nous suivons sa visibilité sur Google. Et votre site vous appartient.'
+  - type: contact
+    title: Parlons de votre site internet
+    intro: Quelques mots suffisent pour démarrer. Nous vous recontactons avec une proposition adaptée à votre activité et à votre budget.
+    art: /uploads/metier-marketing.jpg
+    form:
+      choices:
+        - name: formule
+          label: Formule envisagée
+          options:
+            - label: Je ne sais pas encore
+            - label: Présence · 129 € HT par mois
+            - label: Visibilité · 249 € HT par mois
+            - label: Tout inclus · 299 € HT par mois
+      fields:
+        - name: activite
+          label: Votre activité en quelques mots
+          kind: textarea
+      attach: configurator
+      attachLabel: Votre estimation jointe
+      button: Être recontacté

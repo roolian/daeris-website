@@ -1,0 +1,96 @@
+title: Renforcer votre équipe
+seoTitle: 'Développeur senior et chef de projet en renfort · Daeris'
+seoDescription: 'Pilotage de projet et développement Laravel, Symfony, WordPress, TypeScript : plus de 15 ans d’expérience, au forfait ou au jour, à distance ou sur site.'
+hero:
+  eyebrow: Renfort technique · Pilotage et développement augmentés par l’IA
+  title: Un renfort senior, opérationnel dès le premier jour.
+  lead: 'Pilotage de projet et développement : plus de 15 ans d’expérience, et une pratique quotidienne de l’IA pour avancer plus vite sans rien céder sur la qualité. Au forfait ou au jour, à distance ou sur site.'
+  image: /uploads/atelier-developpeur.webp
+  primary:
+    label: Discuter d’une mission
+    href: '#contact'
+  secondary:
+    label: Voir les références
+    href: '#references'
+sections:
+  - type: cells
+    eyebrow: Pour qui
+    title: Pour les équipes qui ont besoin d’un renfort
+    items:
+      - title: Agences web
+        text: Absorber un pic de charge ou porter un projet exigeant, aux côtés de vos équipes.
+      - title: Éditeurs de logiciels
+        text: Un product owner ou un développeur senior qui s’intègre à votre équipe et à vos méthodes.
+      - title: Collectivités et institutions
+        text: Un interlocuteur qui pilote vos projets numériques, du cahier des charges à la mise en ligne.
+      - title: Entreprises avec une équipe technique
+        text: Un regard senior pour débloquer un projet, cadrer une évolution ou accélérer une équipe.
+  - type: cards
+    eyebrow: Nos rôles
+    title: Ce que nous apportons à votre équipe
+    art: /uploads/orbite.webp
+    items:
+      - title: Product owner et chef de projet
+        text: Cadrer, prioriser, piloter, faire le lien entre le métier et la technique. L’IA accélère la rédaction des besoins, les maquettes et la documentation.
+      - title: Développeur augmenté
+        text: Laravel, Symfony, WordPress, TypeScript. Le code est produit plus vite avec l’IA, puis relu, testé et sécurisé.
+      - title: Optimisation
+        text: 'Performance, SEO technique : nous mesurons, améliorons, et montrons les chiffres avant et après.'
+  - type: techs
+    eyebrow: Technologies
+    title: Les technologies que nous maîtrisons
+    groups:
+      - title: Back-end
+        tags: [PHP, Laravel, Livewire, Inertia.js, Filament, Symfony, API Platform, Node.js, NestJS, AdonisJS, API REST]
+      - title: Front-end
+        tags: [TypeScript, Vue.js, React, Next.js, Astro, Vite, Alpine.js, Tailwind CSS]
+      - title: CMS
+        tags: [WordPress, WooCommerce, Payload CMS, Statamic, October CMS]
+      - title: Données et infrastructure
+        tags: [MySQL, PostgreSQL, Linux, Nginx, Docker, OVHcloud, Scaleway, Git, GitHub, GitLab, CI/CD, Serverless]
+      - title: IA
+        tags: [Claude, Claude Code, Ollama, Développement augmenté]
+      - title: Gestion de projet
+        tags: [Scrum, Jira, Confluence, Notion, Redmine, Excel]
+      - title: Design
+        tags: [Figma, Photoshop, Illustrator, Claude Design]
+      - title: SEO et mesure
+        tags: [SEO technique, Google Search Console, Google Analytics, Matomo, Umami, Core Web Vitals]
+  - type: logos
+    eyebrow: Références
+    title: Ils nous ont fait confiance
+    items:
+      - name: BNP Paribas
+      - name: Edifice
+      - name: Département de Seine-et-Marne
+  - type: contact
+    title: Parlons de votre mission
+    art: /uploads/bouteille-mer.webp
+    intro: Décrivez votre besoin, nous revenons vers vous pour en discuter.
+    form:
+      choices:
+        - name: besoin
+          label: Votre besoin
+          options:
+            - label: Pilotage de projet
+            - label: Développement
+            - label: Les deux
+        - name: rythme
+          label: Rythme envisagé
+          options:
+            - label: À plein temps
+            - label: Quelques jours par semaine
+            - label: Un crédit de jours
+            - label: À définir
+      fields:
+        - name: technologies
+          label: Technologies
+          placeholder: Laravel, React…
+        - name: demarrage
+          label: Démarrage souhaité
+          placeholder: Janvier, dès que possible…
+        - name: mission
+          label: Votre mission en quelques lignes
+          kind: textarea
+          placeholder: Contexte, équipe en place, objectifs…
+      button: Envoyer ma demande

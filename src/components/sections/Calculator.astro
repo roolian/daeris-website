@@ -1,0 +1,116 @@
+---
+// Calculateur du coût annuel d'une tâche répétitive (temps × personnes × 47 semaines × coût horaire).
+// Le résultat est aussi envoyé au formulaire de demande (événement demande:attach).
+import Art from '../Art.astro';
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'calculator'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+const WEEKS = 47;
+const initial = { hours: 3, people: 1, rate: 35 };
+const total = initial.hours * initial.people * WEEKS;
+const annual = Math.round((total * initial.rate) / 10) * 10;
+const days = Math.round(total / 7);
+const fmt = (n: number) => n.toLocaleString('fr-FR');
+---
+
+<section class:list={['sec calc', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`} data-calc data-person={section.personUnit} data-people={section.peopleUnit} data-days={section.daysText}>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap calc__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <div class="form-panel calc__panel">
+      <label class="calc__field">
+        <span class="calc__label"><span class="dae-ov">{section.hoursLabel}</span><output data-out="hours">3 h</output></span>
+        <input type="range" min="0.5" max="20" step="0.5" value={initial.hours} data-in="hours" />
+      </label>
+      <label class="calc__field">
+        <span class="calc__label"><span class="dae-ov">{section.peopleLabel}</span><output data-out="people">1 {section.personUnit}</output></span>
+        <input type="range" min="1" max="10" step="1" value={initial.people} data-in="people" />
+      </label>
+      <label class="calc__field">
+        <span class="calc__label"><span class="dae-ov">{section.rateLabel}</span><output data-out="rate">{initial.rate} € / h</output></span>
+        <input type="range" min="15" max="100" step="5" value={initial.rate} data-in="rate" />
+        {section.rateHint && <span class="calc__hint">{section.rateHint}</span>}
+      </label>
+      <div class="calc__result" aria-live="polite">
+        <span class="dae-ov">{section.resultLabel}</span>
+        <span class="calc__amount"><span data-out="annual">{fmt(annual)}</span> € <span class="calc__per">{section.perYear}</span></span>
+        <span class="calc__days" data-out="days">{section.daysText.replace('{jours}', fmt(days))}</span>
+      </div>
+      <div class="calc__foot">
+        {section.disclaimer && <span class="calc__hint">{section.disclaimer}</span>}
+        {section.button && <a class="dae-btn" href={section.button.href}>{section.button.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>}
+      </div>
+    </div>
+    {section.explanations.length > 0 && (
+      <div class="calc__explain">
+        {section.explanations.map((e) => (
+          <div><h3 class="calc__etitle">{e.title}</h3>{e.text && <p class="calc__etext">{e.text}</p>}</div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-calc]').forEach((root) => {
+    const input = (k: string) => root.querySelector<HTMLInputElement>(`[data-in="${k}"]`)!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+    const fmt = (n: number) => n.toLocaleString('fr-FR');
+    const update = () => {
+      const hours = parseFloat(input('hours').value);
+      const people = parseInt(input('people').value, 10);
+      const rate = parseInt(input('rate').value, 10);
+      const total = hours * people * 47;
+      const annual = Math.round((total * rate) / 10) * 10;
+      const days = Math.round(total / 7);
+      const hoursLabel = `${String(hours).replace('.', ',')} h`;
+      const peopleLabel = `${people} ${people > 1 ? root.dataset.people : root.dataset.person}`;
+      const rateLabel = `${rate} € / h`;
+      out('hours').textContent = hoursLabel;
+      out('people').textContent = peopleLabel;
+      out('rate').textContent = rateLabel;
+      out('annual').textContent = fmt(annual);
+      out('days').textContent = root.dataset.days!.replace('{jours}', fmt(days));
+      for (const k of ['hours', 'people', 'rate']) {
+        const el = input(k);
+        el.style.setProperty('--pct', `${((+el.value - +el.min) / (+el.max - +el.min)) * 100}%`);
+      }
+      document.dispatchEvent(new CustomEvent('demande:attach', {
+        detail: `${hoursLabel} × ${peopleLabel} × ${rateLabel} × 47 = ${fmt(annual)} € / an (${fmt(days)} j)`,
+      }));
+    };
+    root.querySelectorAll('input[type="range"]').forEach((el) => el.addEventListener('input', update));
+    update();
+  });
+</script>
+
+<style>
+  .calc { border-top: 1px solid var(--line); }
+  .calc__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .calc__panel { display: flex; flex-direction: column; gap: var(--space-6); max-width: 880px; }
+  .calc__field { display: flex; flex-direction: column; gap: 10px; }
+  .calc__label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .calc__label .dae-ov { font-size: 11px; letter-spacing: 0.12em; }
+  .calc__label output { font: 400 18px/24px var(--font-sans); }
+  .calc__hint { color: var(--ink-muted); font-size: 13px; line-height: 20px; }
+  input[type='range'] { --pct: 13%; width: 100%; height: 24px; margin: 0; background: transparent; appearance: none; -webkit-appearance: none; cursor: pointer; }
+  input[type='range']::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--aurora) var(--pct), var(--line) var(--pct)); }
+  input[type='range']::-moz-range-track { height: 2px; background: var(--line); }
+  input[type='range']::-moz-range-progress { height: 2px; background: var(--aurora); }
+  input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border-radius: 50%; background: var(--ink); box-shadow: var(--glow-aurora); }
+  input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--ink); box-shadow: var(--glow-aurora); }
+  .calc__result { display: flex; flex-direction: column; gap: 6px; padding: var(--space-6); background: var(--bg); border: 1px solid var(--line); }
+  .calc__result .dae-ov { font-size: 11px; letter-spacing: 0.12em; }
+  .calc__amount { font: 200 clamp(36px, 5vw, 56px)/1.1 var(--font-sans); color: var(--aurora); }
+  .calc__per { color: var(--ink-muted); font-size: 18px; }
+  .calc__days { color: var(--ink-muted); }
+  .calc__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-4); }
+  .calc__explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: var(--space-8); }
+  .calc__etitle { margin: 0 0 8px; font: 400 20px/28px var(--font-sans); }
+  .calc__etext { margin: 0; color: var(--ink-muted); }
+</style>

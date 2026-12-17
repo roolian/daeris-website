@@ -1,0 +1,44 @@
+---
+// Pages servies à la racine : pages de service (src/content/services/*.yaml) et pages simples en Markdown
+// (src/content/pages/*.md, ex. mentions légales). Un seul fichier de route pour éviter deux routes dynamiques concurrentes.
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Sections from '../components/sections/Sections.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { getSite } from '../lib/content';
+import { faqSchema } from '../lib/schema';
+
+type Props = { service: CollectionEntry<'services'>; page?: never } | { page: CollectionEntry<'pages'>; service?: never };
+
+export async function getStaticPaths() {
+  const [services, pages] = await Promise.all([getCollection('services'), getCollection('pages')]);
+  return [
+    ...services.map((service) => ({ params: { slug: service.id }, props: { service } })),
+    ...pages.map((page) => ({ params: { slug: page.id }, props: { page } })),
+  ];
+}
+
+const { service, page } = Astro.props as Props;
+const site = await getSite();
+const Content = page ? (await render(page)).Content : null;
+const data = service?.data;
+const faqs = data?.sections.flatMap((s) => (s.type === 'faq' ? s.items : [])) ?? [];
+---
+
+{data && (
+  <BaseLayout title={data.seoTitle || `${data.title} — ${site.name}`} description={data.seoDescription || undefined} jsonLd={faqs.length ? [faqSchema(faqs)] : []}>
+    <PageHero hero={data.hero} />
+    <Sections sections={data.sections} site={site} />
+    <Breadcrumb home={site.breadcrumbHome} current={data.title} />
+  </BaseLayout>
+)}
+
+{page && Content && (
+  <BaseLayout title={`${page.data.title} — ${site.name}`} description={page.data.description}>
+    <article class="container-site max-w-3xl py-24 sm:py-32">
+      <h1 class="text-4xl font-extralight tracking-wide sm:text-5xl">{page.data.title}</h1>
+      <div class="prose-site mt-12"><Content /></div>
+    </article>
+  </BaseLayout>
+)}

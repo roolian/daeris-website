@@ -1,0 +1,78 @@
+title: Réalisations
+seoTitle: 'Réalisations · sites internet et outils sur mesure · Daeris'
+seoDescription: 'Sites vitrines, plateformes web et outils métier : quelques projets menés pour des PME, des éditeurs et des collectivités.'
+hero:
+  eyebrow: Réalisations
+  title: Des projets de toutes tailles, menés avec la même *méthode*.
+  lead: 'Sites vitrines, plateformes web et outils métier : pour des PME, des éditeurs de logiciels et des collectivités. À chaque fois, un objectif clair et un résultat mesurable.'
+  primary:
+    label: Parler de votre projet
+    href: '#contact'
+  secondary:
+    label: Voir les références
+    href: '#references'
+sections:
+  - type: cases
+    eyebrow: Sites internet
+    title: Des sites qui travaillent pour leurs clients
+    items:
+      - title: CFG Audit
+        meta: Expertise comptable · Paris et Strasbourg
+        text: Un site clair qui présente chaque métier du cabinet, et un simulateur d’honoraires qui transforme les visiteurs en demandes qualifiées.
+        tags: [Refonte, Simulateur d’honoraires]
+      - title: Stunt Workshop International
+        meta: Coordination de cascades · Cinéma et télévision
+        text: Un site qui met en valeur l’expertise de l’équipe, avec l’inscription aux formations directement en ligne.
+        tags: [Site vitrine, Inscriptions en ligne]
+      - title: Edifice
+        meta: Éditeur de logiciels
+        text: Le site vitrine de l’éditeur, développé sur mesure.
+        tags: [Site vitrine, Développement sur mesure]
+  - type: cases
+    eyebrow: Plateformes et outils métier
+    title: Des outils qui font gagner du temps
+    beforeLabel: Avant
+    afterLabel: Après
+    items:
+      - title: Plateforme orientis77
+        meta: Département de Seine-et-Marne · avec Edifice
+        text: Une plateforme web conçue de zéro, aujourd’hui en production.
+        tags: [Plateforme web, Conçue de zéro, En production]
+      - title: Simulateur d’honoraires
+        meta: CFG Audit · cabinet d’expertise comptable
+        before: Chaque prospect devait appeler ou écrire pour connaître le prix, et le cabinet faisait le calcul à la main.
+        after: Le prospect obtient une estimation en ligne, en quelques clics, et le cabinet reçoit une demande déjà qualifiée.
+        tags: [Outil client]
+      - title: Gestion des comédiens
+        meta: Stunt Workshop International · coordination de cascades
+        before: Profils, compétences et disponibilités des comédiens éparpillés entre tableurs et e-mails.
+        after: Un intranet qui centralise tout, et les inscriptions aux formations directement en ligne.
+        tags: [Intranet, Outil interne]
+  - type: logos
+    eyebrow: Références
+    title: Ils nous ont fait confiance
+    items:
+      - name: BNP Paribas
+      - name: Département de Seine-et-Marne
+      - name: Edifice
+      - name: Stunt Workshop
+      - name: CFG Audit
+  - type: contact
+    eyebrow: Votre projet
+    title: Et si le prochain projet était le vôtre ?
+    intro: Un premier échange gratuit pour comprendre votre activité et vos objectifs.
+    form:
+      choices:
+        - name: besoin
+          label: Votre besoin
+          options:
+            - label: Visibilité sur Google
+            - label: Outil sur mesure
+            - label: Suivi et maintenance
+            - label: Renfort d’équipe
+            - label: Autre
+      fields:
+        - name: projet
+          label: Votre projet en quelques mots
+          kind: textarea
+      button: Parler de votre projet

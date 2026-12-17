@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSite } from '../lib/content';
+import { localBusinessSchema } from '../lib/schema';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+  /** Illustration de fond derrière l'en-tête et le haut de page (accueil). */
+  backdrop?: string | null;
+}
+
+const site = await getSite();
+const { title = `${site.name} — ${site.tagline}`, description = site.description, type, jsonLd = [], backdrop } = Astro.props;
+const business = localBusinessSchema(site, Astro.site!);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070815" />
+    <link rel="icon" type="image/png" href="/brand/icon-256x256.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <Seo title={title} description={description} siteName={site.name} type={type} jsonLd={[business, ...jsonLd]} />
+  </head>
+  <body>
+    <a href="#contenu" class="skip">Aller au contenu</a>
+    <div class="page">
+      {backdrop && (
+        <div class="backdrop" aria-hidden="true">
+          <img src={backdrop} alt="" width="2160" height="1216" fetchpriority="high" />
+        </div>
+      )}
+      <Header site={site} />
+      <main id="contenu">
+        <slot />
+      </main>
+      <Footer site={site} />
+    </div>
+  </body>
+</html>
+
+<style>
+  .page { position: relative; display: flex; flex-direction: column; min-height: 100dvh; }
+  main { flex: 1; position: relative; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; z-index: 50; padding: 8px 16px; background: var(--ink); color: var(--bg); }
+  /* Ciel de l'accueil : fondu vers le bas et voile à gauche pour la lisibilité du texte */
+  .backdrop { position: absolute; left: 0; right: 0; top: 0; height: 1000px; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 90%); mask-image: linear-gradient(to bottom, #000 60%, transparent 90%); }
+  .backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; opacity: 0.9; }
+  .backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 72%, transparent) 42%, transparent 62%); }
+  @media (max-width: 768px) { .backdrop { display: none; } }
+</style>

@@ -1,0 +1,55 @@
+---
+// Réalisations / cas d'usage : capture (ou emplacement vide), titre, contexte, texte ou avant/après, tags.
+import Art from '../Art.astro';
+import SectionHeading from '../SectionHeading.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'cases'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+---
+
+<section class:list={['sec cases', { 'has-deco': !!section.art }]} id={id} aria-labelledby={`${id}-title`}>
+  <Art src={section.art} variant="deco" />
+  <div class="wrap cases__inner">
+    <SectionHeading id={`${id}-title`} section={section} />
+    <div class="cases__grid">
+      {section.items.map((c) => (
+        <article class="case">
+          {c.image ? (
+            <img class="case__img" src={c.image} alt={c.alt ?? ''} loading="lazy" width="800" height="600" />
+          ) : (
+            <div class="dae-slot case__img" aria-hidden="true"></div>
+          )}
+          <div class="case__body">
+            <h3 class="case__title">{c.title}</h3>
+            {c.meta && <span class="dae-ov case__meta">{c.meta}</span>}
+            {c.text && <p class="case__text">{c.text}</p>}
+            {c.before && <p class="case__text case__ba">{section.beforeLabel && <span class="dae-ov">{section.beforeLabel}</span>}{c.before}</p>}
+            {c.after && <p class="case__text case__ba case__ba--after">{section.afterLabel && <span class="dae-ov">{section.afterLabel}</span>}{c.after}</p>}
+            {c.tags.length > 0 && <div class="case__tags">{c.tags.map((t) => <span class="dae-tag">{t}</span>)}</div>}
+          </div>
+        </article>
+      ))}
+    </div>
+    {section.link && <div><a class="dae-btn dae-btn--ghost" href={section.link.href}>{section.link.label}</a></div>}
+  </div>
+</section>
+
+<style>
+  .cases__inner { display: flex; flex-direction: column; gap: var(--space-12); }
+  .cases__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--space-8); }
+  .case { display: flex; flex-wrap: wrap; gap: var(--space-6); padding: var(--space-6); border: 1px solid var(--line); }
+  .case__img { flex: 1 1 200px; min-height: 200px; object-fit: cover; }
+  .case__body { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+  .case__title { margin: 0; font: 400 20px/28px var(--font-sans); }
+  .case__meta { font-size: 11px; letter-spacing: 0.12em; }
+  .case__text { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+  .case__ba { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .case__ba .dae-ov { font-size: 11px; }
+  .case__ba--after { color: var(--ink); }
+  .case__ba--after .dae-ov { color: var(--aurora); }
+  .case__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+</style>

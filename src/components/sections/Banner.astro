@@ -1,0 +1,28 @@
+---
+// Bandeau de renvoi vers une autre page : une phrase et un lien, entre deux filets.
+import Rich from '../Rich.astro';
+import type { SectionOf } from '../../lib/content';
+
+interface Props {
+  section: SectionOf<'banner'>;
+  id: string;
+}
+const { section, id } = Astro.props;
+---
+
+<div class="banner" id={id}>
+  <div class="wrap">
+    <div class="banner__row">
+      {section.text && <p class="banner__text"><Rich text={section.text} /></p>}
+      <a class="dae-ov banner__link" href={section.link.href}>{section.link.label} →</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .banner { padding: clamp(32px, 4vw, 56px) 0 clamp(64px, 8vw, 112px); }
+  .banner__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .banner__text { margin: 0; max-width: 720px; }
+  .banner__link { color: var(--ink); text-decoration: none; }
+  .banner__link:hover { color: var(--aurora); }
+</style>

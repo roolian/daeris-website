@@ -1,0 +1,83 @@
+name: Daeris
+legalName: Julien Sartory — Daeris (EI)
+tagline: Création digitale
+description: >-
+  Agence web à Brive-la-Gaillarde : sites qui travaillent pour vous, outils sur mesure
+  et référencement, du commerce de proximité à la grande organisation.
+phone: 06 00 00 00 00
+phoneE164: '+33600000000'
+email: contact@daeris.fr
+street: Adresse à compléter
+postalCode: '19100'
+city: Brive-la-Gaillarde
+region: Nouvelle-Aquitaine
+latitude: '45.1588'
+longitude: '1.5321'
+areaServed:
+  - Brive-la-Gaillarde
+  - Corrèze
+  - Tulle
+  - Objat
+  - Malemort
+  - Terrasson-Lavilledieu
+openingHours: Du lundi au vendredi, 9h – 18h
+siret: À compléter
+formEndpoint: ''
+social:
+  - label: LinkedIn
+    url: https://www.linkedin.com/
+navigation:
+  links:
+    - label: Sites internet
+      href: /visibilite-google
+    - label: Outils sur mesure
+      href: /outils-sur-mesure
+    - label: Maintenance
+      href: /suivi-maintenance
+    - label: Renfort technique
+      href: /renfort-equipe
+    - label: Offres
+      href: /pack-visibilite
+      children:
+        - label: Pack visibilité en ligne
+          href: /pack-visibilite
+          description: Site, fiche Google et suivi · dès 129 € HT/mois
+  cta:
+    label: Nous contacter
+    href: /contact
+footer:
+  columns:
+    - title: Services
+      links:
+        - label: Visibilité sur Google
+          href: /visibilite-google
+        - label: Outils sur mesure
+          href: /outils-sur-mesure
+        - label: Suivi et maintenance
+          href: /suivi-maintenance
+        - label: Renfort d’équipe
+          href: /renfort-equipe
+    - title: Daeris
+      links:
+        - label: Expertise
+          href: /#expertise
+        - label: Réalisations
+          href: /realisations
+        - label: Ressources
+          href: /blog
+  contactTitle: Contact
+  location: Brive-la-Gaillarde, Corrèze
+  showPhone: false
+  formLabel: Formulaire de contact
+  formHref: /contact
+  legalLabel: Mentions légales
+  legalHref: /mentions-legales
+breadcrumbHome: Accueil
+form:
+  nameLabel: Nom
+  companyLabel: Entreprise
+  emailLabel: Email
+  phoneLabel: Téléphone (facultatif)
+  privacy: Vos données servent uniquement à vous répondre.
+  privacyLinkLabel: En savoir plus
+  pending: 'Formulaire en cours de branchement : écrivez-nous directement par email en attendant.'

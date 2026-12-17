@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import References from '../components/home/References.astro';
+import Needs from '../components/home/Needs.astro';
+import Expertise from '../components/home/Expertise.astro';
+import Realisations from '../components/home/Realisations.astro';
+import ContactCta from '../components/home/ContactCta.astro';
+import { getHome, getSite } from '../lib/content';
+
+const [site, home] = await Promise.all([getSite(), getHome()]);
+---
+
+<BaseLayout title={home.seoTitle || undefined} description={home.seoDescription || undefined} backdrop={home.hero.image}>
+  <Hero hero={home.hero} />
+  <References references={home.references} />
+  <Needs needs={home.needs} />
+  <Expertise expertise={home.expertise} />
+  <Realisations realisations={home.realisations} />
+  <ContactCta contact={home.contact} site={site} />
+</BaseLayout>

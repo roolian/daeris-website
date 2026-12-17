@@ -1,0 +1,10 @@
+---
+// Illustration décorative d'une section (champ « art ») : en haut à droite derrière le contenu, ou sous le titre.
+interface Props {
+  src?: string | null;
+  variant: 'deco' | 'side';
+}
+const { src, variant } = Astro.props;
+---
+
+{src && <div class={`sec-art sec-art--${variant}`} aria-hidden="true"><img src={src} alt="" loading="lazy" decoding="async" width="700" height="700" /></div>}

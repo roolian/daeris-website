@@ -1,0 +1,65 @@
+@import '@fontsource-variable/jost';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+@import './daeris.css';
+
+/* Utilitaires Tailwind alignés sur le design system Daeris (thème Nuit, voir daeris.css).
+   Pour un site client, ajuster ces tokens et ceux de daeris.css. */
+@theme {
+  --font-sans: 'Jost Variable', 'Futura', 'Century Gothic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, Consolas, monospace;
+
+  --color-ink: #070815;
+  --color-ink-soft: #0f1331;
+  --color-paper: #f3f4fb;
+  --color-muted: #a9aed3;
+  --color-line: #232a52;
+  --color-accent: #5ce6c4;
+
+  --tracking-label: 0.24em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 26px;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--aurora);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+  .label {
+    @apply font-mono text-xs font-medium uppercase tracking-label text-muted;
+  }
+
+  /* Contenus Markdown (blog, pages simples) */
+  .prose-site {
+    @apply max-w-none text-lg leading-relaxed text-paper/85;
+  }
+  .prose-site :where(h2) { @apply mt-14 mb-5 text-2xl font-light text-paper; }
+  .prose-site :where(h3) { @apply mt-10 mb-4 text-xl font-normal text-paper; }
+  .prose-site :where(p, ul, ol) { @apply my-5; }
+  .prose-site :where(ul) { @apply list-disc pl-6 marker:text-muted; }
+  .prose-site :where(ol) { @apply list-decimal pl-6 marker:text-muted; }
+  .prose-site :where(a) { @apply text-accent underline decoration-line underline-offset-4 hover:decoration-accent; }
+  .prose-site :where(strong) { @apply font-medium text-paper; }
+}

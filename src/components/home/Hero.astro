@@ -1,0 +1,44 @@
+---
+import type { Home } from '../../lib/content';
+import { splitEmphasis } from '../../lib/format';
+
+interface Props {
+  hero: Home['hero'];
+}
+const { hero } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    {hero.eyebrow && <p class="dae-heading__overline hero__eyebrow">{hero.eyebrow}</p>}
+    <h1 id="hero-title" class="hero__title">
+      {splitEmphasis(hero.title).map((p) => (p.em ? <em>{p.text}</em> : p.text))}
+    </h1>
+    {hero.lead && <p class="hero__lead">{hero.lead}</p>}
+    <div class="hero__actions">
+      <a class="dae-btn" href={hero.primary.href}>{hero.primary.label} <span class="dae-btn__arrow" aria-hidden="true">→</span></a>
+      {hero.secondary && <a class="dae-btn dae-btn--ghost hero__ghost" href={hero.secondary.href}>{hero.secondary.label}</a>}
+    </div>
+    {hero.image && (
+      <div class="hero__mobile-art" aria-hidden="true"><img src={hero.image} alt="" width="2160" height="1216" loading="lazy" /></div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .hero__inner { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); max-width: var(--container); margin: 0 auto; padding: clamp(48px, 7vw, 112px) var(--space-8) var(--space-24); }
+  .hero__eyebrow::after { display: none; }
+  .hero__title { max-width: 720px; margin: 0; font: 200 80px/84px var(--font-sans); letter-spacing: -0.02em; text-wrap: balance; }
+  .hero__title em { color: var(--aurora); font-style: normal; }
+  .hero__lead { max-width: 520px; margin: 0; color: var(--ink); opacity: 0.88; font: 300 20px/32px var(--font-sans); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .hero__ghost { background: var(--veil); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .hero__mobile-art { display: none; }
+  @media (max-width: 768px) {
+    .hero__inner { padding: var(--space-12) 20px var(--space-16); }
+    .hero__title { font-size: 44px; line-height: 50px; }
+    .hero__mobile-art { display: block; align-self: stretch; height: 380px; margin: -8px -20px -64px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%, #000 78%, transparent 100%); }
+    .hero__mobile-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 72% 60%; transform: scale(1.15); transform-origin: 72% 60%; }
+  }
+</style>
