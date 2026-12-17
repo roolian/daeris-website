@@ -153,3 +153,22 @@ textarea.dae-field__input { height: auto; min-height: 120px; padding: var(--spac
 /* Sous le titre, dans la colonne de gauche (FAQ, contact) */
 .sec-art--side { width: 100%; max-width: 340px; aspect-ratio: 1; margin: 8px 0 0 -24px; }
 @media (max-width: 860px) { .sec-art--side { max-width: 220px; margin: 0 auto; } }
+
+/* Transitions entre pages : natives du navigateur, sans JS (ignorées par les navigateurs qui ne les gèrent pas).
+   Le menu reste en place, seul le contenu passe en fondu. */
+@view-transition { navigation: auto; }
+header.nav { view-transition-name: site-header; }
+/* Fondu au noir : l'ancienne page disparaît vite, puis la nouvelle apparaît lentement.
+   --vt-out : durée de sortie, --vt-black : temps passé au noir, --vt-in : durée d'entrée. */
+:root { --vt-out: 100ms; --vt-black: 0ms; --vt-in: 300ms; }
+/* pointer-events : le calque de transition ne bloque pas les clics (menu utilisable pendant le fondu) */
+::view-transition { background: #000; pointer-events: none; }
+/* Le menu change instantanément, sans fondu */
+::view-transition-group(site-header), ::view-transition-old(site-header), ::view-transition-new(site-header) { animation: none; }
+::view-transition-old(root) { animation: var(--vt-out) ease-in both dae-vt-out; }
+::view-transition-new(root) { animation: var(--vt-in) ease-out calc(var(--vt-out) + var(--vt-black)) both dae-vt-in; }
+@keyframes dae-vt-out { to { opacity: 0; } }
+@keyframes dae-vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
